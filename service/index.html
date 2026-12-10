@@ -119,6 +119,45 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 .answer img,.end img{height:auto}
 @media (max-width:420px){.hero .band div{padding:16px 4px;font-size:17px}.hero .band b{font-size:19px}}
 @media (min-width:1000px){.others{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+.mk{background:linear-gradient(transparent 60%,rgba(255,181,71,.55) 60%) no-repeat 0 0/100% 100%;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 1px}
+.end .mk{background-image:linear-gradient(transparent 60%,rgba(255,181,71,.45) 60%)}
+.fx .rv{opacity:0;transition:opacity .8s ease}
+.fx .rv.in{opacity:1}
+.fx .st.rv{opacity:1}
+.fx .st>*{opacity:0;transition:opacity .7s ease}
+.fx .st.in>*{opacity:1}
+.fx .rv .mk,.fx .rv.in .mk{transition:background-size 1s cubic-bezier(.2,.7,.2,1) .45s}
+.fx .rv .mk{background-size:0 100%}
+.fx .rv.in .mk{background-size:100% 100%}
+.fx .hero .mk{background-size:0 100%;animation:mk 1s cubic-bezier(.2,.7,.2,1) .7s forwards}
+@keyframes mk{to{background-size:100% 100%}}
+@media (prefers-reduced-motion:no-preference){
+.fx .rv{transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
+.fx .rv.in{transform:none}
+.fx .st.rv{transform:none}
+.fx .st>*{transform:translateY(24px);transition:opacity .7s cubic-bezier(.2,.7,.2,1),transform .7s cubic-bezier(.2,.7,.2,1)}
+.fx .st.in>*{transform:none}
+.fx .k.rv{transform:none}
+.fx .k::before{transition:width .8s cubic-bezier(.2,.7,.2,1) .1s}
+.fx .k.rv:not(.in)::before{width:0}
+.fx .rv.pop{transform:translateY(16px) scale(.9)}
+.fx .rv.pop.in{transform:none}
+.fx .bw.st>*{transform:translateY(12px)}
+.fx .bw.st.in>*{transform:none}
+.card,.btn{transition:transform .2s ease,box-shadow .2s ease}
+.card:active,.btn:active{transform:scale(.97)}
+@media (hover:hover){.card:hover{transform:translateY(-4px)}}
+}
+.fx .st.in>*:nth-child(1){transition-delay:0.00s}
+.fx .st.in>*:nth-child(2){transition-delay:0.09s}
+.fx .st.in>*:nth-child(3){transition-delay:0.18s}
+.fx .st.in>*:nth-child(4){transition-delay:0.27s}
+.fx .st.in>*:nth-child(5){transition-delay:0.36s}
+.fx .st.in>*:nth-child(6){transition-delay:0.45s}
+.fx .st.in>*:nth-child(7){transition-delay:0.54s}
+.fx .st.in>*:nth-child(8){transition-delay:0.63s}
+.fx .bw.st.in>*:nth-child(1){transition-delay:.35s}.fx .bw.st.in>*:nth-child(2){transition-delay:.45s}.fx .bw.st.in>*:nth-child(3){transition-delay:.55s}
 </style>
 </head>
 <body>
@@ -134,12 +173,12 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 <div>
 <p class="eb"><span class="ph">藤井寺・羽曳野の</span><span class="ph">個人のお店・小さな会社へ</span></p>
 <h1><span class="ph">ホームページを、</span><br><span class="ph"><em>お客様が来る</em></span><span class="ph">入口に。</span></h1>
-<p class="s"><span class="ph">電話・予約・道案内に</span><span class="ph">つながるホームページの制作と、</span><span class="ph">公開後の更新を承ります</span></p>
+<p class="s"><span class="ph"><span class="mk">電話・予約・道案内に</span></span><span class="ph"><span class="mk">つながる</span>ホームページの制作と、</span><span class="ph">公開後の更新を承ります</span></p>
 <div class="btns"><a class="btn p" href="#works">業種別の見本を見る</a><a class="btn s" href="#service">提供内容</a></div>
 </div>
 <img class="cat" src="img/cat_hello.jpg" alt="" width="200" height="261">
 </div>
-<div class="band"><div class="w">
+<div class="band"><div class="w st bw">
 <div><b>スマホ</b>対応の画面</div>
 <div><b>予約</b>の受付と管理</div>
 <div><b>公開後</b>の更新</div>
@@ -147,27 +186,27 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 </section>
 <section id="issues">
 <div class="w">
-<p class="k">01</p>
-<h2>現状の課題</h2>
-<p class="lead">次のような課題はありませんか</p>
-<div class="issues">
+<p class="k rv">01</p>
+<h2 class="rv">現状の課題</h2>
+<p class="lead rv">次のような課題はありませんか</p>
+<div class="issues rv st">
 <div class="issue"><span class="n">1</span><p>ホームページがない、<span class="ph">または長く更新していない</span></p></div>
 <div class="issue"><span class="n">2</span><p>スマホで<span class="ph">文字が小さく、</span><span class="ph">操作しにくい</span></p></div>
 <div class="issue"><span class="n">3</span><p>見た方が、<span class="ph">電話や予約に</span><span class="ph">たどり着けていない</span></p></div>
 <div class="issue"><span class="n">4</span><p>更新や修正を<span class="ph">依頼できる相手がいない</span></p></div>
 </div>
-<div class="answer"><img src="img/cat_good.jpg" alt="" width="64" height="85"><p>ホームページの制作と、<span class="ph">公開後の運用で</span><span class="ph">解決します</span></p></div>
+<div class="answer rv"><img src="img/cat_good.jpg" alt="" width="64" height="85"><p>ホームページの制作と、<span class="ph"><span class="mk">公開後の運用</span>で</span><span class="ph">解決します</span></p></div>
 </div>
 </section>
 <section id="service" class="sv">
 <div class="w">
-<p class="k">02</p>
-<h2>提供内容</h2>
-<p class="lead"><span class="ph">業種とお客様に合わせて、</span><span class="ph">必要な機能を組み合わせます</span></p>
-<div class="feats">
-<div class="feat"><span class="no">01</span><h3>スマホで見やすい画面</h3><ul class="pts"><li><span class="ph">読みやすい文字の大きさと</span><span class="ph">押しやすいボタン</span></li><li><span class="ph">電話と予約のボタンを</span><span class="ph">常に表示</span></li></ul></div>
+<p class="k rv">02</p>
+<h2 class="rv">提供内容</h2>
+<p class="lead rv"><span class="ph">業種とお客様に合わせて、</span><span class="ph">必要な機能を組み合わせます</span></p>
+<div class="feats rv st">
+<div class="feat"><span class="no">01</span><h3>スマホで見やすい画面</h3><ul class="pts"><li><span class="ph">読みやすい文字の大きさと</span><span class="ph">押しやすいボタン</span></li><li><span class="ph">電話と予約のボタンを</span><span class="ph"><span class="mk">常に表示</span></span></li></ul></div>
 <div class="feat"><span class="no">02</span><h3>予約と問い合わせの受付</h3><ul class="pts"><li><span class="ph">予約フォームと</span><span class="ph">問い合わせフォーム</span></li><li><span class="ph">受付時間と</span><span class="ph">休業日の設定</span></li><li><span class="ph">届いた予約を</span><span class="ph">一覧で管理</span></li></ul></div>
-<div class="feat hl"><span class="no">03</span><h3>SNSの予約も同じ一覧に<span class="tag">AI</span></h3><ul class="pts"><li><span class="ph">InstagramのDMで</span><span class="ph">届いた予約も、</span><span class="ph">同じ一覧で管理</span></li><li><span class="ph">AIが内容を読み取り、</span><span class="ph">仮の予約として追加</span></li><li><span class="ph">予約の確定は</span><span class="ph">お店で判断</span></li></ul></div>
+<div class="feat hl"><span class="no">03</span><h3>SNSの予約も同じ一覧に<span class="tag">AI</span></h3><ul class="pts"><li><span class="ph">InstagramのDMで</span><span class="ph">届いた予約も、</span><span class="ph"><span class="mk">同じ一覧で管理</span></span></li><li><span class="ph">AIが内容を読み取り、</span><span class="ph">仮の予約として追加</span></li><li><span class="ph">予約の確定は</span><span class="ph">お店で判断</span></li></ul></div>
 <div class="feat"><span class="no">04</span><h3><span class="ph">Googleマップ・LINE・</span><span class="ph">Instagramとの連携</span></h3><ul class="pts"><li><span class="ph">営業時間と連絡先の</span><span class="ph">表記を統一</span></li><li><span class="ph">ホームページから</span><span class="ph">各サービスへの案内</span></li></ul></div>
 <div class="feat"><span class="no">05</span><h3>文章と写真の準備</h3><ul class="pts"><li><span class="ph">聞き取りをもとに、</span><span class="ph">当方で文章を作成</span></li><li><span class="ph">写真の撮影と選定も</span><span class="ph">ご相談可能</span></li></ul></div>
 <div class="feat"><span class="no">06</span><h3>公開後の更新</h3><ul class="pts"><li><span class="ph">営業時間の変更や</span><span class="ph">お知らせの掲載</span></li><li><span class="ph">公開後の修正と追加</span></li></ul></div>
@@ -176,13 +215,13 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 </section>
 <section id="works">
 <div class="w">
-<p class="k">03</p>
-<h2>業種別の見本</h2>
-<p class="lead"><span class="ph">仕上がりを、</span><span class="ph">先にご覧いただけます</span></p>
-<div class="gal">
+<p class="k rv">03</p>
+<h2 class="rv">業種別の見本</h2>
+<p class="lead rv"><span class="ph"><span class="mk">仕上がりを、</span></span><span class="ph"><span class="mk">先に</span>ご覧いただけます</span></p>
+<div class="gal rv st">
 <a class="card" href="https://mkohei97.github.io/works/gyoza-shop/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_gyoza-shop.jpg" alt="餃子専門店の見本の画面" loading="lazy"></div><p class="nm">餃子専門店</p><p class="op">見本を開く</p></a><a class="card" href="https://mkohei97.github.io/works/seikotsuin/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_seikotsuin.jpg" alt="整骨院の見本の画面" loading="lazy"></div><p class="nm">整骨院</p><p class="op">見本を開く</p></a><a class="card" href="https://mkohei97.github.io/works/fortune-teller/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_fortune-teller.jpg" alt="占い師の見本の画面" loading="lazy"></div><p class="nm">占い師</p><p class="op">見本を開く</p></a><a class="card" href="https://mkohei97.github.io/works/mizumawari/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_mizumawari.jpg" alt="給湯・水まわりの工事会社の見本の画面" loading="lazy"></div><p class="nm"><span class="ph">給湯・水まわりの</span><span class="ph">工事会社</span></p><p class="op">見本を開く</p></a><a class="card" href="https://mkohei97.github.io/works/car-dealer/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_car-dealer.jpg" alt="自動車の販売・整備会社の見本の画面" loading="lazy"></div><p class="nm"><span class="ph">自動車の</span><span class="ph">販売・整備会社</span></p><p class="op">見本を開く</p></a><a class="card" href="https://mkohei97.github.io/works/recruit-clinic/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_recruit-clinic.jpg" alt="クリニックの採用サイトの見本の画面" loading="lazy"></div><p class="nm"><span class="ph">クリニックの</span><span class="ph">採用サイト</span></p><p class="op">見本を開く</p></a><a class="card" href="https://mkohei97.github.io/works/city-councillor/" target="_blank" rel="noopener"><div class="frame"><img src="img/t_city-councillor.jpg" alt="市議会議員の見本の画面" loading="lazy"></div><p class="nm">市議会議員</p><p class="op">見本を開く</p></a>
 </div>
-<ul class="pts note">
+<ul class="pts note rv">
 <li><span class="ph">店名と内容は架空</span></li>
 <li><span class="ph">このほか、</span><span class="ph">ご依頼を受けて制作中の</span><span class="ph">ホームページあり</span></li>
 </ul>
@@ -190,10 +229,10 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 </section>
 <section id="flow" class="sv">
 <div class="w">
-<p class="k">04</p>
-<h2>導入の流れ</h2>
-<p class="lead"><span class="ph">公開の前に、</span><span class="ph">実際の画面で</span><span class="ph">ご確認いただきます</span></p>
-<ol class="flow">
+<p class="k rv">04</p>
+<h2 class="rv">導入の流れ</h2>
+<p class="lead rv"><span class="ph">公開の前に、</span><span class="ph"><span class="mk">実際の画面で</span></span><span class="ph">ご確認いただきます</span></p>
+<ol class="flow rv st">
 <li><b>ご相談</b><span><span class="ph">現在の課題と、</span><span class="ph">実現したいこと</span></span></li>
 <li><b>聞き取り</b><span><span class="ph">業種・お客様・</span><span class="ph">強み・営業時間</span></span></li>
 <li><b>画面のご確認</b><span><span class="ph">公開前に、スマホで</span><span class="ph">実際の画面を確認</span></span></li>
@@ -204,22 +243,22 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 </section>
 <section id="others">
 <div class="w">
-<p class="k">05</p>
-<h2>ほかのご提案</h2>
-<p class="lead"><span class="ph">ホームページと</span><span class="ph">組み合わせて</span><span class="ph">ご提案できます</span></p>
-<div class="others">
+<p class="k rv">05</p>
+<h2 class="rv">ほかのご提案</h2>
+<p class="lead rv"><span class="ph">ホームページと</span><span class="ph">組み合わせて</span><span class="ph">ご提案できます</span></p>
+<div class="others rv st">
 <div class="oc"><p class="on">01</p><h3><span class="ph">Googleマップの</span><span class="ph">整備・運用支援</span></h3><ul class="pts"><li><span class="ph">営業時間・写真などの</span><span class="ph">店舗情報の整備</span></li><li><span class="ph">口コミへの返信の支援</span></li></ul></div><div class="oc"><p class="on">02</p><h3><span class="ph">LINE公式アカウントの</span><span class="ph">開設・運用支援</span></h3><ul class="pts"><li><span class="ph">友だち登録の入口と</span><span class="ph">問い合わせの窓口</span></li><li><span class="ph">再来店につながる配信</span></li></ul></div><div class="oc"><p class="on">03</p><h3>お店の紹介動画の制作</h3><ul class="pts"><li><span class="ph">台本の作成から</span><span class="ph">撮影・編集まで</span><span class="ph">当方で対応</span></li><li><span class="ph">Instagram・LINE・</span><span class="ph">ホームページに合わせた</span><span class="ph">形式で納品</span></li></ul></div><div class="oc"><p class="on">04</p><h3><span class="ph">図面・3Dモデリング・</span><span class="ph">イメージ画像の作成</span></h3><ul class="pts"><li><span class="ph">iPhoneの実測から、</span><span class="ph">改装の図面と</span><span class="ph">仕上がりのイメージ画像を</span><span class="ph">作成</span></li></ul></div><div class="oc"><p class="on">05</p><h3><span class="ph">業務の手間を減らす</span><span class="ph">仕組みの</span><span class="ph">導入・運用支援</span></h3><ul class="pts"><li><span class="ph">事務作業と</span><span class="ph">お客様への連絡の</span><span class="ph">手間を削減</span></li><li><span class="ph">使い続けられる</span><span class="ph">ところまで支援</span></li></ul></div><div class="oc"><p class="on">06</p><h3><span class="ph">AI秘書の</span><span class="ph">作成・運用支援</span></h3><ul class="pts"><li><span class="ph">メール・予定・</span><span class="ph">やることを、</span><span class="ph">毎朝1通に</span><span class="ph">まとめて通知</span></li><li><span class="ph">返信と予定の変更は、</span><span class="ph">ご自身で判断</span></li></ul></div>
 </div>
 </div>
 </section>
 <section id="promise" class="pr">
 <div class="w">
-<p class="k">06</p>
-<h2>お約束</h2>
-<p class="lead"><span class="ph">安心してご依頼いただくための</span><span class="ph">4つのお約束</span></p>
-<ul class="prl">
-<li>公開の前に、内容を必ずご確認いただきます</li>
-<li><span class="ph">文章と写真は、</span><span class="ph">お店にご確認いただいた</span><span class="ph">ものだけを使用します</span></li>
+<p class="k rv">06</p>
+<h2 class="rv">お約束</h2>
+<p class="lead rv"><span class="ph">安心してご依頼いただくための</span><span class="ph">4つのお約束</span></p>
+<ul class="prl rv st">
+<li><span class="ph">公開の前に、内容を</span><span class="ph"><span class="mk">必ずご確認いただきます</span></span></li>
+<li><span class="ph">文章と写真は、</span><span class="ph"><span class="mk">お店にご確認いただいた</span></span><span class="ph"><span class="mk">ものだけ</span>を使用します</span></li>
 <li><span class="ph">医療・士業など、</span><span class="ph">広告の決まりがある</span><span class="ph">業種は、</span><span class="ph">その決まりに沿って</span><span class="ph">作成します</span></li>
 <li><span class="ph">料金は、内容を伺った上で</span><span class="ph">お見積りします</span></li>
 </ul>
@@ -227,13 +266,20 @@ footer{padding:22px 0 calc(22px + env(safe-area-inset-bottom));font-size:18px;co
 </section>
 <section id="contact" class="end">
 <div class="w">
-<img src="img/cat_good.jpg" alt="" width="110" height="146">
-<h2><span class="ph">まずは、</span><span class="ph">お話をお聞かせください</span></h2>
+<img class="rv pop" src="img/cat_good.jpg" alt="" width="110" height="146">
+<h2 class="rv"><span class="ph">まずは、</span><span class="ph">お話をお聞かせください</span></h2>
 <p><span class="ph">ご相談・お見積りは、</span><span class="ph">お渡しした名刺の連絡先まで</span><span class="ph">ご連絡ください</span></p>
 <a class="btn" href="#works">見本をもう一度見る</a>
 </div>
 </section>
 </main>
 <footer><span class="ph">ホームページ制作と集客のご相談</span><span class="ph">（藤井寺・羽曳野）</span></footer>
+<script>
+(function(){var d=document.documentElement;if(!('IntersectionObserver' in window))return;d.classList.add('fx');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.12});
+function go(){document.querySelectorAll('.rv,.bw').forEach(function(el){io.observe(el);});}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();
+})();
+</script>
 </body>
 </html>

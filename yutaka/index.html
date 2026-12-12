@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>株式会社豊工業（改善のご提案）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E1E1E; --sub:#55595E; --line:#DADCDF; --bg:#FFFFFF; --soft:#F4F3F1;
+  --coal:#262626; --coal-2:#333333; --or:#F26A1B; --or-tx:#C2410C;
+  --font:"Zen Kaku Gothic New","Noto Sans JP","Noto Sans CJK JP","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-weight:500;font-size:17px;line-height:1.9;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+.ib{display:inline-block}
+.nb{white-space:nowrap;text-wrap-mode:nowrap}
+/* header */
+header{background:var(--coal);color:#fff;position:sticky;top:0;z-index:20;transition:box-shadow .4s ease}
+header.sc{box-shadow:0 10px 22px -14px rgba(0,0,0,.7)}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.logo .mk{width:34px;height:34px;flex-shrink:0;background:var(--or);color:#1A1A1A;font-weight:900;font-size:15px;letter-spacing:.02em;display:grid;place-items:center}
+.logo b{display:block;font-weight:900;font-size:20px;letter-spacing:.04em;line-height:1.25;white-space:nowrap}
+.logo small{display:block;font-size:12px;color:#C9CBCE;letter-spacing:.08em;line-height:1.3}
+.hd nav{display:none;gap:24px;font-size:15px;font-weight:700}
+.hd nav a{text-decoration:none;position:relative;padding:4px 0}
+.hd nav a::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;background:var(--or);transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.65,0,.35,1)}
+.hd .tel{display:none;text-align:right;line-height:1.3;text-decoration:none}
+.hd .tel b{font-size:21px;font-weight:900;letter-spacing:.02em}
+.hd .tel small{display:block;font-size:12px;color:#C9CBCE}
+.hd .ask{font-weight:700;font-size:15px;text-decoration:none;background:var(--or);color:#1A1A1A;padding:9px 14px;white-space:nowrap;flex-shrink:0}
+/* hero */
+.hero{position:relative;background:var(--coal);color:#fff}
+.hero .ph0{position:relative;overflow:hidden;aspect-ratio:4/3;max-height:74svh;width:100%}
+.hero .ph0 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 40%}
+.hero .ph0::after{content:"";position:absolute;inset:auto 0 0 0;height:62%;background:linear-gradient(to top,rgba(20,20,20,.86),rgba(20,20,20,0))}
+.hero h1{position:absolute;left:0;right:0;bottom:0;z-index:2;margin:0;padding:0 20px 20px;font-weight:900;font-size:clamp(28px,7.4vw,56px);line-height:1.4;letter-spacing:.04em;text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.hero h1 .in{display:block;max-width:1040px;margin:0 auto}
+.hero h1 .ln{display:block;overflow:hidden}
+.hero h1 .ln>span{display:block}
+.hero .copy{position:relative;padding:18px 20px 30px}
+.hero .copy .in::before{content:"";display:block;width:64px;height:4px;background:var(--or);margin:0 0 16px;transform-origin:left}
+.hero .copy .in{max-width:1040px;margin:0 auto}
+.hero .copy p{margin:0;font-size:17px;line-height:1.9;color:#E9E9E9;max-width:36em;text-wrap-style:pretty}
+/* sections */
+section{padding:68px 0}
+.soft{background:var(--soft)}
+.eyebrowless{margin:0}
+h2{position:relative;font-weight:900;font-size:clamp(26px,6vw,36px);line-height:1.5;margin:0 0 6px;letter-spacing:.04em;padding-bottom:12px}
+h2::after{content:"";position:absolute;left:0;bottom:0;width:48px;height:4px;background:var(--or);transform-origin:left}
+.lead{color:var(--sub);margin:16px 0 30px;max-width:38em;text-wrap-style:pretty}
+/* 理念 */
+.rinen{background:var(--coal);color:#fff}
+.rinen h2{color:#fff}
+.rinen .q{margin:30px 0 0;padding:0;list-style:none;display:grid;gap:18px}
+.rinen .q li{font-weight:900;font-size:clamp(22px,5.6vw,34px);line-height:1.6;letter-spacing:.03em;padding-left:18px;border-left:4px solid var(--or)}
+.rinen .q small{display:block;font-size:15px;font-weight:700;color:#C9CBCE;letter-spacing:.1em;margin-bottom:2px}
+.rinen p{margin:28px 0 0;color:#E3E3E3;max-width:36em}
+/* 業務内容 */
+.jobs{display:grid;gap:26px;margin:0;padding:0;list-style:none}
+.job{display:grid;gap:0;background:#fff;border:1px solid var(--line)}
+.ph{overflow:hidden}
+.job img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.job .t{padding:16px 18px 20px}
+.job h3{margin:0 0 4px;font-size:21px;font-weight:900;line-height:1.5}
+.job p{margin:0;color:var(--sub);font-size:16px;line-height:1.8}
+.also{margin:26px 0 0;padding:16px 18px;border-left:4px solid var(--or);background:var(--soft);font-size:16px;line-height:1.8}
+/* 施工の記録 */
+.gal{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0;padding:0;list-style:none}
+.gal figure{margin:0}
+.gal img{width:100%;aspect-ratio:4/3;object-fit:cover}
+.gal figcaption{font-size:15px;line-height:1.6;color:var(--sub);padding:6px 2px 8px}
+/* 体制 */
+.nums{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:26px 0 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.nums div{padding:16px 6px 14px;text-align:center}
+.nums div+div{border-left:1px solid var(--line)}
+.nums dt{font-size:15px;font-weight:700;color:var(--sub);line-height:1.5}
+.nums dd{margin:2px 0 0;font-weight:900;font-size:clamp(34px,9vw,52px);line-height:1.2;color:var(--ink)}
+.nums dd small{font-size:.42em;font-weight:700;margin-left:2px}
+h3.sub{font-size:20px;font-weight:900;margin:36px 0 12px;line-height:1.5}
+table{width:100%;border-collapse:collapse;font-size:16px;background:#fff}
+th,td{text-align:left;vertical-align:top;padding:13px 14px;border-bottom:1px solid var(--line);line-height:1.7;overflow-wrap:anywhere}
+th{overflow-wrap:break-word;font-weight:700;background:var(--soft);width:7em}
+.soft th{background:#E9E7E4}
+table.mach th{width:9em}
+table.mach td:last-child{white-space:nowrap;text-align:right;width:4.8em}
+/* あいさつ */
+.msg p{margin:18px 0 0;max-width:36em;text-wrap-style:pretty}
+.msg .sign{margin-top:22px;font-weight:700}
+.msg .sign b{font-weight:900;font-size:20px;margin-left:.3em}
+/* 採用（ご提案の欄） */
+.plan{border:2px dashed #B9BBBE;padding:20px;margin-top:24px}
+.plan .tag{display:inline-block;font-size:15px;font-weight:700;background:var(--coal);color:#fff;padding:2px 10px;margin-bottom:10px}
+.plan p{margin:0;color:var(--sub)}
+/* 問い合わせ */
+.contact{background:var(--coal);color:#fff}
+.contact h2{color:#fff}
+.contact .lead{color:#E3E3E3}
+.contact .box{display:grid;gap:14px}
+.contact .tel,.contact .mail{display:block;text-decoration:none;padding:20px;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.contact .tel{background:#fff;color:var(--ink)}
+.contact .tel small{display:block;font-size:15px;font-weight:700;color:var(--sub);line-height:1.5}
+.contact .tel b{display:block;font-size:32px;font-weight:900;line-height:1.3;letter-spacing:.02em}
+.contact .tel b i{font-style:normal;font-size:16px;font-weight:700;color:var(--sub);margin-right:8px;letter-spacing:.04em}
+.contact .tel span{font-size:15px;color:var(--sub)}
+.contact .mail{background:var(--or);color:#1A1A1A;font-weight:900;font-size:20px;line-height:1.5}
+.contact .mail span{display:block;font-weight:700;font-size:15px;overflow-wrap:anywhere}
+footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-height:1.8}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:12px 6px;font-size:16px;line-height:1.4;text-align:center;white-space:nowrap;transition:background-color .25s ease}
+.btn-k{background:var(--coal);color:#fff}
+.btn-o{background:var(--or);color:#1A1A1A}
+@media (hover:hover){
+  .hd nav a:hover::after{transform:scaleX(1)}
+  .contact .tel:hover,.contact .mail:hover{transform:translateY(-2px)}
+}
+@media (max-width:379px){
+  table.mach th,table.mach td{padding-left:10px;padding-right:10px}
+  table.mach td:last-child{width:4.2em}
+  .logo small{display:none}
+  .btn{font-size:15px;padding:13px 2px}
+}
+@media (max-width:359px){
+  .logo b{font-size:17px}
+  .logo .mk{width:30px;height:30px;font-size:13px}
+  .hd{gap:8px}
+  .hd .ask{font-size:14px;padding:9px 10px}
+  .btn{font-size:13px;padding:14px 2px}
+  td .nb{white-space:normal;text-wrap-mode:wrap}
+}
+@media (min-width:820px){
+  .hd{height:76px}
+  .hd nav{display:flex}
+  .hd .tel{display:block}
+  .hd .ask{display:none}
+  .hero .ph0{aspect-ratio:16/7.6}
+  .hero h1{padding-bottom:30px}
+  .hero .copy{padding:22px 20px 40px}
+  .job{grid-template-columns:5fr 6fr;align-items:center}
+  .job:nth-child(even){grid-template-columns:6fr 5fr}
+  .job:nth-child(even) .ph{order:2}
+  .job .t{padding:26px 34px}
+  .job h3{font-size:25px}
+  .job p{font-size:17px}
+  .gal{grid-template-columns:repeat(3,1fr);gap:14px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:start}
+  .two>*{min-width:0}
+  .two h3.sub:first-child{margin-top:26px}
+  .contact .box{grid-template-columns:1fr 1fr}
+  .bar{display:none}
+  footer{padding-bottom:26px}
+}
+/* motion: 静かな動きだけ */
+.js [data-r]{opacity:0;transform:translateY(10px)}
+.js [data-r="f"]{transform:none}
+.js [data-r].in{opacity:1;transform:none;transition:opacity .8s ease var(--d,0ms),transform 1s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+.js h2::after{transform:scaleX(0)}
+.js h2.in::after{transform:none;transition:transform .9s cubic-bezier(.65,0,.35,1) .15s}
+.js .ph{clip-path:inset(0 100% 0 0)}
+.js .ph img{transform:scale(1.07)}
+.js .in .ph,.js .ph.in{clip-path:inset(0);transition:clip-path 1.1s cubic-bezier(.65,0,.35,1) var(--d,0ms)}
+.js .in .ph img,.js .ph.in img{transform:none;transition:transform 1.7s cubic-bezier(.2,.7,.2,1) var(--d,0ms)}
+@media (hover:hover){
+  .job:hover .ph img,.js .job.in:hover .ph img{transform:scale(1.035);transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+}
+.hero .ph0 img{animation:drift 24s ease-out both}
+@keyframes drift{from{transform:scale(1.08)}to{transform:scale(1)}}
+.js .hero h1 .ln>span{transform:translateY(104%)}
+.js .hero .copy p{opacity:0}
+.js .hero .copy .in::before{transform:scaleX(0)}
+.js.ready .hero h1 .ln>span{transform:none;transition:transform 1s cubic-bezier(.2,.7,.2,1) .2s}
+.js.ready .hero h1 .ln+.ln>span{transition-delay:.35s}
+.js.ready .hero .copy .in::before{transform:none;transition:transform 1s cubic-bezier(.65,0,.35,1) .6s}
+.js.ready .hero .copy p{opacity:1;transition:opacity .9s ease .85s}
+@media (prefers-reduced-motion:reduce){.hero .ph0 img{animation:none}}
+@media print{.js [data-r],.js .hero .copy p{opacity:1!important;transform:none!important}.js .ph{clip-path:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="株式会社豊工業 トップ">
+      <span class="mk" aria-hidden="true">YK</span>
+      <span><b>株式会社豊工業</b><small>Yutaka Kougyou</small></span>
+    </a>
+    <nav aria-label="ページ内の案内"><a href="#rinen">理念</a><a href="#works">業務内容</a><a href="#records">施工の記録</a><a href="#team">体制と機械・車両</a><a href="#company">会社概要</a></nav>
+    <a class="tel" href="tel:0729578553"><b>072-957-8553</b><small>事業所本部</small></a>
+    <a class="ask" href="#contact">お問い合わせ</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="ph0"><img src="img/hero.jpg" alt="砕石を積み込む自社のバックホウ" width="1280" height="960">
+    <h1><span class="in"><span class="ln"><span>羽曳野から、</span></span><span class="ln"><span>豊かな環境を<wbr>目指して。</span></span></span></h1>
+  </div>
+  <div class="copy"><div class="in">
+    <p>株式会社豊工業は、<wbr>大阪府羽曳野市から<wbr>関西一円まで、<wbr><span class="nb">土木・造成・舗装・下水などの</span><wbr>工事を、<wbr>自社の技術者と重機で<wbr>施工しています。</p>
+  </div></div>
+</div>
+
+<section id="rinen" class="rinen">
+  <div class="wrap">
+    <h2>理念</h2>
+    <ul class="q">
+      <li><small>指導者は</small>すべてを教える<wbr>義務がある。</li>
+      <li><small>作業者は</small>すべてを守る<wbr>責任がある。</li>
+    </ul>
+    <p>私たちは<wbr>この理念のもと、<wbr>豊かな社会づくりに<wbr>貢献します。</p>
+  </div>
+</section>
+
+<section id="works">
+  <div class="wrap">
+    <h2>業務内容</h2>
+    <p class="lead"><span class="nb">土木・造成・舗装・</span><wbr><span class="nb">下水・外構・左官の</span><wbr>各工事を、<wbr>自社で施工します。</p>
+    <ul class="jobs">
+      <li class="job"><div class="ph"><img src="img/w_doboku.jpg" alt="法面を掘削するバックホウ" width="1200" height="900"></div><div class="t"><h3>土木工事全般</h3><p>重機土木作業は<wbr>お任せください</p></div></li>
+      <li class="job"><div class="ph"><img src="img/w_hosou.jpg" alt="舗装を終えた造成地の道路" width="1200" height="900"></div><div class="t"><h3>宅地造成工事・<wbr>舗装工事</h3><p>宅地造成工事、<wbr>舗装工事は<wbr>お任せください</p></div></li>
+      <li class="job"><div class="ph"><img src="img/w_gesui.jpg" alt="下水道の本管の布設" width="1200" height="900"></div><div class="t"><h3>下水工事</h3><p>下水排水工事も<wbr>お任せください</p></div></li>
+      <li class="job"><div class="ph"><img src="img/w_gaikou.jpg" alt="ブロック塀へのフェンスの取り付け" width="1200" height="900"></div><div class="t"><h3>外構工事・<wbr>左官工事</h3><p>外構工事から<wbr>左官工事まで<wbr>承っております</p></div></li>
+    </ul>
+    <p class="also">このほか、<wbr>解体工事、<wbr>水道工事、<wbr><span class="nb">各種建設業の</span><wbr>施工管理請負も<wbr>承ります。</p>
+  </div>
+</section>
+
+<section id="records" class="soft">
+  <div class="wrap">
+    <h2>施工の記録</h2>
+    <p class="lead">現場で撮影した<wbr>記録写真の<wbr>一部です。</p>
+    <ul class="gal">
+      <li><figure><div class="ph"><img src="img/g1.jpg" alt="舗装を終えた造成地の道路と側溝" width="1000" height="750"></div><figcaption>造成地内の<wbr>道路舗装</figcaption></figure></li>
+      <li><figure><div class="ph"><img src="img/g2.jpg" alt="完了した宅地造成の現場" width="1000" height="750"></div><figcaption>宅地造成<wbr>（完了）</figcaption></figure></li>
+      <li><figure><div class="ph"><img src="img/g3.jpg" alt="側溝と舗装を終えた宅地" width="900" height="675"></div><figcaption>側溝の設置と<wbr>道路舗装</figcaption></figure></li>
+      <li><figure><div class="ph"><img src="img/g4.jpg" alt="舗装を終えた道路と造成地" width="900" height="675"></div><figcaption>道路舗装<wbr>（完了）</figcaption></figure></li>
+      <li><figure><div class="ph"><img src="img/g5.jpg" alt="擁壁の型枠へのコンクリート打設" width="1000" height="750"></div><figcaption>擁壁の<wbr>コンクリート打設</figcaption></figure></li>
+      <li><figure><div class="ph"><img src="img/g6.jpg" alt="小型バックホウによるダンプトラックへの残土の積み込み" width="1000" height="750"></div><figcaption>残土の<wbr>積み込み</figcaption></figure></li>
+    </ul>
+  </div>
+</section>
+
+<section id="team">
+  <div class="wrap">
+    <h2>体制と<wbr><span class="nb">機械・車両</span></h2>
+    <p class="lead">技術者、<wbr>重機オペレーター、<wbr>土工が<wbr>在籍し、<wbr>自社の機械と車両で<wbr>施工します。</p>
+    <dl class="nums">
+      <div><dt>技術者</dt><dd>10<small>名</small></dd></div>
+      <div><dt>重機<wbr>オペレーター</dt><dd>5<small>名</small></dd></div>
+      <div><dt>土工</dt><dd>10<small>名</small></dd></div>
+    </dl>
+    <h3 class="sub">自社の機械・車両</h3>
+    <div class="two">
+      <table class="mach">
+        <tr><th>バックホウ</th><td>0.45m³</td><td>2台</td></tr>
+        <tr><th>バックホウ</th><td><span class="nb">0.2m³・0.1m³</span></td><td>計3台</td></tr>
+        <tr><th>ダンプトラック</th><td>10t</td><td>1台</td></tr>
+        <tr><th>ダンプトラック</th><td>4t</td><td>2台</td></tr>
+      </table>
+      <table class="mach">
+        <tr><th>ダンプトラック</th><td>3t</td><td>4台</td></tr>
+        <tr><th>ダンプトラック</th><td>2t</td><td>1台</td></tr>
+        <tr><th>軽トラック</th><td></td><td>4台</td></tr>
+        <tr><th>営業車</th><td></td><td>3台</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="message" class="soft msg">
+  <div class="wrap">
+    <h2>信頼と技術力</h2>
+    <p>私たちは、<wbr>変わりゆく時代の<wbr>多様なニーズに、<wbr>確かな技術力で<wbr>お応えできるよう、<wbr>社員一丸となって<wbr>技術力の向上に<wbr>努めていきます。</p>
+    <p>今後も、<wbr>お客様に<wbr>ご満足いただける<wbr>技術を<wbr>提供できるよう<wbr>努力を重ねて<wbr>まいります。</p>
+    <p class="sign">代表取締役 <b>北川 豊</b></p>
+  </div>
+</section>
+
+<section id="company">
+  <div class="wrap">
+    <h2>会社概要</h2>
+    <table style="margin-top:26px">
+      <tr><th>会社名</th><td>株式会社豊工業</td></tr>
+      <tr><th>代表者</th><td>代表取締役 北川 豊</td></tr>
+      <tr><th>創業</th><td>平成17年1月</td></tr>
+      <tr><th>法人設立</th><td>平成25年6月</td></tr>
+      <tr><th>資本金</th><td>500万円</td></tr>
+      <tr><th>従業員数</th><td><span class="ib">技術者10名、</span><span class="ib">重機オペレーター5名、</span><span class="ib">土工10名</span></td></tr>
+      <tr><th>本社</th><td><span class="ib">〒583-0871</span> <span class="ib">大阪府羽曳野市</span><span class="ib">野々上3-7-20</span><br><span class="ib">TEL 072-915-1901</span> <span class="ib">FAX 072-915-1902</span></td></tr>
+      <tr><th>事業所本部</th><td><span class="ib">〒583-0842</span> <span class="ib">大阪府羽曳野市</span><span class="ib">飛鳥739番地の1</span><br><span class="ib">TEL 072-957-8553</span> <span class="ib">FAX 072-957-8554</span></td></tr>
+      <tr><th>建設業許可</th><td><span class="ib">大阪府知事許可</span><span class="ib">（般-5）第140020号</span><br><span class="ib">土木工事業、</span><span class="ib">とび・土工工事業、</span><span class="ib">舗装工事業、</span><span class="ib">解体工事業、</span><span class="ib">水道施設工事業</span></td></tr>
+      <tr><th>その他の許可</th><td><span class="ib">産業廃棄物収集運搬業許可</span> <span class="ib">第02700173268号</span></td></tr>
+      <tr><th>取引銀行</th><td><span class="ib">池田泉州銀行、</span><span class="ib">りそな銀行、</span><span class="ib">大阪信用金庫</span></td></tr>
+    </table>
+    <div class="plan">
+      <span class="tag">新しく加える欄のご提案</span>
+      <p>採用情報の欄です。<wbr>重機オペレーターや<wbr>土工などの<wbr>募集内容を、<wbr>ここに掲載できます。</p>
+    </div>
+  </div>
+</section>
+
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2>お問い合わせ</h2>
+    <p class="lead">工事のご相談・<wbr>お見積りのご依頼は、<wbr>お電話または<wbr>メールで<wbr>お問い合わせください。</p>
+    <div class="box">
+      <a class="tel" href="tel:0729578553"><small>事業所本部</small><b><i>TEL</i>072-957-8553</b><span>FAX 072-957-8554</span></a>
+      <a class="mail" href="mailto:yutakakougyou528@kawachi.zaq.ne.jp">メールで問い合わせる<span>yutakakougyou528@<wbr>kawachi.zaq.ne.jp</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer><div class="wrap">© 株式会社豊工業<br><span class="ib">ホームページの改善を</span><span class="ib">ご提案するための案です。</span><span class="ib">掲載内容は、</span><span class="ib">ご確認の上、確定します。</span></div></footer>
+<div class="bar"><a class="btn btn-k" href="tel:0729578553">電話をかける</a><a class="btn btn-o" href="mailto:yutakakougyou528@kawachi.zaq.ne.jp">メールで問い合わせる</a></div>
+<script>
+(function(){
+  var d=document.documentElement;
+  if((window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)||!('IntersectionObserver' in window)){return;}
+  d.classList.add('js');
+  requestAnimationFrame(function(){requestAnimationFrame(function(){d.classList.add('ready');});});
+  var hd=document.querySelector('header');
+  function sc(){hd.classList.toggle('sc',window.scrollY>8);}
+  window.addEventListener('scroll',sc,{passive:true});sc();
+  var sets=[['section h2','r',0],['section .lead','r',0],['.rinen .q li','r',160],['.rinen p','r',0],['.job','r',0],['.also','r',0],['.gal li','ph',70],['.nums div','r',90],['h3.sub','r',0],['table tr','f',50],['.msg p','r',0],['.plan','r',0],['.contact .box>a','r',110]];
+  var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -7% 0px',threshold:0});
+  sets.forEach(function(s){
+    Array.prototype.forEach.call(document.querySelectorAll(s[0]),function(el){
+      if(s[1]!=='ph'){el.setAttribute('data-r',s[1]);}
+      if(s[2]){var i=Array.prototype.indexOf.call(el.parentNode.children,el);el.style.setProperty('--d',Math.min(i*s[2],440)+'ms');}
+      io.observe(el);
+    });
+  });
+})();
+</script>
+</body>
+</html>

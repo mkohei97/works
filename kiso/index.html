@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>いしずえ基礎（制作例）</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Kaku+Gothic+New:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#EDEEEB; --paper:#FFFFFF; --ink:#1D262D; --sub:#4E585F; --line:#C9CDCB;
+  --ply:#C9B48A; --ply-soft:#F3EDE0; --orange:#C2560C; --orange-dk:#9E4408; --line-or:#E2640F;
+  --head:"Zen Kaku Gothic New","Noto Sans CJK JP","Hiragino Sans",sans-serif;
+  --body:"BIZ UDPGothic","Noto Sans CJK JP","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.9;word-break:auto-phrase}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--orange);outline-offset:3px}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.notice{background:var(--ink);color:#fff;font-size:13px;line-height:1.6;text-align:center;padding:6px 16px}
+header{background:var(--paper);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:12px;height:64px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo b{font-family:var(--head);font-weight:900;font-size:21px;letter-spacing:.04em}
+.logo small{display:block;font-size:12px;color:var(--sub);line-height:1.3}
+.mark{width:34px;height:34px;flex-shrink:0}
+.hd nav{display:none;gap:22px;font-size:15px;font-weight:700}
+.hd nav a{text-decoration:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--body);font-weight:700;font-size:16px;text-decoration:none;border-radius:4px;padding:12px 20px;line-height:1.3;border:2px solid transparent}
+.btn-o{background:var(--orange);color:#fff}
+.btn-o:hover{background:var(--orange-dk)}
+.btn-l{border-color:var(--ink);background:var(--paper)}
+.hd .btn{padding:8px 14px;font-size:15px}
+/* hero */
+.hero{background:var(--paper);border-bottom:1px solid var(--line);overflow:hidden}
+.hero .wrap{display:grid;gap:8px;padding-top:40px;padding-bottom:36px}
+.hero h1 em{font-style:normal;white-space:nowrap}
+.hero h1{font-family:var(--head);font-weight:900;font-size:clamp(38px,10vw,72px);line-height:1.25;letter-spacing:.02em;margin:0}
+.hero p.lead{font-size:17px;color:var(--sub);margin:14px 0 0;max-width:34em}
+.section-draw{margin:22px -8px 0}
+.section-draw svg{width:100%;height:auto}
+.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+/* sections */
+section{padding:64px 0}
+h2{font-family:var(--head);font-weight:900;font-size:clamp(28px,6.4vw,40px);line-height:1.4;margin:0 0 10px;letter-spacing:.02em}
+.h2-lead{color:var(--sub);margin:0 0 30px;max-width:36em}
+.works{display:grid;gap:16px}
+.work{background:var(--paper);border:1px solid var(--line);padding:20px}
+.work h3{font-family:var(--head);font-size:21px;margin:12px 0 4px;line-height:1.5}
+.work p{margin:0;color:var(--sub);font-size:16px;line-height:1.8}
+.work svg{height:96px;width:100%}
+/* recruit */
+.recruit{background:var(--ink);color:#fff}
+.recruit .h2-lead{color:#C9D0D4}
+.recruit h2 em{font-style:normal;border-bottom:4px solid var(--orange)}
+.points{display:grid;gap:14px;margin-bottom:44px}
+.point{border-left:4px solid var(--ply);padding:4px 0 4px 16px}
+.point b{font-family:var(--head);font-size:20px;display:block;line-height:1.5}
+.point span{color:#C9D0D4;font-size:16px}
+h3.sub{font-family:var(--head);font-size:22px;margin:40px 0 16px;line-height:1.5}
+.day{list-style:none;margin:0;padding:0;border-left:2px dashed #66727A;margin-left:8px}
+.day li{position:relative;padding:0 0 18px 26px}
+.day li::before{content:"";position:absolute;left:-7px;top:9px;width:12px;height:12px;border-radius:50%;background:var(--orange)}
+.day time{font-family:var(--head);font-weight:700;font-size:18px;display:block;line-height:1.5}
+.day span{color:#C9D0D4;font-size:16px}
+.voices{display:grid;gap:14px}
+.voice{background:#26323A;padding:20px;border-top:3px solid var(--ply)}
+.voice p{margin:0 0 10px;font-size:16px;line-height:1.85}
+.voice cite{font-style:normal;color:#C9D0D4;font-size:15px}
+.license{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.license li{background:var(--ply-soft);color:var(--ink);font-weight:700;font-size:16px;padding:6px 12px;border-radius:3px}
+table.terms{width:100%;border-collapse:collapse;background:var(--paper);color:var(--ink);font-size:16px}
+table.terms th,table.terms td{text-align:left;vertical-align:top;padding:14px 14px;border-bottom:1px solid var(--line);line-height:1.7}
+table.terms th{width:7em;background:#F6F7F5;font-weight:700;white-space:nowrap}
+.terms-note{font-size:15px;color:#C9D0D4;margin-top:10px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:10px;counter-reset:f}
+.flow li{counter-increment:f;display:flex;gap:14px;align-items:flex-start;background:var(--paper);color:var(--ink);padding:16px}
+.flow li::before{content:counter(f);flex-shrink:0;width:32px;height:32px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;font-family:var(--head)}
+.flow b{display:block;font-size:17px;line-height:1.5}
+.flow span{font-size:16px;color:var(--sub)}
+.apply{margin-top:34px;background:var(--paper);color:var(--ink);padding:24px 20px}
+.apply h3{font-family:var(--head);font-size:22px;margin:0 0 6px}
+.apply p{margin:0 0 16px;color:var(--sub);font-size:16px}
+.apply .btns{display:grid;gap:10px}
+/* company */
+.company table{width:100%;border-collapse:collapse;background:var(--paper);font-size:16px}
+.company th,.company td{text-align:left;vertical-align:top;padding:14px;border-bottom:1px solid var(--line);line-height:1.7}
+.company th{width:7em;background:#F6F7F5;white-space:nowrap}
+footer{background:var(--paper);border-top:1px solid var(--line);padding:28px 0 100px;font-size:14px;color:var(--sub)}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--line)}
+.bar .btn{padding:12px 8px}
+@media (min-width:760px){
+  .hd nav{display:flex}
+  .hero .wrap{grid-template-columns:1.05fr 1fr;align-items:center;padding-top:64px;padding-bottom:56px;gap:32px}
+  .section-draw{margin-top:0}
+  .works{grid-template-columns:repeat(3,1fr)}
+  .points{grid-template-columns:repeat(3,1fr)}
+  .voices{grid-template-columns:1fr 1fr}
+  .apply .btns{grid-template-columns:1fr 1fr}
+  .bar{display:none}
+  footer{padding-bottom:28px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .draw-line{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 1.6s ease-out .3s forwards}
+  @keyframes draw{to{stroke-dashoffset:0}}
+}
+</style>
+</head>
+<body>
+<div class="notice">ホームページの制作例です。社名・人物・数字・連絡先は架空のものです</div>
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="いしずえ基礎 トップ">
+      <svg class="mark" viewBox="0 0 34 34" aria-hidden="true"><rect x="1" y="20" width="32" height="12" fill="#1D262D"/><rect x="6" y="6" width="5" height="14" fill="#1D262D"/><rect x="23" y="6" width="5" height="14" fill="#1D262D"/><rect x="1" y="17" width="32" height="2" fill="#E2640F"/></svg>
+      <span><b>いしずえ基礎</b><small>住宅とビルの基礎工事</small></span>
+    </a>
+    <nav aria-label="ページ内の案内"><a href="#works">事業内容</a><a href="#recruit">採用</a><a href="#company">会社概要</a></nav>
+    <a class="btn btn-o" href="#apply">応募する</a>
+  </div>
+</header>
+
+<main id="top">
+<div class="hero">
+  <div class="wrap">
+    <div>
+      <h1>建物を支える、<br>最初の仕事。</h1>
+      <p class="lead">大阪市城東区を拠点に、住宅とビルの基礎工事を手がけています。目に見えない地面の下から、街の建物を守っています。</p>
+      <div class="hero-cta">
+        <a class="btn btn-o" href="#recruit">採用情報を見る</a>
+        <a class="btn btn-l" href="tel:0600000000">工事のご相談 06-0000-0000</a>
+      </div>
+    </div>
+    <div class="section-draw" aria-hidden="true">
+      <svg viewBox="0 0 520 300" role="img" aria-label="ベタ基礎の断面の図">
+        <defs>
+          <pattern id="soil" width="10" height="10" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="10" stroke="#B9BDBA" stroke-width="1.4"/></pattern>
+          <pattern id="stone" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#8D9490"/><circle cx="9" cy="8" r="1.3" fill="#8D9490"/></pattern>
+        </defs>
+        <rect x="0" y="150" width="520" height="150" fill="url(#soil)"/>
+        <line x1="0" y1="150" x2="520" y2="150" stroke="#1D262D" stroke-width="2"/>
+        <rect x="50" y="222" width="420" height="22" fill="#F6F7F5"/><rect x="50" y="222" width="420" height="22" fill="url(#stone)" stroke="#4E585F"/>
+        <rect x="50" y="215" width="420" height="7" fill="#D5D8D6" stroke="#4E585F"/>
+        <g class="draw-line" fill="#FFFFFF" stroke="#1D262D" stroke-width="2.5">
+          <path d="M50 215 V180 H80 V92 H118 V180 H402 V92 H440 V180 H470 V215 Z"/>
+        </g>
+        <g stroke="#1D262D" stroke-width="1.5" fill="none">
+          <line x1="60" y1="192" x2="460" y2="192" stroke-dasharray="7 4"/>
+          <line x1="60" y1="205" x2="460" y2="205" stroke-dasharray="7 4"/>
+          <line x1="92" y1="100" x2="92" y2="205"/><line x1="106" y1="100" x2="106" y2="205"/>
+          <line x1="414" y1="100" x2="414" y2="205"/><line x1="428" y1="100" x2="428" y2="205"/>
+        </g>
+        <g stroke="#C9B48A" stroke-width="5"><line x1="24" y1="56" x2="24" y2="150"/><line x1="496" y1="56" x2="496" y2="150"/></g>
+        <line x1="18" y1="70" x2="502" y2="70" stroke="#C9B48A" stroke-width="7"/>
+        <line x1="24" y1="80" x2="496" y2="80" stroke="#E2640F" stroke-width="2.5"/>
+        <g font-family="BIZ UDPGothic, sans-serif" font-size="14" font-weight="700">
+          <text x="150" y="104" fill="#E2640F">水糸（高さと位置の基準）</text>
+          <text x="186" y="172" fill="#1D262D">底盤（ベース）</text>
+          <text x="124" y="124" fill="#1D262D">立ち上がり</text>
+          <text x="196" y="270" fill="#4E585F">砕石と捨てコンクリート</text>
+          <text x="300" y="142" fill="#4E585F" font-weight="400">地面</text>
+        </g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<section id="works">
+  <div class="wrap">
+    <h2>事業内容</h2>
+    <p class="h2-lead">掘削から鉄筋・型枠の組み立て、コンクリートの打設まで、自社の職人で一貫して行います。</p>
+    <div class="works">
+      <article class="work">
+        <svg viewBox="0 0 200 96" aria-hidden="true"><rect x="20" y="58" width="160" height="22" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><rect x="40" y="30" width="18" height="28" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><rect x="142" y="30" width="18" height="28" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><path d="M30 30 L100 6 L170 30" fill="none" stroke="#4E585F" stroke-width="1.5" stroke-dasharray="4 4"/></svg>
+        <h3>住宅の基礎</h3>
+        <p>戸建て住宅のベタ基礎・布基礎。工務店やハウスメーカーからのご依頼を承ります</p>
+      </article>
+      <article class="work">
+        <svg viewBox="0 0 200 96" aria-hidden="true"><rect x="30" y="62" width="140" height="20" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><g fill="none" stroke="#4E585F" stroke-width="1.5" stroke-dasharray="4 4"><rect x="60" y="8" width="80" height="54"/><line x1="60" y1="26" x2="140" y2="26"/><line x1="60" y1="44" x2="140" y2="44"/></g><g fill="#1D262D"><rect x="56" y="82" width="8" height="12"/><rect x="136" y="82" width="8" height="12"/></g></svg>
+        <h3>ビル・店舗の基礎</h3>
+        <p>中低層の建物の基礎と地中梁。規模の大きな現場は協力会社と連携して進めます</p>
+      </article>
+      <article class="work">
+        <svg viewBox="0 0 200 96" aria-hidden="true"><line x1="10" y1="76" x2="190" y2="76" stroke="#1D262D" stroke-width="2"/><rect x="24" y="52" width="60" height="24" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><rect x="110" y="40" width="10" height="36" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><rect x="150" y="40" width="10" height="36" fill="#EDEEEB" stroke="#1D262D" stroke-width="2"/><line x1="110" y1="44" x2="160" y2="44" stroke="#4E585F" stroke-width="1.5"/></svg>
+        <h3>外構・土間コンクリート</h3>
+        <p>駐車場の土間、ブロック塀の基礎、門柱周りなど、小規模な工事も承ります</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="recruit" class="recruit">
+  <div class="wrap">
+    <h2>未経験から、<em style="white-space:nowrap">基礎のプロへ。</em></h2>
+    <p class="h2-lead">今、基礎工事の職人と見習いを募集しています。道具の名前から親方と先輩が1つずつ教えます。</p>
+    <div class="points">
+      <div class="point"><b>日曜・雨天時は休み</b><span>月の休みは6〜8日。現場は8:00〜17:00です</span></div>
+      <div class="point"><b>資格取得の費用は会社が負担</b><span>仕事に必要な資格は、取得にかかる費用を会社が負担し、講習日の日当も支給します</span></div>
+      <div class="point"><b>自宅から現場へ直行可能</b><span>大阪市内と近隣の市の現場が中心。社用車での乗り合わせもできます</span></div>
+    </div>
+
+    <h3 class="sub">1日の流れ</h3>
+    <ol class="day">
+      <li><time>7:30</time><span>会社に集合して移動、または現場へ直行。作業開始前に段取りを全員で確認します</span></li>
+      <li><time>8:00</time><span>作業開始。鉄筋を組み立て、型枠を建て込みます</span></li>
+      <li><time>12:00</time><span>昼休み。1時間しっかり休みます</span></li>
+      <li><time>13:00</time><span>午後の作業。コンクリートを打設する日は、職人全員で一気に仕上げます</span></li>
+      <li><time>17:00</time><span>片付けを終えて解散</span></li>
+    </ol>
+
+    <h3 class="sub">先輩の声</h3>
+    <div class="voices">
+      <div class="voice"><p>前は飲食の仕事でした。最初は道具の名前も分かりませんでしたが、2年目の今は型枠を任されています。自分が打った基礎の上に家が建つのを見ると、うれしくなります。</p><cite>入社2年目・20代</cite></div>
+      <div class="voice"><p>子どもが生まれたのを機に入りました。日曜が基本休みなので、家族と過ごす時間が取れています。資格の講習も会社持ちで、2年で3つ取りました。</p><cite>入社5年目・30代</cite></div>
+    </div>
+
+    <h3 class="sub">会社負担で取得できる資格</h3>
+    <ul class="license">
+      <li>玉掛け</li><li>小型移動式クレーン</li><li>車両系建設機械（整地等）</li><li>型枠施工技能士</li><li>鉄筋施工技能士</li><li>中型・大型自動車免許</li>
+    </ul>
+
+    <h3 class="sub">募集要項</h3>
+    <table class="terms">
+      <tr><th>職種</th><td>基礎工事の職人（未経験・見習い可）</td></tr>
+      <tr><th>給与</th><td>日給12,000円〜18,000円（経験・資格による）<br>月収例：約29万〜43万円（月24日勤務の場合）</td></tr>
+      <tr><th>休日・休暇</th><td>日曜・雨天時・年末年始・夏季休暇</td></tr>
+      <tr><th>待遇</th><td>社会保険加入・交通費支給・作業着と道具の支給・資格取得の費用負担</td></tr>
+      <tr><th>応募資格</th><td>経験は問いません。普通自動車免許をお持ちの方は歓迎します</td></tr>
+    </table>
+    
+    <h3 class="sub">応募から入社まで</h3>
+    <ol class="flow">
+      <li><div><b>電話かフォームで応募</b><span>履歴書は面接当日の持参で構いません</span></div></li>
+      <li><div><b>面接・現場の見学</b><span>実際の現場を見学し、仕事の様子を確認できます</span></div></li>
+      <li><div><b>1週間以内に結果をご連絡</b><span>入社日は相談して決めます</span></div></li>
+    </ol>
+
+    <div class="apply" id="apply">
+      <h3>まずは話を聞くだけでも</h3>
+      <p>平日8:00〜18:00。採用担当が対応します</p>
+      <div class="btns">
+        <a class="btn btn-o" href="tel:0600000000">電話で相談・応募 06-0000-0000</a>
+        <a class="btn btn-l" href="#apply">応募・お問い合わせフォーム</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="company" class="company">
+  <div class="wrap">
+    <h2>会社概要</h2>
+    <table>
+      <tr><th>社名</th><td>株式会社いしずえ基礎</td></tr>
+      <tr><th>所在地</th><td>大阪府大阪市城東区</td></tr>
+      <tr><th>事業内容</th><td>住宅・ビルの基礎工事、外構工事、土間コンクリート工事</td></tr>
+      <tr><th>建設業許可</th><td>大阪府知事許可（般-00）第000000号</td></tr>
+      <tr><th>電話番号</th><td>06-0000-0000</td></tr>
+    </table>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">© 株式会社いしずえ基礎</div></footer>
+<div class="bar"><a class="btn btn-l" href="tel:0600000000">電話で問い合わせ</a><a class="btn btn-o" href="#apply">応募する</a></div>
+</body>
+</html>

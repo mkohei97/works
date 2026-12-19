@@ -84,6 +84,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.7}
   .card{animation:in .45s cubic-bezier(.2,.8,.2,1)}
   @keyframes in{from{opacity:0;transform:translateY(12px) scale(.99)}to{opacity:1;transform:none}}
 }
+.known{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}.known li{padding:6px 12px;border-radius:8px;background:rgba(29,29,31,.05);color:var(--ink);font-size:16px;line-height:1.5}
 </style>
 </head>
 <body>
@@ -105,7 +106,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.7}
   var NY=[];for(var i=0;i<=30;i++)NY.push(i+'年');
   var NM=[];for(var j=0;j<=11;j++)NM.push(j+'か月');
   var NS=[];for(var k=1;k<=20;k++)NS.push(k+'店舗');NS.push('21店舗以上');
-  // 質問の中身。type: sel（プルダウン）/ multi（複数選ぶ）/ one（1つ選ぶ）/ text / area
+  // 質問の中身。type: sel（プルダウン）/ multi（複数選ぶ）/ one（1つ選ぶ）/ text / area / known（伺っていることを見せるだけ）
   var Q=[
    {sec:'経歴',t:'西菱電機に|勤めていた期間',h:'おおよそで大丈夫です。月が分からなければ「分からない」を選んでください。',f:[
      {id:'q1from',lb:'入社',row:[['q1fy',Y],['q1fm',M]]},{id:'q1to',lb:'退社',row:[['q1ty',Y],['q1tm',M]]}]},
@@ -114,9 +115,10 @@ textarea{min-height:120px;resize:vertical;line-height:1.7}
    {sec:'経歴',t:'店長時代の実績で、|ホームページに|載せたいもの',h:'当てはまるものを、いくつでも選んでください。',f:[
      {id:'q3',type:'multi',opt:['表彰','売上・成績の向上','顧客満足度の向上','スタッフや店長の育成','新店の立ち上げ','店舗の立て直し']},
      {id:'q3d',type:'area',lb:'具体的な内容',small:'任意',ph:'例：2015年 地区の表彰。担当店舗の顧客満足度を1年で地区の上位に。'}]},
-   {sec:'経歴',t:'ドコモCS関西の|研修センターへ出向中に|担当していたこと',h:'当てはまるものを、いくつでも選んでください。',f:[
-     {id:'q4',type:'multi',opt:['研修の講師','研修の企画','臨店','教材づくり','講師の育成']},
-     {id:'q4d',type:'text',lb:'そのほか',small:'任意',ph:'例：新任店長研修の担当'},
+   {sec:'経歴',t:'ドコモCS関西の|研修センターでの|担当と、|出向を始めた時期',h:'出向中は、|次のことを|担当されていたと|伺っています。|ほかにもあれば、|教えてください。',f:[
+     {id:'q4k',type:'known',lb:'伺っている担当',opt:['研修の講師','研修の企画','臨店','教材づくり','講師の育成']},
+     {id:'q4d',type:'area',lb:'これ以外の担当',small:'あれば',ph:'例：ロールプレイングコンテストの運営'},
+     {id:'q4n',type:'one',opt:['これ以外はありません']},
      {id:'q4y',lb:'出向を始めた時期',small:'分かれば',row:[['q4y',Y],['q4m',M]]}]},
    {sec:'経歴',t:'出向中に、|課題解決臨店で|回った店舗の数',h:'おおよそで大丈夫です。',f:[
      {id:'q5',type:'one',opt:['10店舗まで','11〜30店舗','31〜50店舗','51〜100店舗','101店舗以上','分からない']}]},
@@ -190,6 +192,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.7}
     var d=el('div','f');
     if(f.lb){var l=el('span','lb',f.lb);if(f.small)l.appendChild(el('small',null,f.small));d.appendChild(l);}
     if(f.row){var r=el('div','row');f.row.forEach(function(p,i){var s=sel(p[0],p[1]);s.setAttribute('aria-label',(f.lb||'')+(i?'の月':''));r.appendChild(s);});d.appendChild(r);return d;}
+    if(f.type==='known'){var kl=el('ul','known');f.opt.forEach(function(v){kl.appendChild(el('li',null,v));});d.appendChild(kl);return d;}
     if(f.type==='multi'||f.type==='one'){d.appendChild(chips(f,f.type==='multi'));return d;}
     var i=f.type==='area'?el('textarea'):el('input');if(f.type!=='area')i.type='text';
     i.id=f.id;i.value=A[f.id]||'';if(f.ph)i.placeholder=f.ph;i.setAttribute('aria-label',f.lb||P(Q[step-1].t));
@@ -201,6 +204,7 @@ textarea{min-height:120px;resize:vertical;line-height:1.7}
       var v='';
       if(f.row){var parts=f.row.map(function(p){return A[p[0]]||'';});
         if(parts.join('')){v=parts.filter(Boolean).join('');}}
+      else if(f.type==='known'){v='';}
       else if(f.type==='multi'){v=(A[f.id]||[]).join('、');}
       else{v=(A[f.id]||'').trim();}
       if(v)out.push((f.lb?f.lb+'：':'')+v);});

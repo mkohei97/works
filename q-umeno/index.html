@@ -1,0 +1,248 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>ホームページの材料のご質問</title>
+<meta property="og:title" content="ホームページの材料のご質問">
+<meta property="og:description" content="1問ずつ答えられます。途中でやめても、この端末に残ります。">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1E2430; --sub:#566070; --line:#D9DFE6; --bg:#F4F6F8; --card:#FFFFFF;
+  --ac:#1F4E79; --ac-dk:#163B5C; --ac-lt:#E7EFF7; --ok:#1F6B4A;
+  --font:"Noto Sans JP","Noto Sans CJK JP","Hiragino Sans",sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.75;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+.wrap{max-width:600px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left)) 120px max(16px,env(safe-area-inset-right))}
+/* 上の進み具合 */
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px}
+.bar .meter{height:6px;background:#E1E6EC;border-radius:3px;overflow:hidden}
+.bar .meter i{display:block;height:100%;width:0;background:var(--ac);transition:width .35s ease}
+.bar .count{margin:6px 0 0;font-size:16px;color:var(--sub);display:flex;justify-content:space-between}
+/* 1問のカード */
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px 20px 26px}
+.sec{margin:0 0 4px;font-size:16px;font-weight:700;color:var(--ac)}
+h1,h2{margin:0;font-size:22px;line-height:1.5;font-weight:700;letter-spacing:.02em}
+.help{margin:10px 0 0;color:var(--sub);font-size:16px}
+.fields{margin:20px 0 0;display:grid;gap:20px}
+.f>.lb{display:block;font-size:16px;font-weight:700;margin:0 0 8px}
+.f>.lb small{font-weight:400;color:var(--sub);margin-left:6px;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.row .to{color:var(--sub)}
+select,input[type=text],textarea{min-height:52px;padding:10px 12px;border:1px solid #B8C2CD;border-radius:10px;background:#fff;font-size:17px}
+select{padding-right:34px;appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,#566070 50%),linear-gradient(135deg,#566070 50%,transparent 50%);background-position:calc(100% - 18px) 23px,calc(100% - 12px) 23px;background-size:6px 6px;background-repeat:no-repeat}
+input[type=text],textarea{width:100%}
+textarea{min-height:120px;resize:vertical;line-height:1.7}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:8px 16px;border:1px solid #B8C2CD;border-radius:24px;background:#fff;cursor:pointer;font-size:17px;line-height:1.4;text-align:left}
+.chip[aria-pressed="true"],.chip[aria-checked="true"]{border-color:var(--ac);background:var(--ac-lt);color:var(--ac-dk);font-weight:700}
+.chip .mk{width:20px;height:20px;border:2px solid #8A96A3;border-radius:5px;flex:none;display:inline-flex;align-items:center;justify-content:center}
+.chip[role=radio] .mk{border-radius:50%}
+.chip[aria-pressed="true"] .mk,.chip[aria-checked="true"] .mk{border-color:var(--ac);background:var(--ac)}
+.chip[aria-pressed="true"] .mk::after{content:"";width:9px;height:5px;border:2px solid #fff;border-top:0;border-right:0;transform:rotate(-45deg) translate(1px,-1px)}
+.chip[aria-checked="true"] .mk::after{content:"";width:8px;height:8px;border-radius:50%;background:#fff}
+/* 下のボタン（固定はこの1つだけ） */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:6;background:rgba(244,246,248,.96);border-top:1px solid var(--line);padding:12px max(16px,env(safe-area-inset-left)) calc(12px + env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right))}
+.nav .in{max-width:600px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.btn{min-height:52px;padding:0 20px;border-radius:12px;border:1px solid var(--line);background:#fff;font-weight:700;cursor:pointer;font-size:17px}
+.btn.main{flex:1;background:var(--ac);border-color:var(--ac);color:#fff}
+.btn.main:hover{background:var(--ac-dk)}
+.btn.ghost{background:transparent;border-color:transparent;color:var(--sub);font-weight:500;padding:0 12px}
+.btn[hidden]{display:none}
+/* はじめと終わり */
+.intro p{margin:12px 0 0}
+.intro ul{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px}
+.intro li{padding-left:22px;position:relative;color:var(--sub);font-size:16px}
+.intro li::before{content:"";position:absolute;left:4px;top:.75em;width:8px;height:8px;border-radius:50%;background:var(--ac)}
+.sum{margin:18px 0 0;padding:0;list-style:none;border-top:1px solid var(--line)}
+.sum li{padding:12px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:start}
+.sum .q{font-size:16px;color:var(--sub);grid-column:1}
+.sum .a{grid-column:1;white-space:pre-wrap}
+.sum .a.none{color:#9A6A12}
+.sum button{grid-column:2;grid-row:1 / span 2;align-self:center;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:#fff;color:var(--ac);font-weight:700;cursor:pointer;font-size:16px}
+.send{margin:22px 0 0;display:grid;gap:10px}
+.send .btn{width:100%}
+.send .btn.line{background:#057A3E;border-color:#057A3E;color:#fff}
+.msg{margin:8px 0 0;font-size:16px;color:var(--ok);min-height:1.6em}
+.saved{font-size:16px;color:var(--sub)}
+@media (prefers-reduced-motion:no-preference){
+  .card{animation:in .28s ease}
+  @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="bar" id="bar" hidden><div class="meter"><i id="meter"></i></div><p class="count"><span id="qn"></span><span class="saved" id="saved"></span></p></div>
+  <main id="main"></main>
+</div>
+<nav class="nav" aria-label="質問の移動"><div class="in">
+  <button class="btn ghost" id="back" type="button">戻る</button>
+  <button class="btn" id="skip" type="button">あとで答える</button>
+  <button class="btn main" id="next" type="button">次へ</button>
+</div></nav>
+<script>
+(function(){
+  var KEY='umeno-hp-q-v1';
+  var NOW=2026;
+  function years(from,to){var a=[];for(var y=to;y>=from;y--)a.push(y+'年');return a;}
+  var Y=years(1985,NOW), M=['1月','2月','3月','4月','5月','6月','7月','8月','9月','10月','11月','12月'];
+  var NY=[];for(var i=0;i<=30;i++)NY.push(i+'年');
+  var NM=[];for(var j=0;j<=11;j++)NM.push(j+'か月');
+  var NS=[];for(var k=1;k<=20;k++)NS.push(k+'店舗');NS.push('21店舗以上');
+  // 質問の中身。type: sel（プルダウン）/ multi（複数選ぶ）/ one（1つ選ぶ）/ text / area
+  var Q=[
+   {sec:'経歴',t:'西菱電機に勤めていた期間',h:'おおよそで大丈夫です。月が分からなければ「分からない」を選んでください。',f:[
+     {id:'q1from',lb:'入社',row:[['q1fy',Y],['q1fm',M]]},{id:'q1to',lb:'退社',row:[['q1ty',Y],['q1tm',M]]}]},
+   {sec:'経歴',t:'ドコモショップの店長を|務めた年数と、|担当した店舗の数',h:'おおよそで大丈夫です。',f:[
+     {id:'q2len',lb:'店長を務めた期間',small:'年と月',row:[['q2y',NY],['q2m',NM]]},{id:'q2s',lb:'店長として担当した店舗の数',row:[['q2s',NS]]}]},
+   {sec:'経歴',t:'店長時代の実績で、|ホームページに載せたいもの',h:'当てはまるものを、いくつでも選んでください。',f:[
+     {id:'q3',type:'multi',opt:['表彰','売上・成績の向上','顧客満足度の向上','スタッフや店長の育成','新店の立ち上げ','店舗の立て直し']},
+     {id:'q3d',type:'area',lb:'具体的な内容',small:'任意',ph:'例：2015年 地区の表彰。担当店舗の顧客満足度を1年で地区の上位に。'}]},
+   {sec:'経歴',t:'ドコモCS関西の|研修センターへの出向中に|担当していたこと',h:'当てはまるものを、いくつでも選んでください。',f:[
+     {id:'q4',type:'multi',opt:['研修の講師','研修の企画','臨店','教材づくり','講師の育成']},
+     {id:'q4d',type:'text',lb:'そのほか',small:'任意',ph:'例：新任店長研修の担当'},
+     {id:'q4y',lb:'出向を始めた時期',small:'分かれば',row:[['q4y',Y],['q4m',M]]}]},
+   {sec:'経歴',t:'出向中に、|課題解決臨店で|回った店舗の数',h:'おおよそで大丈夫です。',f:[
+     {id:'q5',type:'one',opt:['10店舗まで','11〜30店舗','31〜50店舗','51〜100店舗','101店舗以上','分からない']}]},
+   {sec:'会社のこと',t:'独立した時期と、|会社の正式な表記',h:'会社概要の誤字や表記の揺れを防ぐため、正式な表記を文字で入力していただけると確実です。ホームページの色や雰囲気を名刺とそろえたいので、ロゴや名刺の元データ（画像やPDF）があれば、あとでLINEで送ってください。',f:[
+     {id:'q6t',lb:'独立した時期',row:[['q6y',Y],['q6m',M]]},
+     {id:'q6c',lb:'会社を設立した時期',small:'独立と同じ時期でも可',row:[['q6cy',Y],['q6cm',M]]},
+     {id:'q6n',type:'text',lb:'正式な会社名',small:'「株式会社」の位置も含めて',ph:'登記や名刺のとおりに'},
+     {id:'q6e',type:'text',lb:'英字の表記',small:'あれば',ph:'名刺やロゴのとおりに'},
+     {id:'q6a',type:'text',lb:'会社の所在地',small:'市町村までなど、載せてよい範囲で',ph:'例：大阪府〇〇市'}]},
+   {sec:'独立後の仕事',t:'現在、|ドコモから受けている仕事',h:'当てはまるものを、いくつでも選んでください。',f:[
+     {id:'q7',type:'multi',opt:['店長研修','NPSに関わる研修','臨店研修','研修・施策の企画への参加','社内講師の育成（内製化の支援）']},
+     {id:'q7d',type:'text',lb:'そのほか',small:'任意',ph:'例：新人研修、覆面調査'}]},
+   {sec:'これまでの実績',t:'これまでの研修の実績',h:'独立前も含めた、おおよその数で大丈夫です。',f:[
+     {id:'q8a',type:'one',lb:'受講した人の延べ人数',opt:['100人まで','101〜500人','501〜1,000人','1,001〜3,000人','3,001人以上','分からない']},
+     {id:'q8b',type:'one',lb:'研修の回数',opt:['50回まで','51〜100回','101〜300回','301回以上','分からない']},
+     {id:'q8c',type:'one',lb:'関わった店舗の数',opt:['50店舗まで','51〜100店舗','101〜300店舗','301店舗以上','分からない']}]},
+   {sec:'独立後の仕事',t:'特に手応えのあった事例',h:'1つで大丈夫です。2つ目があれば、下の欄にどうぞ。',f:[
+     {id:'q9a',type:'area',lb:'どんな課題があり、何をしたか',ph:'例：来店の待ち時間が長かった。受付の流れを一緒に見直した'},
+     {id:'q9b',type:'area',lb:'どう変わったか',ph:'例：受付の流れを見直し、3か月で待ち時間が半分に'},
+     {id:'q9c',type:'area',lb:'2つ目の事例',small:'任意',ph:'課題、したこと、どう変わったか'}]},
+   {sec:'これから受けたい仕事',t:'コンサルタントとして|受けたい仕事',h:'当てはまるものを、いくつでも選んでください。',f:[
+     {id:'q10',type:'multi',opt:['接客研修','店長研修','店舗運営の立て直し','臨店での指導','社内講師の育成','顧客満足度（NPSなど）の改善','研修の企画']},
+     {id:'q10d',type:'text',lb:'そのほか',small:'任意'}]},
+   {sec:'これから受けたい仕事',t:'対象として考えている業種',h:'当てはまるものを、いくつでも選んでください。',f:[
+     {id:'q11',type:'multi',opt:['携帯ショップ','接客業全般','小売','飲食','美容・サロン','医療・介護の受付','金融・保険の窓口']},
+     {id:'q11d',type:'text',lb:'そのほか',small:'任意'}]},
+   {sec:'これから受けたい仕事',t:'対応できる地域',h:'それぞれ1つ選んでください。',f:[
+     {id:'q12',type:'one',lb:'直接伺える地域',opt:['大阪府内','関西','全国']},
+     {id:'q12b',type:'one',lb:'オンライン',opt:['対応できる','対応しない']}]},
+   {sec:'ホームページに載せてよいもの',t:'会社名を|ホームページに載せてよいか',h:'契約やご関係の上で、社名を出せない場合もあると思うので、確認させてください。',f:[
+     {id:'q13a',type:'one',lb:'ドコモ',opt:['載せてよい','社名は伏せる','確認してから']},
+     {id:'q13b',type:'one',lb:'西菱電機',opt:['載せてよい','社名は伏せる','確認してから']}]},
+   {sec:'ホームページに載せてよいもの',t:'写真を|ホームページに載せてよいか',h:'いくつでも選べます。載せてよい写真があれば、あとでLINEで送ってください。',f:[
+     {id:'q14',type:'multi',opt:['顔写真','研修中の写真','後ろ姿や遠目の写真','写真は載せない']}]},
+   {sec:'ホームページに載せてよいもの',t:'ホームページに|載せてよい連絡先',h:'当てはまるものを、いくつでも選んでください。',f:[
+     {id:'q15',type:'multi',opt:['電話','メール','LINE','お問い合わせフォーム']}]},
+   {sec:'そのほか',t:'大事にしている考え方や、|一言で伝えたい強み',h:'箇条書きや、短いメモで大丈夫です。',f:[
+     {id:'q16',type:'area',ph:'例：現場で一緒に動き、できるまで付き合う'}]},
+   {sec:'そのほか',t:'ホームページの雰囲気',h:'近いものを選んでください。お手本のホームページがあれば、URLもどうぞ。',f:[
+     {id:'q17a',type:'multi',lb:'近い雰囲気',opt:['誠実・堅実','親しみやすい','先進的','落ち着いた','力強い']},
+     {id:'q17b',type:'text',lb:'お手本のホームページ',small:'あれば',ph:'URLや名前'},
+     {id:'q17c',type:'text',lb:'避けたい雰囲気',small:'あれば'}]}
+  ];
+  var A={}, step=0; // step 0＝はじめ、1..Q.length＝質問、Q.length+1＝確認
+  try{var s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.A){A=s.A;step=s.step||0;}}catch(e){}
+  var main=document.getElementById('main'),bar=document.getElementById('bar'),meter=document.getElementById('meter'),qn=document.getElementById('qn'),saved=document.getElementById('saved');
+  var back=document.getElementById('back'),skip=document.getElementById('skip'),next=document.getElementById('next');
+  function save(){try{localStorage.setItem(KEY,JSON.stringify({A:A,step:step}));saved.textContent='この端末に保存しました';}catch(e){}}
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null){String(x).split('|').forEach(function(p,i){if(i)e.appendChild(document.createElement('wbr'));e.appendChild(document.createTextNode(p));});}return e;}
+  function P(x){return String(x).replace(/\|/g,'');}
+  function sel(id,opts){
+    var s=el('select');s.id=id;s.setAttribute('aria-label',id);
+    var o0=el('option',null,'選ぶ');o0.value='';s.appendChild(o0);
+    opts.forEach(function(v){var o=el('option',null,v);o.value=v;s.appendChild(o);});
+    var u=el('option',null,'分からない');u.value='分からない';s.appendChild(u);
+    s.value=A[id]||'';s.addEventListener('change',function(){A[id]=s.value;save();});return s;}
+  function chips(f,multi){
+    var w=el('div','chips');w.setAttribute('role',multi?'group':'radiogroup');
+    var cur=A[f.id]||(multi?[]:'');
+    f.opt.forEach(function(v){
+      var b=el('button','chip');b.type='button';b.appendChild(el('span','mk'));b.appendChild(document.createTextNode(v));
+      if(multi){b.setAttribute('aria-pressed',cur.indexOf(v)>=0?'true':'false');}
+      else{b.setAttribute('role','radio');b.setAttribute('aria-checked',cur===v?'true':'false');}
+      b.addEventListener('click',function(){
+        if(multi){var a=A[f.id]||[];var i=a.indexOf(v);if(i>=0)a.splice(i,1);else a.push(v);A[f.id]=a;b.setAttribute('aria-pressed',i>=0?'false':'true');}
+        else{var on=A[f.id]===v;A[f.id]=on?'':v;[].forEach.call(w.children,function(c){c.setAttribute('aria-checked','false');});b.setAttribute('aria-checked',on?'false':'true');}
+        save();});
+      w.appendChild(b);});
+    return w;}
+  function field(f){
+    var d=el('div','f');
+    if(f.lb){var l=el('span','lb',f.lb);if(f.small)l.appendChild(el('small',null,f.small));d.appendChild(l);}
+    if(f.row){var r=el('div','row');f.row.forEach(function(p,i){var s=sel(p[0],p[1]);s.setAttribute('aria-label',(f.lb||'')+(i?'の月':''));r.appendChild(s);});d.appendChild(r);return d;}
+    if(f.type==='multi'||f.type==='one'){d.appendChild(chips(f,f.type==='multi'));return d;}
+    var i=f.type==='area'?el('textarea'):el('input');if(f.type!=='area')i.type='text';
+    i.id=f.id;i.value=A[f.id]||'';if(f.ph)i.placeholder=f.ph;i.setAttribute('aria-label',f.lb||P(Q[step-1].t));
+    i.addEventListener('input',function(){A[f.id]=i.value;save();});d.appendChild(i);return d;}
+  // 答えを文にする
+  function ans(q){
+    var out=[];
+    q.f.forEach(function(f){
+      var v='';
+      if(f.row){var parts=f.row.map(function(p){return A[p[0]]||'';});
+        if(parts.join('')){v=parts.filter(Boolean).join('');}}
+      else if(f.type==='multi'){v=(A[f.id]||[]).join('、');}
+      else{v=(A[f.id]||'').trim();}
+      if(v)out.push((f.lb?f.lb+'：':'')+v);});
+    // 期間（入社〜退社）は1行に
+    return out.join('\n');}
+  function text(){
+    var t='梅野です。ホームページの質問の答えです。\n';
+    Q.forEach(function(q,i){var a=ans(q);t+='\n【'+(i+1)+'】'+P(q.t)+'\n'+(a||'（あとで答えます）')+'\n';});
+    return t;}
+  function render(){
+    main.innerHTML='';window.scrollTo(0,0);
+    var card=el('section','card');
+    back.hidden=step===0;skip.hidden=step===0||step>Q.length;next.hidden=step>Q.length;
+    if(step===0){
+      bar.hidden=true;card.classList.add('intro');
+      card.appendChild(el('h1',null,'梅野さん、|ホームページを作るために、|いくつか教えてください'));
+      card.appendChild(el('p',null,'全部で'+Q.length+'問です。1問ずつ答えられます。'));
+      var ul=el('ul');['分かる範囲で、おおよそで大丈夫です','分からない質問は「あとで答える」で飛ばせます','途中でやめても、この端末に残ります','最後に、答えをLINEやメールで送れます'].forEach(function(x){ul.appendChild(el('li',null,x));});
+      card.appendChild(ul);next.textContent='始める';
+    }else if(step<=Q.length){
+      var q=Q[step-1];bar.hidden=false;meter.style.width=(step-1)/Q.length*100+'%';qn.textContent='質問 '+step+' / '+Q.length;
+      card.appendChild(el('p','sec',q.sec));card.appendChild(el('h2',null,q.t));if(q.h)card.appendChild(el('p','help',q.h));
+      var fs=el('div','fields');q.f.forEach(function(f){fs.appendChild(field(f));});card.appendChild(fs);
+      next.textContent=step===Q.length?'答えを確かめる':'次へ';
+    }else{
+      bar.hidden=false;meter.style.width='100%';qn.textContent='答えの確認';
+      card.appendChild(el('h2',null,'答えを確かめて、送ってください'));
+      card.appendChild(el('p','help','直したい質問は「直す」を押してください。「あとで答える」で飛ばした質問は、空欄のまま送って大丈夫です。'));
+      var sum=el('ul','sum');
+      Q.forEach(function(q,i){var li=el('li');li.appendChild(el('span','q',(i+1)+'.\u00a0'+q.t));var a=ans(q);var s=el('span','a'+(a?'':' none'),a||'まだ答えていません');li.appendChild(s);
+        var b=el('button',null,'直す');b.type='button';b.setAttribute('aria-label',(i+1)+'番を直す');b.addEventListener('click',function(){step=i+1;save();render();});li.appendChild(b);sum.appendChild(li);});
+      card.appendChild(sum);
+      var sd=el('div','send');var msg=el('p','msg');msg.setAttribute('role','status');
+      var line=el('a','btn line','LINEで送る');line.href='https://line.me/R/share?text='+encodeURIComponent(text());line.target='_blank';line.rel='noopener';line.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none';
+      var cp=el('button','btn','答えの文をコピーする');cp.type='button';
+      cp.addEventListener('click',function(){var t=text();
+        function done(){msg.textContent='コピーしました。LINEやメールに貼り付けて送ってください。';}
+        if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(done,fallback);}else fallback();
+        function fallback(){var ta=el('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');done();}catch(e){msg.textContent='コピーできませんでした。';}ta.remove();}});
+      var ml=el('a','btn','メールで送る');ml.href='mailto:?subject='+encodeURIComponent('ホームページの質問の答え')+'&body='+encodeURIComponent(text());ml.style.cssText='display:flex;align-items:center;justify-content:center;text-decoration:none';
+      sd.appendChild(line);sd.appendChild(cp);sd.appendChild(ml);sd.appendChild(msg);card.appendChild(sd);
+    }
+    main.appendChild(card);
+    var h=card.querySelector('h1,h2');if(h&&step>0){h.tabIndex=-1;h.focus({preventScroll:true});}
+  }
+  next.addEventListener('click',function(){step=Math.min(step+1,Q.length+1);save();render();});
+  skip.addEventListener('click',function(){step=Math.min(step+1,Q.length+1);save();render();});
+  back.addEventListener('click',function(){step=Math.max(step-1,0);save();render();});
+  render();
+})();
+</script>
+</body>
+</html>

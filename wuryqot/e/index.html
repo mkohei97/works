@@ -221,11 +221,15 @@ footer .mark{font-size:17px;color:var(--on-dark)}
 /* マーカー：重要な言葉の下に、真鍮色の帯を左から引く */
 .mk{background:linear-gradient(rgba(194,160,101,.5),rgba(194,160,101,.5)) 0 86%/100% .46em no-repeat}
 p .mk{font-weight:500;color:var(--ink)}
-.hero h1 .mk{background-image:linear-gradient(rgba(194,160,101,.62),rgba(194,160,101,.62));background-size:100% .3em;background-position:0 86%}
+/* 大見出しの最後に、真鍮色の細い線（句点の代わり） */
+.hero h1 .dash{display:inline-block;width:1.3em;height:1px;margin-left:.38em;vertical-align:.34em;background:var(--ac);transform-origin:left}
+.js .hero h1 .dash{transform:scaleX(0);transition:transform .9s cubic-bezier(.6,0,.2,1) 1.5s}
+.js .hero.go h1 .dash{transform:none}
+.hero .copy .mk{color:#fff;background-image:linear-gradient(rgba(194,160,101,.6),rgba(194,160,101,.6))}
 .js .mk{background-size:0 .46em;transition:background-size 1.1s cubic-bezier(.6,0,.2,1) .8s}
 .js .in .mk{background-size:100% .46em}
-.js .hero h1 .mk{background-size:0 .3em;transition-delay:1.7s}
-.js .hero.go h1 .mk{background-size:100% .3em}
+.js .hero .copy .mk{transition-delay:2.5s}
+.js .hero.go .copy .mk{background-size:100% .46em}
 .hero .copy{margin:24px 0 0;max-width:31em;color:#DCE3DF;line-height:2.05}
 .hero .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:32px}
 .btn.brass{background:var(--ac);color:#1B2420}
@@ -287,8 +291,8 @@ p .mk{font-weight:500;color:var(--ink)}
     <div class="fig-wrap"><div class="ph"><img src="img/hero.jpg" width="1211" height="806" alt="売り場で輪になり、若いスタッフの話を笑顔で聞く店長ともう一人のスタッフ" decoding="async"></div></div>
     <div class="text">
       <p class="lead-in">接客・店舗運営のコンサルティング</p>
-      <h1 id="h-top" class="split"><span class="ln-t">答えは、</span><br><span class="ln-t mk">店舗の中にある</span></h1>
-      <p class="copy kp">課題も強みも、<wbr>店舗ごとに<wbr>異なります。<wbr>臨店で<wbr>実態を<wbr>観察し、<wbr>店長と<wbr>スタッフの<wbr>中にある<wbr>答えを<wbr>言葉にして、<wbr>店舗の<wbr>自走に<wbr>つなげます。</p>
+      <h1 id="h-top" class="split"><span class="ln-t">答えは、</span><br><span class="ln-t">店舗の中にある<span class="dash" aria-hidden="true"></span></span></h1>
+      <p class="copy kp">課題も強みも、<wbr>店舗ごとに<wbr>異なります。<wbr>臨店で<wbr>実態を<wbr>観察し、<wbr><span class="mk">店長と<wbr>スタッフの<wbr>中にある<wbr>答えを<wbr>言葉にして</span>、<wbr>店舗の<wbr>自走に<wbr>つなげます。</p>
       <div class="cta"><a class="btn brass" href="#contact">お問い合わせ</a><a class="btn ghost" href="#steps">支援の流れ</a></div>
     </div>
   </div>

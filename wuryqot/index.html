@@ -104,10 +104,15 @@ section{padding:96px 0}
 @media(min-width:860px){.ask .rows>li{grid-template-columns:1fr 1fr}.ask .rows h3{font-size:24px}}
 
 /* 実績 */
-.now{margin:56px 0 0;font-family:var(--mincho);font-size:25px;font-weight:600;line-height:1.8;letter-spacing:.08em;color:#fff}
-.now+p{margin:14px 0 0;color:#CCD6D1;max-width:36em}
-@media(min-width:760px){.now{font-size:32px}}
-.works{display:grid;gap:36px;margin-top:64px;padding-top:48px;border-top:1px dashed rgba(194,160,101,.5)}
+.jisseki{margin-top:56px}
+.jisseki h3{margin:0;font-family:var(--mincho);font-size:21px;font-weight:600;letter-spacing:.1em;color:#fff}
+.jisseki ul{list-style:none;margin:18px 0 0;padding:0;border-top:1px dashed rgba(194,160,101,.5)}
+.jisseki li{display:grid;gap:2px;padding:20px 0;border-bottom:1px dashed rgba(194,160,101,.5)}
+.jisseki .who{font-family:var(--mincho);font-size:21px;font-weight:600;letter-spacing:.08em;color:#fff}
+.jisseki .what{color:#DCE3DF}
+.jisseki .memo{margin:16px 0 0;font-size:16px;color:#CCD6D1}
+@media(min-width:760px){.jisseki li{grid-template-columns:1fr 1fr;gap:40px;align-items:baseline;padding:24px 0}.jisseki .who{font-size:23px}.jisseki .what{font-size:18px}}
+.works{display:grid;gap:36px;margin-top:64px}
 @media(min-width:820px){.works{grid-template-columns:1fr 1fr;gap:56px}}
 .works h3{margin:0 0 6px;font-family:var(--mincho);font-size:21px;font-weight:600;letter-spacing:.1em;color:#fff}
 .works ul{margin:12px 0 0;padding:0;list-style:none}
@@ -270,8 +275,14 @@ footer .mark{font-size:18px}
 <section id="record" class="on-green" aria-labelledby="h-rec">
   <div class="wrap">
     <h2 class="h2 split" id="h-rec">実績</h2><span class="stitch"></span>
-    <p class="now fade">独立後の現在も、<wbr>ドコモの研修と施策に<wbr>参画しています。</p>
-    <p class="fade">NPSに関わる研修、臨店研修、社内講師の育成（内製化の支援）、研修や施策の企画<span class="tbd">社名の掲載は確認中</span></p>
+    <div class="jisseki fade">
+      <h3>独立後の実績</h3>
+      <ul>
+        <li><span class="who">NTTドコモ セールスデザイン</span><span class="what">NPS臨店研修</span></li>
+        <li><span class="who">NTTドコモ 富山支店</span><span class="what">店長研修</span></li>
+      </ul>
+      <p class="memo">上の2行は書き方の例です。実績の一覧は、梅野さんに伺ってから載せます<span class="tbd">確認待ち</span></p>
+    </div>
     <div class="works fade">
       <div>
         <h3>店長として</h3>

@@ -6,7 +6,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="format-detection" content="telephone=no">
 <title>株式会社WURYQOT｜接客・店舗運営のコンサルティング</title>
-<meta name="description" content="答えは、店舗の中にある。臨店で実態を観察し、店長とスタッフの中にある答えを言葉にして、店舗の自走につなげます。">
+<meta name="description" content="答えは、店舗の中にある。臨店で実態を観察し、店長とスタッフの中にある答えを顕在化し、店舗の自走につなげます。">
 <meta name="theme-color" content="#15181A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -214,6 +214,12 @@ footer .mark{font-size:17px;color:var(--on-dark)}
 .hero .ln-t{white-space:nowrap}
 .sample,.tbd{font-family:var(--fb)}
 .nb{white-space:nowrap}
+/* 実績：1項目ずつ、少し遅れて出す */
+.js .jisseki.fade,.js .works.fade{opacity:1}
+.js .jisseki h3,.js .jisseki li,.js .jisseki .memo,.js .works h3,.js .works li{opacity:0;transform:translateY(10px);transition:opacity .7s ease,transform .7s var(--ease);transition-delay:calc(var(--k,0)*130ms + .15s)}
+.js .jisseki.in h3,.js .jisseki.in li,.js .jisseki.in .memo,.js .works>div.in h3,.js .works>div.in li{opacity:1;transform:none}
+.jisseki li:nth-child(1),.works li:nth-child(1){--k:1}.jisseki li:nth-child(2),.works li:nth-child(2){--k:2}.jisseki li:nth-child(3),.works li:nth-child(3){--k:3}.jisseki li:nth-child(4),.works li:nth-child(4){--k:4}.jisseki li:nth-child(5),.works li:nth-child(5){--k:5}.jisseki li:nth-child(6),.works li:nth-child(6){--k:6}.jisseki li:nth-child(7),.works li:nth-child(7){--k:7}.jisseki li:nth-child(8),.works li:nth-child(8){--k:8}.jisseki li:nth-child(9),.works li:nth-child(9){--k:9}.jisseki li:nth-child(10),.works li:nth-child(10){--k:10}.jisseki li:nth-child(11),.works li:nth-child(11){--k:11}.jisseki li:nth-child(12),.works li:nth-child(12){--k:12}
+.jisseki .memo{--k:3}
 /* 業種：丸い囲いをやめ、罫線の行に */
 .fields{display:grid;grid-template-columns:1fr;gap:0;border-top:1px solid var(--line)}
 .fields li{padding:14px 0;border:0;border-bottom:1px solid var(--line);border-radius:0}
@@ -243,7 +249,7 @@ p .mk{font-weight:500;color:var(--ink)}
 }
 /* 見出しの下：点と線（点＝答え） */
 .stitch{width:76px;height:10px;background:radial-gradient(circle at 5px 50%,var(--ac) 0 4.2px,rgba(194,160,101,0) 5px),linear-gradient(var(--ac),var(--ac)) 16px 50%/60px 1px no-repeat}
-/* 進め方：観察する・言語化する・自走へ */
+/* 進め方：観察する・顕在化する・自走を支える */
 .steps{list-style:none;margin:48px 0 0;padding:0;display:grid;gap:44px}
 .steps>li{position:relative}
 .steps .no{display:block;margin-top:20px;font-family:var(--fn);font-size:20px;letter-spacing:.08em;color:var(--ac-dk)}
@@ -292,7 +298,7 @@ p .mk{font-weight:500;color:var(--ink)}
     <div class="text">
       <p class="lead-in">接客・店舗運営のコンサルティング</p>
       <h1 id="h-top" class="split"><span class="ln-t">答えは、</span><br><span class="ln-t">店舗の中にある<span class="dash" aria-hidden="true"></span></span></h1>
-      <p class="copy kp">課題も強みも、<wbr>店舗ごとに<wbr>異なります。<wbr>臨店で<wbr>実態を<wbr>観察し、<wbr><span class="mk">店長と<wbr>スタッフの<wbr>中にある<wbr>答えを<wbr>言葉にして</span>、<wbr>店舗の<wbr>自走に<wbr>つなげます。</p>
+      <p class="copy kp">課題も強みも、<wbr>店舗ごとに<wbr>異なります。<wbr>臨店で<wbr>実態を<wbr>観察し、<wbr><span class="mk">店長と<wbr>スタッフの<wbr>中にある<wbr>答えを<wbr>顕在化し</span>、<wbr>店舗の<wbr>自走に<wbr>つなげます。</p>
       <div class="cta"><a class="btn brass" href="#contact">お問い合わせ</a><a class="btn ghost" href="#steps">支援の流れ</a></div>
     </div>
   </div>
@@ -300,12 +306,12 @@ p .mk{font-weight:500;color:var(--ink)}
 
 <section id="steps" class="paper" aria-labelledby="h-steps">
   <div class="wrap">
-    <h2 class="h2 split" id="h-steps">観察、<wbr>言語化、<wbr>自走へ</h2><span class="stitch"></span>
+    <h2 class="h2 split" id="h-steps">観察、<wbr>顕在化、<wbr>そして自走へ</h2><span class="stitch"></span>
     <p class="intro fade">研修の場だけで終わらせず、<span class="mk">店舗が自らの力で改善を続けられる所まで</span>、ご一緒します。<span class="tbd">支援の流れは確認待ち</span></p>
     <ol class="steps">
-      <li><div class="ph"><img src="img/s1.jpg" width="900" height="599" alt="店内の少し離れた所からスタッフの接客を見ている、スーツ姿の男性の後ろ姿" loading="lazy" decoding="async"></div><span class="no">01</span><h3>観察する</h3><p>まず臨店し、店舗運営の実態と数字を観察します。店舗ごとに異なる課題と強みを、先入観なく把握するためです。</p><ul class="ans"><li>臨店</li></ul></li>
-      <li><div class="ph"><img src="img/s2.jpg" width="900" height="599" alt="聞き手に向かい、手ぶりを交えて笑顔で話す店長" loading="lazy" decoding="async"></div><span class="no">02</span><h3>言語化する</h3><p>研修と臨店を通して店長やスタッフと対話し、店舗の中にある答えを、誰もが実践できる言葉にします。</p><ul class="ans"><li>店長研修</li><li>接客研修</li><li>臨店指導</li><li>NPSと顧客満足度の改善</li><li>店舗運営の改善・立て直し</li></ul></li>
-      <li><div class="ph"><img src="img/s3.jpg" width="900" height="599" alt="売り場でタブレットの画面を指さし、同僚に笑顔で教えるスタッフ" loading="lazy" decoding="async"></div><span class="no">03</span><h3>自走を支える</h3><p>社内講師の育成を支え、研修を社内で企画し、継続できる体制を整えます。目指すのは、<span class="mk">店舗の自走</span>です。</p><ul class="ans"><li>社内講師の育成</li><li>研修の企画</li></ul></li>
+      <li><div class="ph"><img src="img/s1.jpg" width="900" height="599" alt="店内の少し離れた所からスタッフの接客を見ている、スーツ姿の男性の後ろ姿" loading="lazy" decoding="async"></div><span class="no">01</span><h3>観察する</h3><p>まず臨店し、数字を踏まえながら店舗運営の実態を観察します。店舗ごとに異なる課題と強みを、先入観なく把握するためです。</p><ul class="ans"><li>臨店</li></ul></li>
+      <li><div class="ph"><img src="img/s2.jpg" width="900" height="599" alt="聞き手に向かい、手ぶりを交えて笑顔で話す店長" loading="lazy" decoding="async"></div><span class="no">02</span><h3>顕在化する</h3><p>研修と臨店を通して店長やスタッフと対話を重ね、店舗の中にある答えを顕在化し、誰もが実践できる言葉に落とし込みます。</p><ul class="ans"><li>店長研修</li><li>接客研修</li><li>臨店指導</li><li>NPSと顧客満足度の改善</li><li>店舗運営の改善・立て直し</li></ul></li>
+      <li><div class="ph"><img src="img/s3.jpg" width="900" height="599" alt="売り場でタブレットの画面を指さし、同僚に笑顔で教えるスタッフ" loading="lazy" decoding="async"></div><span class="no">03</span><h3>自走を支える</h3><p>社内講師の育成を支援し、研修を社内で企画・継続できる体制を整えます。目指すのは、<span class="mk">店舗の自走</span>です。</p><ul class="ans"><li>社内講師の育成</li><li>研修の企画</li></ul></li>
     </ol>
   </div>
 </section>
@@ -498,7 +504,7 @@ p .mk{font-weight:500;color:var(--ink)}
     if(t.tagName==='LI'){var k=[].indexOf.call(t.parentElement.children,t);setTimeout(function(){t.classList.add('in');spin(t);},k*140);}
     else{t.classList.add('in');var st=t.nextElementSibling;if(st&&st.classList.contains('stitch'))st.classList.add('in');}
     io.unobserve(t);});},{rootMargin:'0px 0px -10% 0px',threshold:.15});
-  [].forEach.call(document.querySelectorAll('.h2.split,.rows>li,.fade,.steps>li'),function(el){io.observe(el);});
+  [].forEach.call(document.querySelectorAll('.h2.split,.rows>li,.fade,.steps>li,.works>div'),function(el){io.observe(el);});
 
   // 年表：読んでいる所まで線が進む（案Aは糸と針）
   var tl=document.querySelector('.tl'),nd=null,lis=[];

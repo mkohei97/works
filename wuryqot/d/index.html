@@ -1,0 +1,390 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<meta name="format-detection" content="telephone=no">
+<title>株式会社WURYQOT｜接客・店舗運営のコンサルティング</title>
+<meta name="description" content="店舗、育成、仕組み。三つの領域の経験から、接客と店舗運営を組み立てます。全国に臨店します。">
+<meta name="theme-color" content="#15181A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400;1,6..96,500&family=Shippori+Mincho:wght@500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* 案「名刺」：最初の画面は名刺1枚だけ。めくると裏の言葉。下は「名刺の続き」として、必要な人だけ読み進む。
+   動きは名刺に集める（置く・傾く・めくる）。続きの紙は、名刺の上に静かに重なる。 */
+:root{
+  --felt:#1B332D;--felt2:#2D5148;--paper:#F2F1EC;--card:#F7F5EE;--ink:#1C2420;--sub:#4E5953;
+  --brass:#C2A065;--brass-dk:#76592B;--line:rgba(28,36,32,.16);
+  --mincho:"Shippori Mincho","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP",serif;
+  --gothic:"Zen Kaku Gothic New","Hiragino Sans","Noto Sans JP",system-ui,sans-serif;
+  --bodoni:"Bodoni Moda","Didot","Bodoni 72",serif;
+  --ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:72px}
+body{margin:0;background:var(--felt);color:var(--ink);font-family:var(--gothic);font-size:17px;line-height:1.9;letter-spacing:.03em;word-break:keep-all;overflow-wrap:anywhere;line-break:strict}
+p{word-break:normal;text-wrap:pretty}
+.kp{word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* 見本の帯（案の切り替え） */
+.sample{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 14px;margin:0;padding:4px 10px;background:#15181A;color:#E9ECEA;font-size:16px;line-height:1.6;letter-spacing:.02em}
+.sample nav{display:flex;gap:4px}
+.sample a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;border-radius:6px;text-decoration:none;color:#E9ECEA;white-space:nowrap}
+.sample a[aria-current]{background:#E9ECEA;color:#15181A;font-weight:700}
+.sample .note{display:none}
+@media(min-width:900px){.sample .note{display:inline}}
+.tbd{display:inline-block;margin:0 0 0 .4em;padding:1px 10px;border:1px dashed currentColor;border-radius:4px;font-family:var(--gothic);font-size:16px;font-weight:500;letter-spacing:.02em;line-height:1.6;vertical-align:.1em;color:#8A3B2E;background:rgba(255,255,255,.7);white-space:nowrap}
+.stage .tbd,.contact .tbd{color:#F4D2C8;background:rgba(0,0,0,.2)}
+
+/* ── 名刺を置く面 ── */
+.stage{position:sticky;top:0;height:calc(100svh - var(--sb,78px));min-height:540px;display:grid;grid-template-rows:auto 1fr auto;color:#F3F1EA;overflow:hidden;
+  background:radial-gradient(62% 46% at 50% 44%,var(--felt2) 0,rgba(45,81,72,0) 72%),var(--felt)}
+@media(max-height:599px){.stage{position:relative;height:auto}}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px;height:68px;padding:0 20px}
+@media(min-width:760px){.top{padding:0 40px}}
+.mark{display:inline-flex;align-items:center;min-height:44px;font-family:var(--bodoni);font-size:18px;letter-spacing:.24em;text-decoration:none;white-space:nowrap}
+.mark i{color:var(--brass);font-style:italic}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border:1px solid rgba(194,160,101,.75);border-radius:999px;background:none;color:inherit;font:inherit;font-size:16px;letter-spacing:.08em;text-decoration:none;white-space:nowrap;cursor:pointer;transition:background .4s,color .4s,border-color .4s}
+@media(hover:hover){.pill:hover{background:var(--brass);color:#1B2420}}
+.mid{display:grid;align-content:center;justify-items:center;gap:22px;padding:8px 20px 0;text-align:center}
+.lead-in{margin:0;font-size:16px;letter-spacing:.1em;color:#CBD5D0}
+
+/* 名刺 */
+.scene{width:min(100%,580px);perspective:1500px}
+.card{position:relative;display:grid;gap:18px;--ry:0;--tx:0;--ty:0}
+.face{position:relative;display:grid;aspect-ratio:91/55;padding:clamp(16px,4.8vw,30px);border-radius:5px;color:var(--ink);text-align:left;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .33 0 0 0 0 .28 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"),var(--card);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),inset 0 -1px 0 rgba(0,0,0,.08),0 1px 0 #D8D4C7,0 2px 0 #C9C5B8,0 22px 44px rgba(0,0,0,.38),0 4px 10px rgba(0,0,0,.28)}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(46% 70% at var(--sx,28%) var(--sy,14%),rgba(255,255,255,.55),rgba(255,255,255,0) 70%)}
+.front{grid-template-rows:auto 1fr auto}
+.front .wm{font-family:var(--bodoni);font-size:clamp(16px,4.4vw,20px);letter-spacing:.26em}
+.front .wm i{font-style:italic;color:var(--brass-dk)}
+.front .wm::after{content:"";display:block;width:34px;margin-top:8px;border-top:1px solid var(--brass-dk)}
+.front .who{align-self:center}
+.front .role{display:block;font-size:16px;letter-spacing:.06em;color:var(--sub);line-height:1.5}
+.front .nm{display:block;margin-top:2px;font-family:var(--mincho);font-weight:600;font-size:clamp(26px,7.4vw,38px);letter-spacing:.34em;line-height:1.35}
+.front .bot{display:flex;justify-content:space-between;gap:10px;font-size:16px;letter-spacing:.04em;line-height:1.4;color:#2C3530;white-space:nowrap}
+@media(max-width:359px){.front .bot{letter-spacing:0}.lead-in{letter-spacing:.02em}.face{padding:14px}}
+.back{place-items:center;text-align:center}
+.back::before{content:"";position:absolute;inset:10px;border:1px solid rgba(118,89,43,.45);border-radius:2px}
+.back .words{margin:0;font-family:var(--mincho);font-weight:600;font-size:clamp(18px,5vw,24px);line-height:1.9;letter-spacing:.1em;word-break:keep-all}
+.back .q{position:absolute;right:22px;bottom:14px;font-family:var(--bodoni);font-style:italic;font-size:26px;line-height:1;color:var(--brass-dk)}
+h1{margin:0;font:inherit}
+.ctl{display:grid;justify-items:center;gap:10px}
+.hint{margin:0;font-size:16px;color:#B9C6C0;letter-spacing:.04em}
+.t-mouse{display:none}
+@media(hover:hover) and (pointer:fine){.t-touch{display:none}.t-mouse{display:inline}}
+.memo{margin:0;max-width:30em;font-size:16px;line-height:1.7;color:#B9C6C0}
+.down{display:grid;justify-items:center;gap:6px;min-height:64px;padding:8px 20px 18px;font-size:16px;letter-spacing:.1em;text-decoration:none;color:#DCE3DF}
+.down::after{content:"";width:1px;height:22px;background:linear-gradient(var(--brass),rgba(194,160,101,0))}
+
+/* JSが動く時だけ、名刺を立体にして、めくれるようにする（無い時は表と裏を上下に並べて見せる） */
+.js .card{display:block;aspect-ratio:91/55;transform-style:preserve-3d;cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;
+  transform:rotateX(calc(var(--tx)*1deg)) rotateY(calc((var(--ry) + var(--ty))*1deg));transition:transform .95s var(--ease)}
+.js .card.drag{transition:none;cursor:grabbing}
+.js .face{position:absolute;inset:0;aspect-ratio:auto;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.js .back{transform:rotateY(180deg)}
+.js .hint-nojs{display:none}
+html:not(.js) .ctl{display:none}
+@media(prefers-reduced-motion:reduce){.js .card{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+  .js .scene{animation:place 1.15s cubic-bezier(.2,.9,.25,1) .25s both}
+  .js .lead-in,.js .ctl,.js .memo,.js .down{animation:fadein 1s ease 1.2s both}
+  @keyframes place{from{opacity:0;transform:translateY(-52px) rotate(-5deg) scale(1.05)}55%{opacity:1}to{opacity:1;transform:none}}
+  @keyframes fadein{from{opacity:0}}
+}
+
+/* ── 名刺の続き（紙が、名刺の上に重なる） ── */
+.sheet{position:relative;z-index:2;background:var(--paper);border-radius:22px 22px 0 0;box-shadow:0 -18px 40px rgba(0,0,0,.28)}
+.wrap{max-width:820px;margin:0 auto;padding:0 20px}
+@media(min-width:760px){.wrap{padding:0 40px}}
+.sheet section{padding:64px 0 0}
+.sheet section:last-of-type{padding-bottom:88px}
+@media(min-width:760px){.sheet section{padding-top:96px}.sheet section:last-of-type{padding-bottom:120px}}
+.opening{padding-top:72px !important}
+.h2{margin:0;font-family:var(--mincho);font-weight:600;font-size:27px;line-height:1.55;letter-spacing:.08em}
+@media(min-width:760px){.h2{font-size:34px}}
+.stitch{display:block;width:72px;height:0;margin:20px 0 0;border-top:2px dashed var(--brass)}
+.intro{margin:24px 0 0;max-width:34em;color:var(--sub)}
+.rows{list-style:none;margin:36px 0 0;padding:0}
+.rows>li{display:grid;gap:8px;padding:26px 0;border-top:1px solid var(--line)}
+.rows>li:last-child{border-bottom:1px solid var(--line)}
+.rows h3{margin:0;font-family:var(--mincho);font-weight:600;font-size:22px;line-height:1.6;letter-spacing:.1em}
+.rows p{margin:0;color:var(--sub)}
+@media(min-width:760px){.view .rows>li{grid-template-columns:11em 1fr auto;gap:32px;align-items:center}.ask .rows>li{grid-template-columns:1fr 1fr;gap:32px;align-items:center}}
+.fig{font-family:var(--bodoni);font-size:46px;line-height:1.1;color:#1E3832;white-space:nowrap}
+.fig small{font-family:var(--mincho);font-size:19px;font-weight:600;letter-spacing:.08em;margin-left:.12em}
+.fig em{font-style:italic;color:var(--brass-dk)}
+.figcap{display:block;font-size:16px;color:var(--sub);margin-top:4px}
+.figlist{font-family:var(--mincho);font-weight:600;font-size:18px;line-height:1.9;letter-spacing:.1em;color:#1E3832}
+@media(min-width:760px){.view .side{text-align:right;min-width:11em}}
+.ans{display:flex;flex-wrap:wrap;gap:8px 10px;margin:0;padding:0;list-style:none}
+.ans li{padding:6px 16px;border:1px solid #1E3832;border-radius:999px;font-weight:500;letter-spacing:.06em;line-height:1.6}
+.jisseki{list-style:none;margin:32px 0 0;padding:0;border-top:1px solid var(--line)}
+.jisseki li{display:grid;gap:2px;padding:18px 0;border-bottom:1px solid var(--line)}
+.jisseki .who{font-family:var(--mincho);font-size:20px;font-weight:600;letter-spacing:.08em}
+.jisseki .what{color:var(--sub)}
+@media(min-width:760px){.jisseki li{grid-template-columns:1fr 1fr;gap:32px;align-items:baseline}}
+.memo2{margin:14px 0 0;font-size:16px;color:var(--sub)}
+/* 開いて読む所 */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{margin-top:32px;border-top:1px solid var(--line)}
+summary{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding:8px 0;font-family:var(--mincho);font-weight:600;font-size:19px;letter-spacing:.08em;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:13px;height:13px;border-right:1.5px solid var(--brass-dk);border-bottom:1.5px solid var(--brass-dk);transform:translateY(-3px) rotate(45deg);transition:transform .4s var(--ease)}
+details[open] summary::after{transform:translateY(3px) rotate(225deg)}
+details .in{padding:4px 0 28px}
+details h4{margin:18px 0 0;font-size:17px;font-weight:700;letter-spacing:.06em}
+details ul{margin:8px 0 0;padding:0;list-style:none}
+details li{position:relative;padding:6px 0 6px 1.3em;color:#2C3530}
+details li::before{content:"";position:absolute;left:0;top:1.05em;width:.6em;border-top:1px solid var(--brass-dk)}
+details p{margin:10px 0 0;color:#2C3530;max-width:38em}
+.tl{list-style:none;margin:32px 0 0;padding:0}
+.tl li{display:grid;grid-template-columns:5.6em 1fr;gap:14px;align-items:baseline;padding:14px 0;border-top:1px solid var(--line)}
+.tl li:last-child{border-bottom:1px solid var(--line)}
+.tl .yr{font-family:var(--bodoni);font-size:22px;letter-spacing:.04em;color:#1E3832;white-space:nowrap}
+.tl .yr.yj{font-family:var(--mincho);font-weight:600;font-size:17px;letter-spacing:.06em}
+.tl .ev{font-weight:500}
+.pair{margin:28px 0 0;padding:0;list-style:none}
+.pair li{display:grid;gap:2px;padding:14px 0;border-top:1px solid var(--line)}
+.pair li:last-child{border-bottom:1px solid var(--line)}
+.pair b{font-weight:500;color:var(--sub);letter-spacing:.08em}
+@media(min-width:760px){.pair li{grid-template-columns:7em 1fr;gap:20px}}
+.pair .en{font-family:var(--bodoni);letter-spacing:.14em}
+
+/* お問い合わせ（面に戻る） */
+.contact{position:relative;z-index:2;padding:88px 0 72px;color:#F3F1EA;background:radial-gradient(70% 60% at 50% 0,var(--felt2) 0,rgba(45,81,72,0) 70%),var(--felt)}
+.contact .h2{color:#fff}
+.contact .intro{color:#CCD6D1}
+.acts{display:grid;gap:12px;margin-top:36px}
+@media(min-width:760px){.acts{grid-template-columns:repeat(3,1fr)}}
+.act{display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:92px;padding:18px 22px;border:1px solid rgba(243,241,234,.35);border-radius:6px;background:none;color:inherit;font:inherit;text-align:left;text-decoration:none;cursor:pointer;transition:border-color .4s,background .4s}
+.act:hover{border-color:var(--brass);background:rgba(194,160,101,.08)}
+.act b{font-family:var(--mincho);font-size:21px;font-weight:600;letter-spacing:.08em;color:#fff}
+.act span{font-size:16px;color:#CCD6D1}
+.contact .memo2{color:#CCD6D1}
+footer{position:relative;z-index:2;padding:30px 0 44px;background:#152823;color:#B9C4BF;font-size:16px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:10px 24px;justify-content:space-between;align-items:center}
+footer .mark{color:#E3E8E5}
+
+/* 続きを読んでいる間の、上の細い帯 */
+.bar{position:fixed;inset:0 0 auto 0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;height:58px;padding:0 20px;color:#F3F1EA;background:#1B332D;box-shadow:0 1px 0 rgba(194,160,101,.4);transform:translateY(-102%);transition:transform .45s var(--ease);visibility:hidden}
+@media(min-width:760px){.bar{padding:0 40px}}
+.bar.on{transform:none;visibility:visible}
+@media(prefers-reduced-motion:reduce){.bar{transition:none}}
+.js .fade{opacity:0;transition:opacity 1s ease .1s}
+.js .fade.in{opacity:1}
+@media(prefers-reduced-motion:reduce){.js .fade{opacity:1;transition:none}}
+</style>
+</head>
+<body>
+<div class="sample"><span>ホームページの見本</span><nav aria-label="案の切り替え"><a href="../">仕立て</a><a href="../b/">時計</a><a href="../c/">和</a><a href="./" aria-current="page">名刺</a></nav><span class="note">「確認待ち」の所は、確かめてから仕上げます</span></div>
+
+<div class="bar" id="bar">
+  <a class="mark" href="#top" aria-label="名刺に戻る">WURY<i>Q</i>OT</a>
+  <a class="pill" href="#contact">お問い合わせ</a>
+</div>
+
+<main id="top">
+<section class="stage" aria-labelledby="h-top">
+  <header class="top">
+    <span class="mark" aria-hidden="true">WURY<i>Q</i>OT</span>
+    <a class="pill" href="#contact">お問い合わせ</a>
+  </header>
+  <div class="mid">
+    <p class="lead-in">接客・店舗運営のコンサルティング</p>
+    <div class="scene">
+      <div class="card" id="card">
+        <div class="face front" id="front">
+          <span class="wm" aria-hidden="true">WURY<i>Q</i>OT</span>
+          <h1 class="who" id="h-top"><span class="role">接客・店舗運営コンサルタント</span><span class="nm">梅野</span></h1>
+          <span class="bot"><span>株式会社WURYQOT</span><span>兵庫県神戸市</span></span>
+        </div>
+        <div class="face back" id="back">
+          <p class="words">ここに、<wbr>名刺の裏の<wbr>言葉が入ります</p>
+          <span class="q" aria-hidden="true">Q</span>
+        </div>
+      </div>
+    </div>
+    <div class="ctl">
+      <button class="pill" id="flip" type="button" aria-pressed="false">裏を見る</button>
+      <p class="hint"><span class="t-touch">名刺は、指でめくることもできます</span><span class="t-mouse">名刺は、ドラッグしてめくることもできます</span></p>
+    </div>
+    <p class="memo kp">お名前、肩書、裏の言葉は、<wbr>実際の名刺に合わせます<span class="tbd">確認待ち</span></p>
+    <p class="vh" id="say" role="status" aria-live="polite"></p>
+  </div>
+  <a class="down" href="#more">名刺の続きを読む</a>
+</section>
+
+<div class="sheet" id="more">
+  <section class="opening view" aria-labelledby="h-view">
+    <div class="wrap">
+      <h2 class="h2" id="h-view">名刺の続き</h2><span class="stitch"></span>
+      <p class="intro">名刺に書ききれないことを、ここにまとめました。必要な所だけ、お読みください。</p>
+      <ul class="rows fade">
+        <li>
+          <h3>店舗を預かる</h3>
+          <p>ドコモショップの店長として4店舗を担当。新店の立ち上げから立て直しまで、店舗運営の全体を経験</p>
+          <div class="side"><span class="fig">7<small>年</small>8<small>か月</small></span><span class="figcap">店長を務めた期間</span></div>
+        </li>
+        <li>
+          <h3>人を育てる</h3>
+          <p>研修センターで講師を務め、企画や臨店も担当。独立後も研修と社内講師の育成に携わり、関わった店舗は50超</p>
+          <div class="side"><span class="fig"><em>500</em><small>人超</small></span><span class="figcap">研修の延べ受講者（独立前を含む）</span></div>
+        </li>
+        <li>
+          <h3>仕組みをつくる</h3>
+          <p>携帯販売代理店の販売施策と人事評価制度を設計。発券機の機能企画（タブレットでのレーン管理）など、店舗の仕組みづくりも担当</p>
+          <div class="side"><span class="figlist">販売施策<br>人事評価制度<br>発券機の機能企画</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="record" aria-labelledby="h-rec">
+    <div class="wrap">
+      <h2 class="h2" id="h-rec">実績</h2><span class="stitch"></span>
+      <ul class="jisseki fade">
+        <li><span class="who">NTTドコモ セールスデザイン</span><span class="what">NPS臨店研修</span></li>
+        <li><span class="who">NTTドコモ 富山支店</span><span class="what">店長研修</span></li>
+      </ul>
+      <p class="memo2 kp">上の2行は<wbr>書き方の例です。<wbr>実績の一覧は、<wbr>梅野さんに伺ってから<wbr>載せます<span class="tbd">確認待ち</span></p>
+      <details>
+        <summary>店長時代の実績と企画の仕事</summary>
+        <div class="in">
+          <h4>店長として</h4>
+          <ul><li>表彰</li><li>売上と業績の向上</li><li>顧客満足度の向上</li><li>スタッフと店長の育成</li><li>新店の立ち上げ</li><li>店舗の立て直し</li></ul>
+          <h4>企画の仕事</h4>
+          <ul><li>代理店の販売施策の設計</li><li>人事評価制度の設計</li><li>発券機の機能企画（タブレットでのレーン管理）</li><li>セキュリティランプの企画と販売</li></ul>
+        </div>
+      </details>
+      <details>
+        <summary>取り組みの一例</summary>
+        <div class="in">
+          <h4>評価の低いルート担当の商談に同席し、改善案を提案</h4>
+          <p>研修センターへの出向中、臨店に合わせて、フィードバックサーベイで評価が低かったルート担当と、店長との商談に同席しました（計6回）。商談後はその場でフィードバックを行って相談にも応じ、全6回の後に、状況と改善案を報告書にまとめて部長へ提出しました。</p>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  <section id="history" aria-labelledby="h-his">
+    <div class="wrap">
+      <h2 class="h2" id="h-his">歩み</h2><span class="stitch"></span>
+      <ol class="tl fade">
+        <li><span class="yr">2003</span><span class="ev">西菱電機に入社</span></li>
+        <li><span class="yr yj">店長時代</span><span class="ev">ドコモショップの店長（4店舗・通算7年8か月）</span></li>
+        <li><span class="yr">2017</span><span class="ev">ドコモCS関西の研修センターへ出向（2年）</span></li>
+        <li><span class="yr">2024</span><span class="ev">西菱電機を退社（在籍およそ22年）</span></li>
+        <li><span class="yr">2025</span><span class="ev">独立</span></li>
+        <li><span class="yr">2026</span><span class="ev">株式会社WURYQOTを設立</span></li>
+      </ol>
+      <p class="memo2">社名の掲載は確認中です<span class="tbd">確認待ち</span></p>
+    </div>
+  </section>
+
+  <section id="ask" class="ask" aria-labelledby="h-ask">
+    <div class="wrap">
+      <h2 class="h2" id="h-ask">このような<wbr>ご相談に、<wbr>お応えします</h2><span class="stitch"></span>
+      <p class="intro kp">研修の場だけで終わらせず、<wbr>臨店で現場の動きを見た上で、<wbr>ご提案します。<span class="tbd">ご相談の例は確認待ち</span></p>
+      <ul class="rows fade">
+        <li><h3>店長が育たず、<wbr>店舗を任せきれない</h3><ul class="ans"><li>店長研修</li><li>臨店指導</li></ul></li>
+        <li><h3>接客の質が、<wbr>スタッフによってばらつく</h3><ul class="ans"><li>接客研修</li><li>臨店指導</li></ul></li>
+        <li><h3>NPS（顧客推奨度）や<wbr>顧客満足度が、<wbr>伸び悩んでいる</h3><ul class="ans"><li>NPSと顧客満足度の改善</li><li>店舗運営の改善・立て直し</li></ul></li>
+        <li><h3>研修を社内で<wbr>続けられる形にしたい</h3><ul class="ans"><li>社内講師の育成</li><li>研修の企画</li></ul></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="company" aria-labelledby="h-co">
+    <div class="wrap">
+      <h2 class="h2" id="h-co">会社概要</h2><span class="stitch"></span>
+      <ul class="pair fade">
+        <li><b>社名</b><span>株式会社<span class="en">WURYQOT</span>（ウーリーコット）</span></li>
+        <li><b>代表</b><span>梅野<span class="tbd">お名前の表記を確認待ち</span></span></li>
+        <li><b>設立</b><span>2026年6月</span></li>
+        <li><b>所在地</b><span>兵庫県神戸市</span></li>
+        <li><b>対応業種</b><span>携帯ショップ、小売店、金融・保険の窓口、飲食店</span></li>
+        <li><b>対応地域</b><span>全国に臨店します。ご相談は、直接伺って承ります</span></li>
+      </ul>
+    </div>
+  </section>
+</div>
+
+<section id="contact" class="contact" aria-labelledby="h-ct">
+  <div class="wrap">
+    <h2 class="h2" id="h-ct">まずは、お話を<br>お聞かせください。</h2><span class="stitch"></span>
+    <p class="intro">店舗の様子やお困りごとを伺った上で、進め方をご提案します。</p>
+    <div class="acts">
+      <a class="act" href="#contact"><b>電話をかける</b><span>電話番号が入ります</span></a>
+      <a class="act" href="#contact"><b>メールを送る</b><span>メールアドレスが<wbr>入ります</span></a>
+      <button class="act" id="vcf" type="button"><b>連絡先に追加する</b><span>名刺の内容を、<wbr>連絡先に保存</span></button>
+    </div>
+    <p class="memo2 kp">電話番号とメールアドレスは、<wbr>いただき次第、<wbr>入れます<span class="tbd">確認待ち</span></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap"><span class="mark" aria-hidden="true">WURY<i>Q</i>OT</span><span>© 株式会社WURYQOT</span></div>
+</footer>
+
+<script>
+(function(){
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // 見本の帯の高さだけ、名刺の面を低くする（最初の画面に「続きを読む」まで収める）
+  var sb=document.querySelector('.sample');function fit(){document.documentElement.style.setProperty('--sb',(sb?sb.offsetHeight:0)+'px');}fit();window.addEventListener('resize',fit);
+  var card=document.getElementById('card'),front=document.getElementById('front'),back=document.getElementById('back');
+  var btn=document.getElementById('flip'),say=document.getElementById('say'),hint=document.querySelector('.hint');
+  var flipped=false,touched=false;
+  function set(f,quiet){flipped=f;card.style.setProperty('--ry',f?180:0);
+    front.setAttribute('aria-hidden',f?'true':'false');back.setAttribute('aria-hidden',f?'false':'true');
+    btn.setAttribute('aria-pressed',f?'true':'false');btn.textContent=f?'表に戻す':'裏を見る';
+    if(!quiet)say.textContent=f?'名刺の裏を表示しています。'+back.querySelector('.words').textContent:'名刺の表を表示しています。';}
+  set(false,true);
+  btn.addEventListener('click',function(){touched=true;set(!flipped);});
+
+  // 名刺を指でめくる（横に引くと、指についてくる。離すと表か裏に収まる）
+  var sx=0,sy=0,down=false,moved=false;
+  card.addEventListener('pointerdown',function(e){if(e.button)return;down=true;moved=false;sx=e.clientX;sy=e.clientY;});
+  window.addEventListener('pointermove',function(e){if(!down)return;var dx=e.clientX-sx,dy=e.clientY-sy;
+    if(!moved){if(Math.abs(dx)<8)return;if(Math.abs(dy)>Math.abs(dx)){down=false;return;}moved=true;card.classList.add('drag');try{card.setPointerCapture(e.pointerId);}catch(_){}}
+    card.style.setProperty('--ty',Math.max(-200,Math.min(200,dx*.62)));});
+  function up(e){if(!down)return;down=false;var dx=e.clientX-sx;card.classList.remove('drag');card.style.setProperty('--ty',0);touched=true;
+    if(!moved||Math.abs(dx)>56)set(!flipped);}
+  window.addEventListener('pointerup',up);window.addEventListener('pointercancel',function(){down=false;card.classList.remove('drag');card.style.setProperty('--ty',0);});
+
+  // パソコン：名刺が、ポインターのほうへ少し傾く。紙の光も動く
+  if(!reduce&&matchMedia('(hover:hover)').matches){
+    var scene=card.parentElement;
+    scene.addEventListener('pointermove',function(e){if(down)return;var r=card.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      card.style.setProperty('--ty',x*9);card.style.setProperty('--tx',-y*7);
+      card.style.setProperty('--sx',((flipped?1-(x+.5):x+.5)*100)+'%');card.style.setProperty('--sy',((y+.5)*100)+'%');});
+    scene.addEventListener('pointerleave',function(){if(down)return;card.style.setProperty('--ty',0);card.style.setProperty('--tx',0);});
+  }
+  // 触られていなければ、一度だけ、めくれることを見せる
+  if(!reduce)setTimeout(function(){if(touched||down||window.scrollY>40)return;card.style.setProperty('--ty',-26);setTimeout(function(){if(!down)card.style.setProperty('--ty',0);},620);},2700);
+
+  // 続きを読んでいる間の帯
+  var bar=document.getElementById('bar'),stage=document.querySelector('.stage');
+  function onScroll(){bar.classList.toggle('on',window.scrollY>window.innerHeight*.8);}
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+  if('IntersectionObserver' in window&&!reduce){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -8% 0px',threshold:.08});
+    [].forEach.call(document.querySelectorAll('.fade'),function(el){io.observe(el);});}
+  else [].forEach.call(document.querySelectorAll('.fade'),function(el){el.classList.add('in');});
+
+  // 連絡先に追加（名刺の内容を vCard にして渡す。電話とメールは、届いたら足す）
+  document.getElementById('vcf').addEventListener('click',function(){
+    var v=['BEGIN:VCARD','VERSION:3.0','N:梅野;;;;','FN:梅野','ORG:株式会社WURYQOT','TITLE:接客・店舗運営コンサルタント','ADR;TYPE=WORK:;;;神戸市;兵庫県;;日本','URL:'+location.href.split('#')[0],'END:VCARD'].join('\r\n');
+    var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([v],{type:'text/vcard;charset=utf-8'}));a.download='WURYQOT.vcf';document.body.appendChild(a);a.click();a.remove();});
+})();
+</script>
+</body>
+</html>

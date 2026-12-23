@@ -159,6 +159,39 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
   .bar{display:none}
   footer{padding-bottom:26px}
 }
+/* 広い画面：文字と幅を同じ割合で大きくする（2026-12-24） */
+@media (min-width:1200px){
+  :root{--k:1.18}
+  body{font-size:calc(17px*var(--k))}
+  .wrap{max-width:calc(1080px*var(--k))}
+  .hd{height:calc(76px*var(--k));gap:calc(16px*var(--k))}
+  .logo .mk{width:calc(34px*var(--k));height:calc(34px*var(--k));font-size:calc(15px*var(--k))}
+  .logo b{font-size:calc(20px*var(--k))}
+  .logo small,.hd .tel small{font-size:calc(12.5px*var(--k))}
+  .hd nav{font-size:calc(15px*var(--k));gap:calc(24px*var(--k))}
+  .hd .tel b{font-size:calc(21px*var(--k))}
+  .hero .ph0{max-height:66svh}
+  .hero h1{font-size:calc(56px*var(--k))}
+  .hero h1 .in,.hero .copy .in{max-width:calc(1040px*var(--k))}
+  .hero .copy p{font-size:calc(17.5px*var(--k))}
+  section{padding:calc(72px*var(--k)) 0}
+  h2{font-size:calc(36px*var(--k))}
+  .rinen .q li{font-size:calc(34px*var(--k))}
+  .rinen .q small{font-size:calc(15px*var(--k))}
+  .job h3{font-size:calc(25px*var(--k))}
+  .job p{font-size:calc(17px*var(--k))}
+  .also,table{font-size:calc(16.5px*var(--k))}
+  .gal figcaption,.nums dt,.plan .tag{font-size:calc(15.5px*var(--k))}
+  .nums dd{font-size:calc(52px*var(--k))}
+  h3.sub,.msg .sign b{font-size:calc(20px*var(--k))}
+  .contact .tel small,.contact .tel span,.contact .mail span{font-size:calc(15.5px*var(--k))}
+  .contact .tel b{font-size:calc(32px*var(--k))}
+  .contact .tel b i{font-size:calc(16px*var(--k))}
+  .contact .mail{font-size:calc(20px*var(--k))}
+  footer{font-size:calc(14.5px*var(--k))}
+}
+@media (min-width:1600px){:root{--k:1.36}}
+@media (min-width:1900px){:root{--k:1.5}}
 /* motion: 静かな動きだけ */
 .js [data-r]{opacity:0;transform:translateY(10px)}
 .js [data-r="f"]{transform:none}

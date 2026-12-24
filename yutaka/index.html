@@ -28,7 +28,7 @@ header{background:var(--coal);color:#fff;position:sticky;top:0;z-index:20;transi
 header.sc{box-shadow:0 10px 22px -14px rgba(0,0,0,.7)}
 .hd{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
-.logo .mk{width:34px;height:34px;flex-shrink:0;background:var(--or);color:#1A1A1A;font-weight:900;font-size:15px;letter-spacing:.02em;display:grid;place-items:center}
+.logo .mk{width:40px;height:39px;flex-shrink:0}
 .logo b{display:block;font-weight:900;font-size:20px;letter-spacing:.04em;line-height:1.25;white-space:nowrap}
 .logo small{display:block;font-size:12px;color:#C9CBCE;letter-spacing:.08em;line-height:1.3}
 .hd nav{display:none;gap:24px;font-size:15px;font-weight:700}
@@ -101,6 +101,13 @@ table.mach td:last-child{white-space:nowrap;text-align:right;width:4.8em}
 .plan{border:2px dashed #B9BBBE;padding:20px;margin-top:24px}
 .plan .tag{display:inline-block;font-size:15px;font-weight:700;background:var(--coal);color:#fff;padding:2px 10px;margin-bottom:10px}
 .plan p{margin:0;color:var(--sub)}
+/* 健康経営・採用 */
+.big{font-weight:900;font-size:clamp(21px,5.6vw,30px);line-height:1.6;letter-spacing:.03em;margin:24px 0 0}
+.rt{margin:14px 0 0;max-width:36em;text-wrap-style:pretty}
+.hl img{width:min(100%,340px);margin:28px auto 0}
+table.rc{margin-top:28px}
+table.rc a{text-underline-offset:4px}
+.contact .lead b{font-weight:900;font-size:1.3em;color:#fff}
 /* 問い合わせ */
 .contact{background:var(--coal);color:#fff}
 .contact h2{color:#fff}
@@ -131,7 +138,7 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
 }
 @media (max-width:359px){
   .logo b{font-size:17px}
-  .logo .mk{width:30px;height:30px;font-size:13px}
+  .logo .mk{width:34px;height:33px}
   .hd{gap:8px}
   .hd .ask{font-size:14px;padding:9px 10px}
   .btn{font-size:13px;padding:14px 2px}
@@ -157,6 +164,9 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
   .two h3.sub:first-child{margin-top:26px}
   .contact .box{grid-template-columns:1fr 1fr}
   .bar{display:none}
+  .hl{display:grid;grid-template-columns:1fr 380px;gap:50px;align-items:center}
+  .hl img{width:100%;margin:0}
+  table.rc th{width:11em}
   footer{padding-bottom:26px}
 }
 /* 広い画面：文字と幅を同じ割合で大きくする（2026-12-24） */
@@ -165,7 +175,7 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
   body{font-size:calc(17px*var(--k))}
   .wrap{max-width:calc(1080px*var(--k))}
   .hd{height:calc(76px*var(--k));gap:calc(16px*var(--k))}
-  .logo .mk{width:calc(34px*var(--k));height:calc(34px*var(--k));font-size:calc(15px*var(--k))}
+  .logo .mk{width:calc(42px*var(--k));height:calc(41px*var(--k))}
   .logo b{font-size:calc(20px*var(--k))}
   .logo small,.hd .tel small{font-size:calc(12.5px*var(--k))}
   .hd nav{font-size:calc(15px*var(--k));gap:calc(24px*var(--k))}
@@ -180,6 +190,8 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
   .rinen .q small{font-size:calc(15px*var(--k))}
   .job h3{font-size:calc(25px*var(--k))}
   .job p{font-size:calc(17px*var(--k))}
+  .big{font-size:calc(30px*var(--k))}
+  .hl{grid-template-columns:1fr calc(380px*var(--k))}
   .also,table{font-size:calc(16.5px*var(--k))}
   .gal figcaption,.nums dt,.plan .tag{font-size:calc(15.5px*var(--k))}
   .nums dd{font-size:calc(52px*var(--k))}
@@ -222,11 +234,11 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
 <header>
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="株式会社豊工業 トップ">
-      <span class="mk" aria-hidden="true">YK</span>
+      <img class="mk" src="img/logo.svg" alt="" width="40" height="39">
       <span><b>株式会社豊工業</b><small>Yutaka Kougyou</small></span>
     </a>
-    <nav aria-label="ページ内の案内"><a href="#rinen">理念</a><a href="#works">業務内容</a><a href="#records">施工の記録</a><a href="#team">体制と機械・車両</a><a href="#company">会社概要</a></nav>
-    <a class="tel" href="tel:0729578553"><b>072-957-8553</b><small>事業所本部</small></a>
+    <nav aria-label="ページ内の案内"><a href="#rinen">理念</a><a href="#works">業務内容</a><a href="#records">施工の記録</a><a href="#team">体制と機械・車両</a><a href="#company">会社概要</a><a href="#recruit">採用情報</a></nav>
+    <a class="tel" href="tel:0729578553"><b>072-957-8553</b><small>事業本部</small></a>
     <a class="ask" href="#contact">お問い合わせ</a>
   </div>
 </header>
@@ -284,22 +296,21 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
 <section id="team">
   <div class="wrap">
     <h2>体制と<wbr><span class="nb">機械・車両</span></h2>
-    <p class="lead">技術者、<wbr>重機オペレーター、<wbr>土工が<wbr>在籍し、<wbr>重機や車両を<wbr>自社で<wbr>保有しています。</p>
+    <p class="lead">技術者、<wbr>重機オペレーター、<wbr>土木作業員が<wbr>在籍し、<wbr>重機や車両を<wbr>自社で<wbr>保有しています。</p>
     <dl class="nums">
       <div><dt>技術者</dt><dd>10<small>名</small></dd></div>
       <div><dt>重機<wbr>オペレーター</dt><dd>5<small>名</small></dd></div>
-      <div><dt>土工</dt><dd>10<small>名</small></dd></div>
+      <div><dt>土木<wbr>作業員</dt><dd>15<small>名</small></dd></div>
     </dl>
     <h3 class="sub">自社の機械・車両</h3>
     <div class="two">
       <table class="mach">
-        <tr><th>バックホウ</th><td>0.45m³</td><td>2台</td></tr>
-        <tr><th>バックホウ</th><td><span class="nb">0.2m³・0.1m³</span></td><td>計3台</td></tr>
+        <tr><th>バックホウ</th><td></td><td>4台</td></tr>
         <tr><th>ダンプトラック</th><td>10t</td><td>1台</td></tr>
         <tr><th>ダンプトラック</th><td>4t</td><td>2台</td></tr>
+        <tr><th>ダンプトラック</th><td>3t</td><td>4台</td></tr>
       </table>
       <table class="mach">
-        <tr><th>ダンプトラック</th><td>3t</td><td>4台</td></tr>
         <tr><th>ダンプトラック</th><td>2t</td><td>1台</td></tr>
         <tr><th>軽トラック</th><td></td><td>4台</td></tr>
         <tr><th>営業車</th><td></td><td>3台</td></tr>
@@ -317,7 +328,18 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
   </div>
 </section>
 
-<section id="company">
+<section id="health">
+  <div class="wrap hl">
+    <div class="hx">
+      <h2>健康経営</h2>
+      <p class="big">社員の健康を<wbr>大切にし、<wbr>地域に<wbr>貢献する<wbr>会社へ。</p>
+      <p class="rt">当社は、<wbr>「健康宣言」を<wbr>掲げ、<wbr>社員の<wbr>健康づくりに<wbr>取り組んでいます。</p>
+    </div>
+    <img src="img/kenko.png" alt="健康経営優良法人2026 中小規模法人部門" width="900" height="722">
+  </div>
+</section>
+
+<section id="company" class="soft">
   <div class="wrap">
     <h2>会社概要</h2>
     <table style="margin-top:26px">
@@ -326,33 +348,44 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
       <tr><th>創業</th><td>平成17年1月</td></tr>
       <tr><th>法人設立</th><td>平成25年6月</td></tr>
       <tr><th>資本金</th><td>500万円</td></tr>
-      <tr><th>従業員数</th><td><span class="ib">技術者10名、</span><span class="ib">重機オペレーター5名、</span><span class="ib">土工10名</span></td></tr>
+      <tr><th>従業員数</th><td><span class="ib">技術者10名、</span><span class="ib">重機オペレーター5名、</span><span class="ib">土木作業員15名</span></td></tr>
       <tr><th>本社</th><td><span class="ib">〒583-0871</span> <span class="ib">大阪府羽曳野市</span><span class="ib">野々上3-7-20</span><br><span class="ib">TEL 072-915-1901</span> <span class="ib">FAX 072-915-1902</span></td></tr>
-      <tr><th>事業所本部</th><td><span class="ib">〒583-0842</span> <span class="ib">大阪府羽曳野市</span><span class="ib">飛鳥739番地の1</span><br><span class="ib">TEL 072-957-8553</span> <span class="ib">FAX 072-957-8554</span></td></tr>
+      <tr><th>事業本部</th><td><span class="ib">〒583-0842</span> <span class="ib">大阪府羽曳野市</span><span class="ib">飛鳥739-1</span><br><span class="ib">TEL 072-957-8553</span> <span class="ib">FAX 072-957-8554</span></td></tr>
       <tr><th>建設業許可</th><td><span class="ib">大阪府知事許可</span><span class="ib">（般-5）第140020号</span><br><span class="ib">土木工事業、</span><span class="ib">とび・土工工事業、</span><span class="ib">舗装工事業、</span><span class="ib">解体工事業、</span><span class="ib">水道施設工事業</span></td></tr>
       <tr><th>その他の許可</th><td><span class="ib">産業廃棄物収集運搬業許可</span> <span class="ib">第02700173268号</span></td></tr>
       <tr><th>取引銀行</th><td><span class="ib">池田泉州銀行、</span><span class="ib">りそな銀行、</span><span class="ib">大阪信用金庫</span></td></tr>
     </table>
-    <div class="plan">
-      <span class="tag">新しく加える欄のご提案</span>
-      <p>採用情報の欄です。<wbr>重機オペレーターや<wbr>土工などの<wbr>募集内容を、<wbr>ここに掲載できます。</p>
-    </div>
+  </div>
+</section>
+
+<section id="recruit">
+  <div class="wrap">
+    <h2>採用情報</h2>
+    <p class="big">地元の道路や<wbr>土地を、<wbr>つくる仕事。</p>
+    <p class="rt">当社は、<wbr>羽曳野市を<wbr>拠点に、<wbr>土木、造成、<wbr>舗装、下水などの<wbr>工事を<wbr>行っています。<wbr>技術者、<wbr>重機オペレーター、<wbr>土木作業員が<wbr>在籍し、<wbr>重機や車両を<wbr>自社で<wbr>保有しています。</p>
+    <p class="rt">仕事の内容や<wbr>現場の様子を<wbr>知りたい方は、<wbr>お気軽に<wbr>お問い合わせください。</p>
+    <table class="rc">
+      <tr><th>採用の<wbr>お問い合わせ</th><td>株式会社豊工業 事業本部</td></tr>
+      <tr><th>住所</th><td><span class="ib">〒583-0842</span> <span class="ib">大阪府羽曳野市</span><span class="ib">飛鳥739-1</span></td></tr>
+      <tr><th>電話番号</th><td><a href="tel:0729578553">072-957-8553</a></td></tr>
+      <tr><th>メール</th><td><a href="mailto:yutakakougyou@kind.ocn.ne.jp">yutakakougyou@<wbr>kind.ocn.ne.jp</a></td></tr>
+    </table>
   </div>
 </section>
 
 <section id="contact" class="contact">
   <div class="wrap">
     <h2>お問い合わせ</h2>
-    <p class="lead">工事のご相談・<wbr>お見積りのご依頼は、<wbr>お電話または<wbr>メールで<wbr>お問い合わせください。</p>
+    <p class="lead"><b>お見積りは<wbr>無料です。</b><br>工事に関する<wbr>ご相談や<wbr>ご依頼は、<wbr>お気軽に<wbr>お問い合わせください。</p>
     <div class="box">
-      <a class="tel" href="tel:0729578553"><small>事業所本部</small><b><i>TEL</i>072-957-8553</b><span>FAX 072-957-8554</span></a>
-      <a class="mail" href="mailto:yutakakougyou528@kawachi.zaq.ne.jp">メールで問い合わせる<span>yutakakougyou528@<wbr>kawachi.zaq.ne.jp</span></a>
+      <a class="tel" href="tel:0729578553"><small>事業本部</small><b><i>TEL</i>072-957-8553</b><span>FAX 072-957-8554</span></a>
+      <a class="mail" href="mailto:yutakakougyou@kind.ocn.ne.jp">メールで問い合わせる<span>yutakakougyou@<wbr>kind.ocn.ne.jp</span></a>
     </div>
   </div>
 </section>
 </main>
 <footer><div class="wrap">© 株式会社豊工業<br><span class="ib">ホームページの改善を</span><span class="ib">ご提案するための案です。</span><span class="ib">掲載内容は、</span><span class="ib">ご確認の上、確定します。</span></div></footer>
-<div class="bar"><a class="btn btn-k" href="tel:0729578553">電話をかける</a><a class="btn btn-o" href="mailto:yutakakougyou528@kawachi.zaq.ne.jp">メールで問い合わせる</a></div>
+<div class="bar"><a class="btn btn-k" href="tel:0729578553">電話をかける</a><a class="btn btn-o" href="mailto:yutakakougyou@kind.ocn.ne.jp">メールで問い合わせる</a></div>
 <script>
 (function(){
   var d=document.documentElement;
@@ -362,7 +395,7 @@ footer{background:#1B1B1B;color:#BDBFC2;padding:26px 0 96px;font-size:14px;line-
   var hd=document.querySelector('header');
   function sc(){hd.classList.toggle('sc',window.scrollY>8);}
   window.addEventListener('scroll',sc,{passive:true});sc();
-  var sets=[['section h2','r',0],['section .lead','r',0],['.rinen .q li','r',160],['.rinen p','r',0],['.job','r',0],['.also','r',0],['.gal li','ph',70],['.nums div','r',90],['h3.sub','r',0],['table tr','f',50],['.msg p','r',0],['.plan','r',0],['.contact .box>a','r',110]];
+  var sets=[['section h2','r',0],['section .lead','r',0],['.rinen .q li','r',160],['.rinen p','r',0],['.job','r',0],['.also','r',0],['.gal li','ph',70],['.nums div','r',90],['h3.sub','r',0],['table tr','f',50],['.msg p','r',0],['.big','r',0],['.rt','r',0],['.hl img','r',0],['.contact .box>a','r',110]];
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -7% 0px',threshold:0});
   sets.forEach(function(s){
     Array.prototype.forEach.call(document.querySelectorAll(s[0]),function(el){

@@ -12,7 +12,8 @@
 <meta property="og:description" content="市議会議員のホームページの制作例です。お名前・市の名前・経歴は仮のものです。">
 <meta property="og:image" content="https://mkohei97.github.io/works/city-councillor/img/c_town.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<style>body{margin:0}img{max-width:100%}</style>
+<style>body{margin:0}img{max-width:100%}.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:759px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
 <style>
@@ -97,7 +98,7 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <button type="button" class="tap" onClick="{{go.ask}}" style="min-height: 54px; padding: 0 28px; border: 1px solid #102A4C; border-radius: 6px; background: #FFFFFF; color: #102A4C; font-size: 17px; font-weight: 700">ご意見・ご相談</button>
 </div>
 </div>
-<div style="flex: 0 1 240px; min-width: 200px; margin-inline: auto; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 16px; display: flex; align-items: center; justify-content: center; border: 1px dashed #5F7A94; border-radius: 12px; background: #EAF4FB; color: #44566C; font-size: 15px; line-height: 1.7; text-align: center">ここに<br>ご本人のお写真が<br>入ります</div>
+<img src="img/c_face.jpg" alt="早瀬まこと。住宅街の道で、紺のスーツを着てほほえんでいる" style="flex: 0 1 280px; min-width: 200px; max-width: 280px; margin-inline: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 12px">
 </div>
 </div>
 </section>
@@ -183,11 +184,11 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <p style="margin: 0; color: #0B6CB3; font-size: 14px; font-weight: 700; letter-spacing: .16em">Instagram</p>
 <h2 style="margin: 4px 0 0; font-size: clamp(24px, 3.2vw, 30px); font-weight: 900; line-height: 1.5">日々の活動を、写真でお伝えしています。</h2>
 </div>
-<span style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #102A4C; border-radius: 6px; font-size: 16px; font-weight: 700">Instagramを見る（リンクが入ります）</span>
+<span style="display: inline-flex; align-items: center; min-height: 46px; padding: 0 20px; border: 1px solid #102A4C; border-radius: 6px; font-size: 16px; font-weight: 700">Instagramを見る</span>
 </div>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px">
 <sc-for list="{{tiles}}" as="t" hint-placeholder-count="4">
-<div style="aspect-ratio: 1 / 1; box-sizing: border-box; padding: 12px; display: flex; align-items: center; justify-content: center; border: 1px dashed #5F7A94; border-radius: 10px; background: #F4F9FD; color: #44566C; font-size: 15px; line-height: 1.6; text-align: center">{{t}}</div>
+<img src="{{t.src}}" alt="{{t.alt}}" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px">
 </sc-for>
 </div>
 </div>
@@ -198,7 +199,7 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <p style="margin: 0; color: #0B6CB3; font-size: 14px; font-weight: 700; letter-spacing: .16em">プロフィール</p>
 <h2 style="margin: 4px 0 26px; font-size: clamp(26px, 3.6vw, 36px); font-weight: 900; line-height: 1.5">早瀬 まこと<span style="margin-left: 14px; font-size: 17px; font-weight: 500">はやせ まこと</span></h2>
 <div style="display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: flex-start">
-<div style="flex: 0 1 260px; min-width: 200px; margin-inline: auto; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 16px; display: flex; align-items: center; justify-content: center; border: 1px dashed #5F7A94; border-radius: 12px; background: #FFFFFF; color: #44566C; font-size: 15px; line-height: 1.7; text-align: center">ここに<br>ご本人のお写真が<br>入ります</div>
+<img src="img/c_face.jpg" alt="早瀬まこと" loading="lazy" decoding="async" style="flex: 0 1 260px; min-width: 200px; max-width: 260px; margin-inline: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 50% 20%; border-radius: 12px">
 <dl style="flex: 1.6 1 380px; min-width: 0; margin: 0; padding: 6px 24px; background: #FFFFFF; border-radius: 12px">
 <sc-for list="{{profile}}" as="s" hint-placeholder-count="7">
 <div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid #E1ECF5">
@@ -216,7 +217,7 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <div style="flex: 1 1 340px; min-width: 0">
 <p style="margin: 0; color: #0B6CB3; font-size: 14px; font-weight: 700; letter-spacing: .16em">事務所のご案内</p>
 <h2 style="margin: 4px 0 14px; font-size: clamp(24px, 3.2vw, 30px); font-weight: 900; line-height: 1.5">早瀬まこと事務所</h2>
-<p style="margin: 0; font-size: 17px">〒000-0000　◯◯県みどり野市みどり野台0-0-0<br>電話　00-0000-0000<br>受付　平日 10:00〜17:00</p>
+<p style="margin: 0; font-size: 17px">みどり野市みどり野台1-2-3<br>電話　00-0000-0000<br>受付　平日 10:00〜17:00</p>
 </div>
 <div style="flex: 1 1 340px; min-width: 0; padding: 28px 24px; background: #102A4C; color: #FFFFFF; border-radius: 12px">
 <h3 style="margin: 0 0 8px; font-size: 22px; font-weight: 900; line-height: 1.5">ご意見・ご相談をお寄せください。</h3>
@@ -293,11 +294,12 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <div style="min-width: 0">
 <p style="margin: 0; font-size: 14px; font-weight: 700; letter-spacing: .12em; color: #DCE8F3">みどり野市議会議員</p>
 <p style="margin: 2px 0 0; font-size: 26px; font-weight: 900; letter-spacing: .08em">早瀬 まこと</p>
-<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: #DCE8F3">早瀬まこと事務所　◯◯県みどり野市みどり野台0-0-0　電話 00-0000-0000</p>
+<p style="margin: 8px 0 0; font-size: 15px; line-height: 1.8; color: #DCE8F3">早瀬まこと事務所　みどり野市みどり野台1-2-3　電話 00-0000-0000</p>
 </div>
 <p style="margin: 0; font-size: 14px; color: #DCE8F3">© 早瀬まこと事務所（制作例のための架空の人物です）</p>
 </div>
 </footer>
+<div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:k.matsuda@cocosuma.jp">k.matsuda@cocosuma.jp</a></p></div>
 
 <sc-if value="{{is.fab}}" hint-placeholder-val="{{false}}">
 <div class="sp-only" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #C9DCEB">
@@ -395,7 +397,7 @@ const sc = st.screen;
 const to = function (o, id) { return function () { self.setState(Object.assign({ menu: false }, o)); self.jump(id); }; };
 const chip = function (on) { return on ? { bg: '#102A4C', fg: '#FFFFFF', pressed: 'true' } : { bg: '#FFFFFF', fg: '#102A4C', pressed: 'false' }; };
 const REPORTS = [
-['2026年11月18日', '議会', '12月の定例会で、通学路の安全対策について質問します。'],
+['2026年12月14日', '議会', '12月の定例会で、通学路の安全対策について質問しました。'],
 ['2026年11月9日', '地域', 'みどり野台の防災訓練に参加しました。'],
 ['2026年10月25日', 'お知らせ', '市政報告会（秋）を開きました。当日の資料を公開しています。'],
 ['2026年10月12日', '議会', '決算の審査で、子育て支援の予算の使われ方を確かめました。'],
@@ -414,7 +416,7 @@ const fab = sc === 'home';
 return {
 is: { home: sc === 'home', contact: sc === 'contact', done: sc === 'done', menu: st.menu, fab: fab, reply: needReply },
 menuLabel: st.menu ? '閉じる' : 'メニュー', menuOpen: st.menu ? 'true' : 'false',
-footPad: fab ? '96px' : '28px',
+footPad: '28px',
 policies: [
 ['1', '子育てと教育を支える', '働きながら子どもを育てる世帯が、安心して暮らせる街にします。', ['放課後の居場所を増やす', '通学路の安全対策を進める', '学校の施設の改修を計画的に行う']],
 ['2', '災害に強い街をつくる', '地震や大雨のときに、だれも取り残さない備えを進めます。', ['避難所の設備を整える', '地域の防災訓練を支える', '浸水しやすい場所の対策を進める']],
@@ -422,15 +424,15 @@ policies: [
 ].map(function (x, i) { return { n: x[0], k: x[1], v: x[2], items: x[3], dl: (i * 0.12) + 's' }; }),
 tabs: ['すべて', '議会', '地域', 'お知らせ'].map(function (t) { var c = chip(st.cat === t); return { label: t, bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState({ cat: t }); } }; }),
 reports: REPORTS.filter(function (r) { return st.cat === 'すべて' || st.cat === r[1]; }).map(function (r) { return { d: r[0], c: r[1], t: r[2] }; }),
-tiles: ['投稿の写真', '投稿の写真', '投稿の写真', '投稿の写真'],
+tiles: [['c_ig1', '公園の落ち葉を、地域の方と掃除している様子'], ['c_ig2', '小学校の校庭での防災訓練'], ['c_ig3', '朝の通学路の見守り'], ['c_ig4', '夕方の田んぼと住宅街']].map(function (x) { return { src: 'img/' + x[0] + '.jpg', alt: x[1] }; }),
 profile: [
-['生まれ', '昭和◯年　みどり野市生まれ'],
-['学歴', '（最終学歴が入ります）'],
-['経歴', '（これまでのお仕事が入ります）'],
-['議員歴', 'みどり野市議会議員（◯期目）'],
-['所属', '（所属する会派・委員会が入ります）'],
-['地域の役', '（自治会、消防団、PTAなどが入ります）'],
-['家族・趣味', '（ご家族のこと、趣味などが入ります）']
+['生まれ', '昭和56年　みどり野市生まれ'],
+['学歴', 'みどり野東高等学校、大学（経済学部）卒業'],
+['経歴', '市内の建材会社に16年勤務'],
+['議員歴', 'みどり野市議会議員（2期目）'],
+['所属', '会派「みどり野の風」、教育民生委員会'],
+['地域の役', 'みどり野台自治会 副会長、消防団員'],
+['家族・趣味', '妻と子ども2人の4人家族。趣味は朝の散歩とソフトボール']
 ].map(function (x) { return { k: x[0], v: x[1] }; }),
 topics: ['市政へのご意見', '地域の困りごと', '市政報告会について', 'そのほか'].map(function (t) { var c = chip(st.topic === t); return { label: t, bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState({ topic: t }); } }; }),
 replies: ['希望する', '希望しない'].map(function (t) { var c = chip(st.reply === t); return { label: t, bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState({ reply: t }); } }; }),

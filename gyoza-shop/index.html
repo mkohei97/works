@@ -12,7 +12,8 @@
 <meta property="og:description" content="餃子専門店のホームページの制作例です。店名・価格・住所は仮のものです。">
 <meta property="og:image" content="https://mkohei97.github.io/works/gyoza-shop/img/g_hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<style>body{margin:0}img{max-width:100%}</style>
+<style>body{margin:0}img{max-width:100%}.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:759px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+</style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Maru+Gothic:wght@500;700&amp;display=swap" rel="stylesheet">
 <style>
@@ -140,7 +141,8 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <p style="margin: 0 0 28px; font-size: 16px; color: #3F342C">価格はすべて税込です。売り切れることがありますので、ご予約をおすすめします。</p>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 18px">
 <sc-for list="{{items}}" as="it" hint-placeholder-count="6">
-<article class="rv card" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 22px; background: #FFFFFF; border-radius: 16px">
+<article class="rv card" style="display: flex; flex-direction: column; gap: 8px; padding: 0 22px 22px; background: #FFFFFF; border-radius: 16px; overflow: hidden">
+<img src="{{it.src}}" alt="{{it.name}}" loading="lazy" decoding="async" style="display: block; width: calc(100% + 44px); max-width: none; height: auto; margin: 0 -22px 10px; aspect-ratio: 4 / 3; object-fit: cover">
 <p style="margin: 0; align-self: flex-start; padding: 1px 12px; border-radius: 999px; background: #E8EEF5; color: #1E3A5F; font-size: 14px; font-weight: 700">{{it.kind}}</p>
 <h3 style="margin: 0; font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.5">{{it.name}}</h3>
 <p style="margin: 0; flex: 1 1 auto; font-size: 16px; line-height: 1.8; color: #3F342C">{{it.note}}</p>
@@ -200,7 +202,7 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <div style="display: flex; flex-wrap: wrap; gap: 32px 48px; align-items: flex-start">
 <div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
 <img src="img/g_shop.jpg" alt="白い壁に木の窓口、藍色ののれんが掛かった小さな店の外観" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 16px">
-<div style="min-height: 150px; box-sizing: border-box; padding: 16px; display: flex; align-items: center; justify-content: center; border: 1px dashed #8A7C6C; border-radius: 16px; background: #FAF8F3; color: #5E5248; font-size: 15px; text-align: center">ここに地図が入ります（Googleマップ）</div>
+<svg viewBox="0 0 400 230" role="img" aria-label="ときわ駅からふみえの餃子までの地図（仮）" style="display: block; width: 100%; height: auto; border-radius: 16px; background: #F3EFE6"><path d="M0 206C90 190 150 222 240 208S360 190 400 198V230H0Z" fill="#CFE3EE"></path><rect x="262" y="118" width="104" height="58" rx="6" fill="#DDE9D3"></rect><g stroke="#FFFFFF" fill="none" stroke-linecap="square"><path d="M0 100H400" stroke-width="20"></path><path d="M236 0V196" stroke-width="16"></path><path d="M112 0V196" stroke-width="10"></path><path d="M112 156H236" stroke-width="10"></path><path d="M318 0V100" stroke-width="10"></path></g><path d="M0 40H400" stroke="#6D7278" stroke-width="7"></path><path d="M0 40H400" stroke="#FFFFFF" stroke-width="3.4" stroke-dasharray="11 11"></path><rect x="26" y="26" width="104" height="28" rx="4" fill="#231815"></rect><text x="78" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">ときわ駅</text><path d="M78 58V100H236V150H250" fill="none" stroke="#B93A20" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"></path><path d="M262 160c-13-17-19-26-19-35a19 19 0 0 1 38 0c0 9-6 18-19 35z" fill="#B93A20"></path><circle cx="262" cy="125" r="7" fill="#FFFFFF"></circle><text x="288" y="152" font-size="17" font-weight="700" fill="#231815">ふみえの餃子</text></svg>
 </div>
 <dl style="flex: 1.1 1 380px; min-width: 0; margin: 0; border-top: 1px solid #DDD5C6">
 <sc-for list="{{shop}}" as="s" hint-placeholder-count="7">
@@ -313,7 +315,7 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <div style="max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
 <div style="min-width: 0">
 <p style="margin: 0; font-family: 'Zen Maru Gothic', 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .06em">ふみえの餃子</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: #E4DCD0">大阪府◯◯市ときわ町0-0-0<br>営業 11:00〜19:00（売り切れ次第終了）／定休日 月曜</p>
+<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: #E4DCD0">ひので市ときわ町1-2-3<br>営業 11:00〜19:00（売り切れ次第終了）／定休日 月曜</p>
 </div>
 <div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
 <span style="font-size: 14px; color: #E4DCD0">お電話でのご予約</span>
@@ -322,6 +324,7 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 </div>
 <p style="max-width: 1160px; margin: 26px auto 0; padding: 0 16px; font-size: 14px; color: #E4DCD0">© ふみえの餃子（制作例のための架空の店です）</p>
 </footer>
+<div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:k.matsuda@cocosuma.jp">k.matsuda@cocosuma.jp</a></p></div>
 
 <sc-if value="{{is.fab}}" hint-placeholder-val="{{false}}">
 <div class="sp-only" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #DDD5C6">
@@ -420,12 +423,12 @@ const yen = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ','
 const to = function (o, id) { return function () { self.setState(Object.assign({ menu: false }, o)); self.jump(id); }; };
 const chip = function (on) { return on ? { bg: '#231815', fg: '#FFFFFF', pressed: 'true' } : { bg: '#FFFFFF', fg: '#231815', pressed: 'false' }; };
 const ITEMS = [
-['nama20', '生餃子', '生餃子 20個', 780, '当日の朝に包んだ餃子です。2〜3人分。冷蔵で、当日中にお召し上がりください。'],
-['nama30', '生餃子', '生餃子 30個', 1100, 'ご家族での夕食に。3〜4人分です。'],
-['shiso20', '生餃子', 'しそ餃子 20個', 880, '大葉を加えた、さっぱりとした味わいです。'],
-['yuzu20', '冬季限定', 'ゆず餃子 20個', 980, 'ゆずの皮を加えた、冬だけの餃子です。数に限りがあります。'],
-['reito30', '冷凍', '冷凍餃子 30個', 1150, '包んですぐに冷凍しています。冷凍庫で1か月ほど保存できます。発送も承ります。'],
-['tare', 'たれ', '自家製のたれ 1本', 300, '酢と醤油に、香味野菜を合わせたたれです。']
+['nama20', '生餃子', '生餃子 20個', 780, '当日の朝に包んだ餃子です。2〜3人分。冷蔵で、当日中にお召し上がりください。', 'm_nama20'],
+['nama30', '生餃子', '生餃子 30個', 1100, 'ご家族での夕食に。3〜4人分です。', 'm_nama30'],
+['shiso20', '生餃子', 'しそ餃子 20個', 880, '大葉を加えた、さっぱりとした味わいです。', 'm_shiso'],
+['yuzu20', '冬季限定', 'ゆず餃子 20個', 980, 'ゆずの皮を加えた、冬だけの餃子です。数に限りがあります。', 'm_yuzu'],
+['reito30', '冷凍', '冷凍餃子 30個', 1150, '包んですぐに冷凍しています。冷凍庫で1か月ほど保存できます。発送も承ります。', 'm_reito'],
+['tare', 'たれ', '自家製のたれ 1本', 300, '酢と醤油に、香味野菜を合わせたたれです。', 'm_tare']
 ];
 const qty = st.qty || {};
 const setQ = function (id, d) { return function () { var q = Object.assign({}, qty); q[id] = Math.max(0, Math.min(20, (q[id] || 0) + d)); var fe = Object.assign({}, st.ferr, { items: false }); self.setState({ qty: q, ferr: fe }); }; };
@@ -447,7 +450,7 @@ const fab = sc === 'home';
 return {
 is: { home: sc === 'home', order: sc === 'order', done: sc === 'done', menu: st.menu, fab: fab, later: st.day === 'そのほかの日' },
 menuLabel: st.menu ? '閉じる' : 'メニュー', menuOpen: st.menu ? 'true' : 'false',
-footPad: fab ? '96px' : '28px',
+footPad: '28px',
 facts: [
 { k: '営業時間', v: '11:00〜19:00（売り切れ次第終了）' },
 { k: '定休日', v: '月曜' },
@@ -458,7 +461,7 @@ points: [
 ['2', '野菜をたっぷり', 'キャベツとにらを多めに合わせた、軽い口あたりです。'],
 ['3', '薄めの皮で、焼き目はぱりっと', 'ご家庭のフライパンでも、きれいな焼き色がつきます。']
 ].map(function (x) { return { n: x[0], k: x[1], v: x[2] }; }),
-items: ITEMS.map(function (x) { return { kind: x[1], name: x[2], yen: yen(x[3]), note: x[4], pick: openOrder(x[0]) }; }),
+items: ITEMS.map(function (x) { return { kind: x[1], name: x[2], yen: yen(x[3]), note: x[4], src: 'img/' + x[5] + '.jpg', pick: openOrder(x[0]) }; }),
 cook: [
 ['1', '並べる', 'フライパンに油を薄くひき、火をつける前に餃子を並べます。'],
 ['2', '焼き色をつける', '中火にかけ、底にうすく焼き色がつくまで焼きます。'],
@@ -472,7 +475,7 @@ ways: [
 ].map(function (x) { return { k: x[0], v: x[1] }; }),
 shop: [
 ['店名', 'ふみえの餃子'],
-['住所', '大阪府◯◯市ときわ町0-0-0'],
+['住所', 'ひので市ときわ町1-2-3'],
 ['電話番号', '00-0000-0000'],
 ['営業時間', '11:00〜19:00（売り切れ次第終了）'],
 ['定休日', '月曜（祝日の場合は翌日）'],

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:759px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+</style>
 <title>ときわ坂自動車販売｜ホームページの制作例</title>
 <meta name="description" content="自動車の販売・整備会社のホームページの制作例です。会社名は架空です。">
 <meta property="og:type" content="website">
@@ -35,14 +36,7 @@ html{-webkit-text-size-adjust:100%}
 <template id="tpl">
 <div style="background: #FFFFFF; color: #222222; font-family: 'Noto Serif JP', 'Yu Mincho', '游明朝', 'Hiragino Mincho ProN', serif; font-weight: 500; font-size: 17px; line-height: 1.8; line-break: strict; overflow-x: hidden">
 
-<div style="background: #444444; color: #FFFFFF; font-family: 'Noto Sans JP', sans-serif">
-<div style="max-width: 1100px; margin: 0 auto; padding: 8px 16px">
-<div role="group" aria-label="表示の切り替え" style="display: flex; max-width: 360px; margin: 0 auto; border: 1px solid #FFFFFF; border-radius: 3px; overflow: hidden">
-<button type="button" onClick="{{go.site}}" aria-pressed="{{tab.site.pressed}}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; background: {{tab.site.bg}}; color: {{tab.site.fg}}; font-size: 14px; font-weight: {{tab.site.fw}}; white-space: nowrap">提案するサイト</button>
-<button type="button" onClick="{{go.points}}" aria-pressed="{{tab.points.pressed}}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-left: 1px solid #FFFFFF; background: {{tab.points.bg}}; color: {{tab.points.fg}}; font-size: 14px; font-weight: {{tab.points.fw}}; white-space: nowrap">提案ポイント</button>
-</div>
-</div>
-</div>
+<div style="background: #191877; color: #FFFFFF; padding: 8px 16px; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; line-height: 1.6; text-align: center">制作例のページです。会社名・車・価格・連絡先は、仮のものです。</div>
 
 <header style="background: #004D9F; color: #FFFFFF">
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 16px; min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
@@ -150,7 +144,7 @@ html{-webkit-text-size-adjust:100%}
 <div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 12px 14px; border-bottom: 1px solid #C9D6E8"><span style="font-size: 16px">{{p.k}}</span><span style="font-size: 18px; font-weight: 700; color: #191877; white-space: nowrap; font-variant-numeric: tabular-nums">{{p.v}}</span></div>
 </sc-for>
 </div>
-<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #444444">※金額は、制作例のために置いた数字です。税金や保険料などの法定費用は別にかかります。</p>
+<p style="margin: 0; font-size: 14px; line-height: 1.7; color: #444444">※税金や保険料などの法定費用は別にかかります。</p>
 <h3 style="margin: 6px 0 0; font-family: 'Noto Serif JP', serif; font-size: 19px; font-weight: 700; color: #004D9F">ご利用の流れ</h3>
 <ol style="margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px">
 <sc-for list="{{flow}}" as="w" hint-placeholder-count="3">
@@ -171,9 +165,10 @@ html{-webkit-text-size-adjust:100%}
 <button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-width: 104px; min-height: 44px; padding: 0 16px; border: 1px solid #004D9F; border-radius: 22px; background: {{t.bg}}; color: {{t.fg}}; font-size: 15px; font-weight: 700">{{t.label}}</button>
 </sc-for>
 </div>
-<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; font-family: 'Noto Sans JP', sans-serif">
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); gap: 14px; font-family: 'Noto Sans JP', sans-serif">
 <sc-for list="{{stock}}" as="c" hint-placeholder-count="4">
 <article style="border: 1px solid #B9CCE4; background: #FFFFFF; display: flex; flex-direction: column">
+<img src="{{c.src}}" alt="{{c.alt}}" loading="lazy" decoding="async" style="display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover">
 <div style="background: #004D9F; color: #FFFFFF; padding: 6px 14px; font-size: 13px; font-weight: 700; letter-spacing: .1em">{{c.kind}}</div>
 <div style="padding: 14px; display: flex; flex-direction: column; gap: 8px; flex: 1">
 <h3 style="margin: 0; font-family: 'Noto Serif JP', serif; font-size: 18px; font-weight: 700; line-height: 1.45; color: #191877">{{c.name}}</h3>
@@ -184,7 +179,6 @@ html{-webkit-text-size-adjust:100%}
 </article>
 </sc-for>
 </div>
-<p style="margin: 14px 0 0; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: #444444">※車両と金額は、制作例のために置いたものです。</p>
 </div>
 </section>
 
@@ -213,7 +207,7 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </div>
 <div style="max-width: 1100px; margin: 0 auto; padding: 0 16px 60px">
-<div style="border: 1px dashed #9FB3CF; padding: 18px; text-align: center; font-family: 'Noto Sans JP', sans-serif; font-size: 14px; color: #5A5A5A">取扱メーカーと保険会社のロゴを、ここに並べます。</div>
+<div style="border-top: 1px solid #B9CCE4; border-bottom: 1px solid #B9CCE4; padding: 16px 4px; text-align: center; font-family: 'Noto Sans JP', sans-serif; font-size: 16px; line-height: 1.8"><strong style="color: #004D9F">国産車は、全メーカーを取り扱い。</strong><br>自動車保険のご相談も、店頭でお受けします。</div>
 </div>
 </section>
 
@@ -295,40 +289,12 @@ html{-webkit-text-size-adjust:100%}
 </main>
 </sc-if>
 
-<sc-if value="{{is.points}}" hint-placeholder-val="{{false}}">
-<main>
-<div style="max-width: 900px; margin: 0 auto; padding: 44px 16px 60px; font-family: 'Noto Sans JP', sans-serif">
-<h1 style="margin: 0 0 14px; text-align: center; font-family: 'Noto Serif JP', serif; font-weight: 500; color: #717171"><span style="display: block; font-size: 26px; letter-spacing: .45em; line-height: 1.4"><span style="color: #004D9F">P</span>OINT</span><span style="display: block; font-size: 15px; letter-spacing: .35em">- 提案ポイント -</span></h1>
-<p style="margin: 0 0 24px; font-size: 16px">今のホームページの色と掲載している内容はそのままに、探しやすさと問い合わせのしやすさを上げる提案です。違いは次の8つです。</p>
-<div style="display: flex; flex-direction: column; gap: 14px">
-<sc-for list="{{points}}" as="x" hint-placeholder-count="8">
-<div style="border: 1px solid #B9CCE4">
-<h2 style="margin: 0; padding: 8px 14px; background: #004D9F; color: #FFFFFF; font-size: 16px; font-weight: 700; line-height: 1.5">{{x.k}}</h2>
-<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid #C9D6E8"><span style="flex: 1 0 96px; box-sizing: border-box; padding: 10px 14px; background: #F0F0F0; font-size: 14px; font-weight: 700; color: #444444">今</span><span style="flex: 100 1 300px; min-width: 0; box-sizing: border-box; padding: 10px 14px; font-size: 16px; line-height: 1.75">{{x.a}}</span></div>
-<div style="display: flex; flex-wrap: wrap"><span style="flex: 1 0 96px; box-sizing: border-box; padding: 10px 14px; background: #EEF4FB; font-size: 14px; font-weight: 700; color: #004D9F">提案</span><span style="flex: 100 1 300px; min-width: 0; box-sizing: border-box; padding: 10px 14px; font-size: 16px; line-height: 1.75">{{x.b}}</span></div>
-</div>
-</sc-for>
-</div>
-<div style="margin-top: 24px; background: #EEF4FB; border-left: 4px solid #004D9F; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-family: 'Noto Serif JP', serif; font-size: 18px; font-weight: 700; color: #004D9F">変えていないもの</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">青を基調にした色、明朝体の見出し、英字と和文を重ねた見出しの形、店舗の写真を大きく使う最初の画面。掲載している内容（各サービス、トラックのご案内、新着情報、会社案内、採用情報）も、そのまま引き継いでいます。</p>
-</div>
-<div style="margin-top: 14px; background: #FFFFFF; border: 1px solid #B9CCE4; border-left: 4px solid #191877; padding: 16px 18px; display: flex; flex-direction: column; gap: 6px">
-<h2 style="margin: 0; font-family: 'Noto Serif JP', serif; font-size: 18px; font-weight: 700; color: #191877">次の段階：グループ全体へ</h2>
-<p style="margin: 0; font-size: 16px; line-height: 1.8">同じ考え方は、グループ本社とグループ各社のホームページにも広げられます。お知らせを1か所で更新すると各社のページとグループのトップに出る形、採用の入口をグループでそろえる形、見出しや色の決まりを各社でそろえる形です。まずはこの1社から始め、ご要望に応じて広げます。</p>
-</div>
-<div style="margin-top: 24px; text-align: center">
-<button type="button" onClick="{{go.site}}" style="box-sizing: border-box; min-width: 240px; min-height: 52px; border: 1px solid #004D9F; border-radius: 3px; background: #004D9F; color: #FFFFFF; font-size: 16px; font-weight: 700">提案するサイトを見る</button>
-</div>
-</div>
-</main>
-</sc-if>
 
 <footer style="background: #191877; color: #FFFFFF; font-family: 'Noto Sans JP', sans-serif">
 <div style="max-width: 1100px; margin: 0 auto; padding: 36px 16px 20px; display: flex; flex-wrap: wrap; gap: 24px 48px; justify-content: space-between">
 <div style="display: flex; flex-direction: column; gap: 6px; min-width: 0">
 <span style="font-family: 'Noto Serif JP', serif; font-size: 20px; font-weight: 700; letter-spacing: .08em">ときわ坂自動車販売株式会社</span>
-<span style="font-size: 15px; line-height: 1.8">大阪府（制作例のための架空の会社です）</span>
+<span style="font-size: 15px; line-height: 1.8">ひので市ときわ坂2-10（制作例のための架空の会社です）</span>
 <span id="tel" style="font-size: 22px; font-weight: 700; letter-spacing: .04em">00-0000-0000</span>
 <span style="font-size: 14px">受付 9:00〜18:00</span>
 </div>
@@ -341,9 +307,9 @@ html{-webkit-text-size-adjust:100%}
 <button type="button" onClick="{{go.reserve}}" style="min-height: 44px; padding: 0 4px; border: 0; background: transparent; color: #FFFFFF; font-size: 15px; text-decoration: underline">ご相談・ご予約</button>
 </div>
 </div>
-<div style="max-width: 1100px; margin: 0 auto; padding: 0 16px 14px; font-size: 13px; line-height: 1.7; color: #D5DBF0">写真は、制作例のために作成した画像です。</div>
 <div style="border-top: 1px solid rgba(255, 255, 255, .25); text-align: center; font-size: 12px; padding: 12px 16px {{footPad}}">Copyright © ときわ坂自動車販売株式会社（制作例）</div>
 </footer>
+<div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:k.matsuda@cocosuma.jp">k.matsuda@cocosuma.jp</a></p></div>
 
 <sc-if value="{{is.fab}}" hint-placeholder-val="{{false}}">
 <div class="sp-only" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom, 0px)); background: rgba(255, 255, 255, .97); border-top: 1px solid #B9CCE4; font-family: 'Noto Sans JP', sans-serif">
@@ -422,10 +388,10 @@ const G = [
 ['安心のために', [['自動車保険', '事故のときも、車をよく知る担当が対応します。', '保険'], ['EV充電スタンド', '店頭で、電気自動車の充電ができます。', 'そのほか']]]
 ];
 const STOCK = [
-['car', '軽ワゴン', '軽ワゴン ターボ ハイルーフ', '2021年', '3.2万km', '2027年5月まで', '128.0万円'],
-['car', '軽トラック', '軽トラック 4WD エアコン・パワステ付', '2019年', '5.8万km', '車検整備付', '79.8万円'],
-['truck', '小型トラック', '2t アルミバン 普通免許で運転できます', '2022年', '4.1万km', '2027年2月まで', '358.0万円'],
-['truck', '中型トラック', '4t ウイング車 ワイド', '2018年', '21.5万km', '車検整備付', '498.0万円']
+['car', '軽ワゴン', '軽ワゴン ターボ ハイルーフ', '2021年', '3.2万km', '2027年5月まで', '128.0万円', 's_van', '白い軽ワゴン'],
+['car', '軽トラック', '軽トラック 4WD エアコン・パワステ付', '2019年', '5.8万km', '車検整備付', '79.8万円', 's_kei', '銀色の軽トラック'],
+['truck', '小型トラック', '2t アルミバン 普通免許で運転できます', '2022年', '4.1万km', '2027年2月まで', '358.0万円', 's_2t', '白い2tのアルミバン'],
+['truck', '中型トラック', '4t ウイング車 ワイド', '2018年', '21.5万km', '車検整備付', '498.0万円', 's_4t', '青い4tのウイング車']
 ];
 const SVCS = ['車検・点検', '修理・鈑金塗装', '新車・中古車', 'トラック・架装', '保険', 'そのほか'];
 const CARS = ['軽自動車', '乗用車', '小型トラック', '中型・大型トラック'];
@@ -441,13 +407,13 @@ return {
 is: { home: sc === 'home', reserve: sc === 'reserve', done: sc === 'done', points: sc === 'points', menu: st.menu, fab: fab },
 tab: { site: tabOf(sc !== 'points'), points: tabOf(sc === 'points') },
 menuLabel: st.menu ? '閉じる' : 'メニュー', menuOpen: st.menu ? 'true' : 'false',
-footPad: fab ? '84px' : '14px',
+footPad: '14px',
 facts: [{ k: '指定工場', v: '車検と整備を、自社の工場で行います。' }, { k: '創業40年以上', v: '地域の車を、長く見てきました。' }, { k: '軽から大型まで', v: '乗用車もトラックも、同じ窓口でお受けします。' }],
 groups: G.map(function (g) { return { name: g[0], items: g[1].map(function (s) { return { name: s[0], line: s[1], go: reserve(s[2], '') }; }) }; }),
 prices: [{ k: '軽自動車', v: '38,500円〜' }, { k: '乗用車（小型・普通）', v: '49,500円〜' }, { k: '小型トラック（2tクラス）', v: '66,000円〜' }, { k: '中型・大型トラック', v: 'お見積り' }],
 flow: [{ n: 'STEP 1', k: 'ご予約', v: 'お電話か、このページから。' }, { n: 'STEP 2', k: 'お預かり', v: '代車のご用意もできます。' }, { n: 'STEP 3', k: 'お渡し', v: '整備の内容をご説明します。' }],
 stockTabs: [['all', 'すべて'], ['car', '乗用車'], ['truck', 'トラック']].map(function (t) { var c = chip(st.stock === t[0]); return { label: t[1], bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState({ stock: t[0] }); } }; }),
-stock: STOCK.filter(function (c) { return st.stock === 'all' || c[0] === st.stock; }).map(function (c) { return { kind: c[1], name: c[2], year: c[3], km: c[4], shaken: c[5], price: c[6], ask: reserve(c[0] === 'truck' ? 'トラック・架装' : '新車・中古車', '') }; }),
+stock: STOCK.filter(function (c) { return st.stock === 'all' || c[0] === st.stock; }).map(function (c) { return { kind: c[1], name: c[2], year: c[3], km: c[4], shaken: c[5], price: c[6], src: 'img/' + c[7] + '.jpg', alt: c[8], ask: reserve(c[0] === 'truck' ? 'トラック・架装' : '新車・中古車', '') }; }),
 group: [{ k: 'グループ本社', name: 'ときわ坂ホールディングス', v: 'グループ全体の経営と採用の窓口です。' }, { k: '運送', name: 'ときわ坂運輸', v: '大型車を中心に、荷物をお届けします。' }, { k: 'トラックボデーの修理・架装', name: 'ときわ坂ボデー工業', v: '荷台の製作と修理を行います。' }],
 news: [{ d: '2026/11/10', tag: 'お知らせ', t: '年末年始の営業日のお知らせ' }, { d: '2026/11/01', tag: '入庫', t: 'すぐにお渡しできるアルミバンが入庫しました' }, { d: '2026/10/20', tag: 'お知らせ', t: '冬用タイヤへの交換のご予約を受け付けています' }, { d: '2026/10/01', tag: '採用', t: '採用情報を更新しました' }],
 svcChips: SVCS.map(function (s) { var c = chip(st.svc === s); return { label: s, bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState({ svc: s }); } }; }),

@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex,nofollow">
-<style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
+<style>body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:699px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
+</style>
 <title>あさなぎ皮フ科クリニック｜採用サイトの制作例</title>
 <meta name="description" content="クリニックの採用サイトの制作例です。院名は架空です。">
 <meta property="og:type" content="website">
@@ -36,15 +37,7 @@ html{-webkit-text-size-adjust:100%}
 <template id="tpl">
 <div style="background: #FFFFFF; color: #444444; font-family: 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, 'Noto Sans JP', sans-serif; font-size: 16px; line-height: 1.6; line-break: strict; overflow-x: hidden">
 
-<div style="background: #444444; color: #FFFFFF">
-<div style="max-width: 950px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 8px">
-<div role="group" aria-label="表示の切り替え" style="display: flex; max-width: 480px; margin: 0 auto; border: 1px solid #FFFFFF; border-radius: 3px; overflow: hidden">
-<button type="button" onClick="{{go.showSame}}" aria-pressed="{{tab.same.pressed}}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; background: {{tab.same.bg}}; color: {{tab.same.fg}}; font-size: 14px; font-weight: {{tab.same.fw}}; white-space: nowrap">現行の意匠</button>
-<button type="button" onClick="{{go.showBetter}}" aria-pressed="{{tab.better.pressed}}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-left: 1px solid #FFFFFF; background: {{tab.better.bg}}; color: {{tab.better.fg}}; font-size: 14px; font-weight: {{tab.better.fw}}; white-space: nowrap">提案する意匠</button>
-<button type="button" onClick="{{go.points}}" aria-pressed="{{tab.points.pressed}}" style="flex: 1 1 0; min-width: 0; min-height: 44px; padding: 0 4px; border: 0; border-left: 1px solid #FFFFFF; background: {{tab.points.bg}}; color: {{tab.points.fg}}; font-size: 14px; font-weight: {{tab.points.fw}}; white-space: nowrap">提案ポイント</button>
-</div>
-</div>
-</div>
+<div style="background: #1F3A2B; color: #FFFFFF; padding: 8px 16px; font-size: 14px; line-height: 1.6; text-align: center">制作例のページです。法人名・募集の内容・連絡先は、仮のものです。</div>
 
 <div class="{{hdrCls}}" style="background: #FFFFFF">
 <div style="max-width: 950px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 26px; display: flex; justify-content: center">
@@ -225,7 +218,7 @@ html{-webkit-text-size-adjust:100%}
 
 <div style="margin-top: 32px; padding: 20px; background: rgba(222, 129, 146, .05)">
 <p style="margin: 0 0 12px; padding: 5px 10px 3px; border: 1px solid rgba(236, 109, 86, .5); font-weight: 700; color: {{c.co}}">■ スタッフの声</p>
-<p style="margin: 0; padding: 0 5px">この欄には、実際に働いているスタッフへの取材をもとにした声を掲載いたします。制作例では空けております。</p>
+<div style="display: flex; flex-wrap: wrap; gap: 14px 20px; align-items: flex-start; padding: 0 5px"><img src="img/voice.jpg" alt="白いユニフォームの看護師" loading="lazy" decoding="async" style="flex: 0 0 104px; width: 104px; height: 104px; object-fit: cover; border-radius: 50%"><div style="flex: 1 1 260px; min-width: 0"><p style="margin: 0 0 8px; line-height: 1.8">皮フ科は初めてでしたが、最初の1か月は先輩と同じシフトで、処置の順番から教わりました。シフトの希望を前の月に出せるので、子どもの行事にも出られています。</p><p style="margin: 0; font-size: 14px; color: #555555">看護師・入職3年目・30代</p></div></div>
 </div>
 </div>
 
@@ -290,7 +283,6 @@ html{-webkit-text-size-adjust:100%}
 <button type="button" onClick="{{jd.toggleRows}}" aria-expanded="{{jd.expanded}}" style="min-height: 48px; padding: 0 22px; border: 1px solid #007C36; border-radius: 3px; background: #FFFFFF; color: #007C36; font-size: 15px; font-weight: 700">{{jd.moreLabel}}</button>
 </div>
 </sc-if>
-<p style="margin: 0 0 5px; padding: 0 5px">※金額と条件は、制作例のために置いた数字です。</p>
 
 <h2 style="margin: 60px 0 15px; font-family: 'Yu Mincho', '游明朝', 'Hiragino Mincho ProN', 'Noto Serif JP', serif; font-size: 20px; font-weight: 700; line-height: 1.2; color: #007C36; border-top: 1px solid #8FC31F; border-bottom: 1px solid #8FC31F; padding: 13px 10px 13px 20px">応募方法</h2>
 <div style="display: flex; flex-wrap: wrap; gap: 10px 0.5%">
@@ -301,7 +293,7 @@ html{-webkit-text-size-adjust:100%}
 </div>
 <div style="box-sizing: border-box; flex: 1 1 290px; min-width: 0; padding: 20px; background: rgba(222, 129, 146, .05)">
 <p style="margin: 0 0 20px; padding: 5px 10px 3px; border: 1px solid rgba(236, 109, 86, .5); font-weight: 700; color: {{c.co}}">■ お電話でのお問い合わせ</p>
-<p style="margin: 0 0 20px; padding: 0 5px; font-size: 18px"><strong style="color: #007C36">00-0000-0000（制作例）</strong></p>
+<p style="margin: 0 0 20px; padding: 0 5px; font-size: 18px"><strong style="color: #007C36">00-0000-0000</strong></p>
 <ul style="margin: 0; padding: 0 0 0 26px"><li style="margin: 0 0 10px">受付時間は、平日の10時から18時です。</li><li style="margin: 0">見学のご希望も承っております。</li></ul>
 </div>
 </div>
@@ -405,57 +397,13 @@ html{-webkit-text-size-adjust:100%}
 </div>
 </sc-if>
 
-<sc-if value="{{is.admin}}" hint-placeholder-val="{{false}}">
-<div style="max-width: 897px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px">
-<p style="margin: 0 0 5px; padding: 0 5px">院の台帳を1か所直すと、ページの募集職種、勤務地のご案内、募集要項、ご応募フォームの選択肢に同時に反映されます。募集を止めたい院のボタンを押して、ページに戻って確かめてください。</p>
-<h2 style="margin: 30px 0 15px; font-family: 'Yu Mincho', '游明朝', 'Hiragino Mincho ProN', 'Noto Serif JP', serif; font-size: 20px; font-weight: 700; line-height: 1.2; color: #007C36; border-top: 1px solid #8FC31F; border-bottom: 1px solid #8FC31F; padding: 13px 10px 13px 20px">院ごとの募集の状況</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 14px 20px; background: #DEF2E7">
-<span style="font-weight: 700; color: #333333">ページに出ている募集　<span style="font-size: 24px; font-variant-numeric: tabular-nums">{{stats.open}}</span> 件</span>
-<button type="button" onClick="{{go.home}}" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 8px 20px; border: 1px solid #007C36; border-radius: 3px; background: #007C36; color: #FFFFFF; font-size: 15px; font-weight: 700">ページに戻って確かめる</button>
-<button type="button" onClick="{{go.points}}" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 8px 20px; border: 1px solid #007C36; border-radius: 3px; background: #FFFFFF; color: #007C36; font-size: 15px; font-weight: 700">提案ポイントに戻る</button>
-</div>
-<div style="margin-top: 16px; background: #FFFFFF; border: 1px solid #D5D5D5; padding: 8px">
-<sc-for list="{{admin.rows}}" as="r" hint-placeholder-count="13">
-<div style="display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; padding: 8px 10px; margin-top: -1px; background: {{r.bg}}; border-top: 1px solid #007C36; border-bottom: 1px solid #007C36">
-<span style="flex: 1 1 180px; min-width: 0; display: flex; gap: 12px; align-items: baseline"><span style="font-size: 18px; font-weight: 700">{{r.name}}</span><span style="font-size: 14px">{{r.area}}</span></span>
-<span style="display: flex; flex-wrap: wrap; gap: 8px">
-<button type="button" onClick="{{r.n.toggle}}" aria-pressed="{{r.n.pressed}}" aria-label="{{r.n.aria}}" style="min-height: 44px; width: 140px; border: 1px solid {{r.n.bd}}; border-radius: 3px; background: {{r.n.bg}}; color: {{r.n.fg}}; font-size: 14px; font-weight: 700">{{r.n.label}}</button>
-<button type="button" onClick="{{r.r.toggle}}" aria-pressed="{{r.r.pressed}}" aria-label="{{r.r.aria}}" style="min-height: 44px; width: 140px; border: 1px solid {{r.r.bd}}; border-radius: 3px; background: {{r.r.bg}}; color: {{r.r.fg}}; font-size: 14px; font-weight: 700">{{r.r.label}}</button>
-</span>
-</div>
-</sc-for>
-</div>
-<h2 style="margin: 60px 0 15px; font-family: 'Yu Mincho', '游明朝', 'Hiragino Mincho ProN', 'Noto Serif JP', serif; font-size: 20px; font-weight: 700; line-height: 1.2; color: #007C36; border-top: 1px solid #8FC31F; border-bottom: 1px solid #8FC31F; padding: 13px 10px 13px 20px">求人検索に載せるためのデータ</h2>
-<p style="margin: 0 0 12px; padding: 0 5px">同じ台帳から、検索サービスが読み取る形式のデータも作ります。下は、今ページに出ている募集のうち1件ぶんの例です。</p>
-<pre style="margin: 0; padding: 16px; background: #F4F1EC; font-size: 13px; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; font-family: ui-monospace, SFMono-Regular, Menlo, monospace">{{admin.jsonld}}</pre>
-</div>
-</sc-if>
 
-<sc-if value="{{is.changes}}" hint-placeholder-val="{{false}}">
-<div style="max-width: 897px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px 40px">
-<p style="margin: 0 0 5px; padding: 0 5px">「現行の意匠」と「提案する意匠」の違いは、次の8つです。色・書体・箱やボタンの形は、どちらも同じです。上の切り替えで、同じページを見比べられます。</p>
-<sc-for list="{{changes}}" as="x" hint-placeholder-count="8">
-<div>
-<h2 style="margin: 30px 0 14px; font-family: 'Hiragino Maru Gothic ProN', 'ヒラギノ丸ゴ ProN W4', 'Zen Maru Gothic', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; color: {{c.yg}}; border-bottom: 1px dashed #666666; padding: 8px 0 5px 10px">{{x.k}}</h2>
-<div style="border: 1px solid rgba(143, 195, 31, .7); border-bottom: 0; background: #FFFFFF">
-<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid rgba(143, 195, 31, .7)"><span style="flex: 1 0 192px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 8px 15px; background: rgba(143, 195, 31, .1); text-align: center">現行の意匠</span><span style="flex: 100 1 300px; min-width: 0; box-sizing: border-box; padding: 8px 15px">{{x.a}}</span></div>
-<div style="display: flex; flex-wrap: wrap; border-bottom: 1px solid rgba(143, 195, 31, .7)"><span style="flex: 1 0 192px; box-sizing: border-box; display: flex; align-items: center; justify-content: center; padding: 8px 15px; background: rgba(143, 195, 31, .1); text-align: center">提案する意匠</span><span style="flex: 100 1 300px; min-width: 0; box-sizing: border-box; padding: 8px 15px">{{x.b}}</span></div>
-</div>
-</div>
-</sc-for>
-<h2 style="margin: 30px 0 14px; font-family: 'Hiragino Maru Gothic ProN', 'ヒラギノ丸ゴ ProN W4', 'Zen Maru Gothic', sans-serif; font-size: 16px; font-weight: 700; line-height: 1.3; color: {{c.yg}}; border-bottom: 1px dashed #666666; padding: 8px 0 5px 10px">9　更新のしやすさ</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 12px 24px; align-items: center; justify-content: space-between; padding: 14px 20px; background: #DEF2E7">
-<span style="flex: 1 1 280px; min-width: 0">院ごとの募集を、止めたり始めたりできる運用の画面を用意します。1か所を直すと、募集職種・勤務地のご案内・募集要項・ご応募フォームに同時に反映されます。</span>
-<button type="button" onClick="{{go.admin}}" style="display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; min-height: 48px; padding: 8px 20px; border: 1px solid #007C36; border-radius: 3px; background: #007C36; color: #FFFFFF; font-size: 15px; font-weight: 700">運用の画面を見る</button>
-</div>
-</div>
-</sc-if>
 
 <div style="background: #FFFFFF; border-top: 1px solid #E6E6E6; margin-top: 30px">
 <div style="max-width: 950px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 20px; display: flex; flex-wrap: wrap; gap: 14px 40px; font-size: 14px">
 <div style="flex: 1 1 220px; min-width: 0">
 <p style="margin: 0 0 6px; font-weight: 700">医療法人あさなぎ会</p>
-<p style="margin: 0; font-size: {{c.fsTag}}; line-height: 1.7">制作例のための架空の法人です。<br>写真は、制作例のために作成した画像です。<br>掲載内容の更新日　{{stats.updated}}</p>
+<p style="margin: 0; font-size: {{c.fsTag}}; line-height: 1.7">制作例のための架空の法人です。<br>掲載内容の更新日　{{stats.updated}}</p>
 </div>
 <div style="flex: 2 1 420px; min-width: 0; display: flex; flex-wrap: wrap; gap: 0 20px; align-content: flex-start">
 <button type="button" onClick="{{go.home}}" style="flex: 0 1 200px; min-height: {{c.hFoot}}; padding: 2px 20px 6px 0; border: 0; border-bottom: 1px solid #888888; background: transparent; color: #444444; font-size: {{c.fsFoot}}; text-align: left">ホーム</button>
@@ -468,9 +416,9 @@ html{-webkit-text-size-adjust:100%}
 </div>
 <div style="background: #007C36; color: #FFFFFF; text-align: center; font-family: Arial, Helvetica, sans-serif; font-size: 12.32px; line-height: 1.7; padding: 15px max(16px, env(safe-area-inset-right, 0px)) 20px max(16px, env(safe-area-inset-left, 0px))">Copyright © 2026 医療法人あさなぎ会（制作例） All Rights Reserved.</div>
 </div>
+<div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:k.matsuda@cocosuma.jp">k.matsuda@cocosuma.jp</a></p></div>
 <sc-if value="{{is.fab}}" hint-placeholder-val="{{false}}">
 <div class="sp-only">
-<div style="height: 78px"></div>
 <div style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255, 255, 255, .96); border-top: 1px solid #C2E0CF; padding: 8px max(12px, env(safe-area-inset-right, 0px)) calc(8px + env(safe-area-inset-bottom, 0px)) max(12px, env(safe-area-inset-left, 0px))">
 <button type="button" onClick="{{go.apply}}" style="display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 100%; min-height: 52px; border: 1px solid #007C36; border-radius: 3px; background: #007C36; color: #FFFFFF; font-size: 17px; font-weight: 700">応募する</button>
 </div>
@@ -580,7 +528,7 @@ welfare: '労災保険 / 勤務時間に応じて雇用保険・健康保険・�
 };
 }
 st() {
-return Object.assign({ screen: 'home', area: 'all', job: 'n', emp: 'full', clinic: '', open: {}, day: 'n', step: 1, aJob: 'n', aEmp: 'full', aPlaces: [], aTime: 'いつでも', view: null, errs: [], mode: 'same', menu: false, onlyOpen: false, allRows: false, ferr: {} }, this.state || {});
+return Object.assign({ screen: 'home', area: 'all', job: 'n', emp: 'full', clinic: '', open: {}, day: 'n', step: 1, aJob: 'n', aEmp: 'full', aPlaces: [], aTime: 'いつでも', view: null, errs: [], mode: 'better', menu: false, onlyOpen: false, allRows: false, ferr: {} }, this.state || {});
 }
 jump(id) {
 setTimeout(function () {
@@ -769,16 +717,7 @@ hdrCls: better ? 'pc-only' : '', menuD: st.menu ? 'flex' : 'none', menuLabel: st
 c: better ? { yg: '#55790A', co: '#C2402A', or: '#D8431A', lg: '#2A7A50', fsCrumb: '13px', hCrumb: '44px', hFoot: '44px', fsFoot: '14px', fsTag: '13px' } : { yg: '#8FC31F', co: '#EC6D56', or: '#FF5722', lg: '#46A26E', fsCrumb: '11px', hCrumb: '38px', hFoot: '36px', fsFoot: '12px', fsTag: '12px' },
 lab: { d: better ? 'inline' : 'none' },
 only: { label: st.onlyOpen ? '募集中の院だけを表示中（すべて表示に戻す）' : '募集中の院だけを表示する', bg: st.onlyOpen ? '#007C36' : '#FFFFFF', fg: st.onlyOpen ? '#FFFFFF' : '#007C36', pressed: st.onlyOpen ? 'true' : 'false' },
-changes: [
-['1　スマホのヘッダー', 'ロゴを中央に大きく置き、メニューを6つ並べます。スマホでは最初の画面の約半分を占めます。', 'スマホではロゴを横並びにし、メニューを畳みます。最初の画面の約1割に収まります。'],
-['2　最初の画面', '写真と一文です。', '「募集職種を見る」「勤務地から探す」のボタンを足し、次の行動を画面に置きます。'],
-['3　応募への近さ', 'メニューの「ご応募フォーム」から進みます。', 'スマホの下に「応募する」を1つだけ固定します。画面の約1割です。'],
-['4　見出しの色', '黄緑と珊瑚色は、今の色のままです。', '同じ色みのまま濃くし、白地でも読みやすくします。'],
-['5　字の大きさと押せる高さ', 'パンくず11px、札と注記12px、フッターのリンクの高さ36pxです。', '13〜14px、高さ44pxに底上げします。'],
-['6　勤務地のご案内', '院名・住所・アクセスを並べます。', 'スマホでは「住所」「アクセス」のラベルを付けます。「募集中の院だけ」に絞れます。'],
-['7　募集要項', 'すべての項目を1つの表に並べます。', '給与・勤務時間・休暇など6項目を先に出し、残りは「すべての項目を見る」で開きます。項目は減らしません。'],
-['8　ご応募フォーム', '入力の不足を、下にまとめて表示します。', '不足のある欄のすぐ下に表示します。']
-].map(function (x) { return { k: x[0], a: x[1], b: x[2] }; }),
+changes: [],
 page: { title: pg[0], crumb: pg[1] },
 go: {
 showSame: show('same'), showBetter: show('better'), points: to({ screen: 'changes' }, ''), menu: function () { self.setState({ menu: !st.menu }); }, onlyOpen: function () { self.setState({ onlyOpen: !st.onlyOpen }); },

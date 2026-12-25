@@ -109,7 +109,7 @@ h3.sub{font-size:20px;font-weight:900;margin:0 0 12px;line-height:1.5}
 .contact .tel span{font-size:15px;color:var(--sub)}
 .contact .form{background:var(--yellow);color:var(--ink);padding:20px;text-decoration:none;display:block;font-weight:900;font-size:20px;line-height:1.5}
 .contact .form span{display:block;font-weight:500;font-size:15px}
-footer{padding:26px 0 96px;font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
+footer{padding:26px 0 26px;font-size:14px;color:var(--sub);border-top:1px solid var(--line)}
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}
 .bar .btn{padding:12px 6px;font-size:16px;white-space:nowrap}
 @media (max-width:599px){
@@ -174,6 +174,16 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
 .js.ready .hero .copy p{opacity:1;transition:opacity .9s ease .75s}
 .js.ready .hero .copy::after{transform:none;transition:transform 1.3s cubic-bezier(.65,0,.35,1) .45s}
 @media print{.js [data-r],.js .hero .copy p{opacity:1!important;transform:none!important}.js .ph{clip-path:none!important}}
+.rs{list-style:none;margin:0;padding:0;display:grid;gap:22px}
+.rs li{background:#fff;border:1px solid var(--line)}
+.rs img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.rs .t{padding:14px 16px 16px}
+.rs .k{display:inline-block;font-size:14px;font-weight:700;color:var(--navy);border:1.5px solid var(--navy);padding:0 9px;border-radius:2px}
+.rs b{display:block;margin-top:6px;font-size:18px;font-weight:700;line-height:1.6}
+.rs .o{display:block;font-size:15px;color:var(--sub)}
+.wideph{margin-top:26px}.wideph img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}.two.eq{margin-top:26px}
+@media (min-width:760px){.rs{grid-template-columns:1fr 1fr}.wideph img{aspect-ratio:21/9;object-position:50% 72%}.hero .film{max-height:58svh}}
+.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:759px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 </style>
 </head>
 <body>
@@ -194,11 +204,11 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
   <div class="film">
     <img src="img/hero_poster.jpg" alt="道路の改良工事の現場を上空から撮影した様子" width="1280" height="720">
     <video id="heroFilm" muted playsinline preload="auto" aria-hidden="true" tabindex="-1"><source src="img/hero.mp4" type="video/mp4"></video>
-    <span class="cap">ドローン空撮映像（仮）</span>
+    
   </div>
   <div class="copy"><div class="in">
     <h1><span class="ln"><span>地域の暮らしを、</span></span><span class="ln"><span>足元から支える。</span></span></h1>
-    <p>槙野工業は<wbr>富田林市を拠点に、<wbr><span class="nb">道路・上下水道・造成などの</span><wbr>土木工事を<wbr>手掛けています。<wbr>毎日の暮らしに<wbr>欠かせない<wbr>道路と上下水道を、<wbr>確かな施工で<wbr>整備します。</p>
+    <p>槙野工業は<wbr>ひので市を拠点に、<wbr><span class="nb">道路・上下水道・造成などの</span><wbr>土木工事を<wbr>手掛けています。<wbr>毎日の暮らしに<wbr>欠かせない<wbr>道路と上下水道を、<wbr>確かな施工で<wbr>整備します。</p>
   </div></div>
 </div>
 
@@ -235,7 +245,8 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
   <div class="wrap">
     <h2>技術者と<wbr><span class="nb">保有機械・車両</span></h2>
     <p class="lead">有資格者と<wbr><span class="nb">自社の機械・車両で、</span><wbr>緊急の工事にも<wbr>対応できる体制を<wbr>整えています。</p>
-    <div class="two">
+    <div class="ph wideph"><img src="img/kikai.jpg" alt="資材置き場に並ぶ油圧ショベルとダンプトラック" width="960" height="717"></div>
+    <div class="two eq">
       <div>
         <h3 class="sub">有資格者</h3>
         <table class="kv wide">
@@ -247,8 +258,7 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
         </table>
       </div>
       <div>
-        <div class="ph"><img src="img/kikai.jpg" alt="資材置き場に並ぶ油圧ショベルとダンプトラック" width="960" height="717"></div>
-        <h3 class="sub" style="margin-top:18px">保有機械・車両</h3>
+        <h3 class="sub">保有機械・車両</h3>
         <table class="kv mach">
           <tr><th>油圧ショベル</th><td>9台<span class="nb">（0.1〜0.7m³級）</span></td></tr>
           <tr><th>ダンプトラック</th><td>7台<span class="nb">（2t〜10t）</span></td></tr>
@@ -264,7 +274,7 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
   <div class="wrap">
     <h2>施工実績</h2>
     <p class="lead">近年の主な<wbr>施工実績です。</p>
-    <ul class="res"><li><span class="y">令和7年度</span><b><span class="ib">市道若葉台2号線</span> <span class="ib">道路改良工事</span></b><span class="o">発注者：富田林市</span><span class="k">土木</span></li><li><span class="y">令和7年度</span><b><span class="ib">東山台地区</span> <span class="ib">配水管布設替工事</span></b><span class="o">発注者：富田林市</span><span class="k">上下水道</span></li><li><span class="y">令和6年度</span><b><span class="ib">府道桜野東山線</span> <span class="ib">舗装補修工事</span></b><span class="o">発注者：大阪府</span><span class="k">舗装</span></li><li><span class="y">令和6年度</span><b><span class="ib">桜野町2丁目</span> <span class="ib">宅地造成工事</span></b><span class="o">発注者：民間</span><span class="k">土木</span></li><li><span class="y">令和5年度</span><b><span class="ib">旧桜野倉庫</span> <span class="ib">解体工事</span></b><span class="o">発注者：民間</span><span class="k">解体</span></li></ul>
+    <ul class="rs"><li><div class="ph"><img src="img/r_road.jpg" alt="拡幅と舗装を終えた市道と新しい歩道" width="960" height="717" loading="lazy"></div><div class="t"><span class="k">土木</span><b><span class="ib">市道若葉台2号線</span> <span class="ib">道路改良工事</span></b><span class="o">令和7年度　<span class="ib">発注者：ひので市</span></span></div></li><li><div class="ph"><img src="img/r_water.jpg" alt="配水管の工事を終えて路面を復旧した住宅街の道" width="960" height="717" loading="lazy"></div><div class="t"><span class="k">上下水道</span><b><span class="ib">東山台地区</span> <span class="ib">配水管布設替工事</span></b><span class="o">令和7年度　<span class="ib">発注者：ひので市</span></span></div></li><li><div class="ph"><img src="img/r_pave.jpg" alt="舗装と白線の引き直しを終えた県道" width="960" height="717" loading="lazy"></div><div class="t"><span class="k">舗装</span><b><span class="ib">県道桜野東山線</span> <span class="ib">舗装補修工事</span></b><span class="o">令和6年度　<span class="ib">発注者：朝日野県</span></span></div></li><li><div class="ph"><img src="img/r_land.jpg" alt="擁壁と境界ブロックが整った造成済みの宅地" width="960" height="717" loading="lazy"></div><div class="t"><span class="k">土木</span><b><span class="ib">桜野町2丁目</span> <span class="ib">宅地造成工事</span></b><span class="o">令和6年度　<span class="ib">発注者：民間</span></span></div></li></ul>
   </div>
 </section>
 
@@ -291,9 +301,9 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
     <h2>会社概要</h2>
     <table class="kv" style="margin-top:26px">
       <tr><th>会社名</th><td>株式会社槙野工業</td></tr>
-      <tr><th>所在地</th><td><span class="ib">〒584-0000</span> <span class="ib">大阪府富田林市</span><span class="ib">朝日台1丁目2番3号</span></td></tr>
+      <tr><th>所在地</th><td><span class="ib">ひので市</span><span class="ib">朝日台1丁目2番3号</span></td></tr>
       <tr><th>創業</th><td>昭和53年（1978年）</td></tr>
-      <tr><th>建設業許可</th><td><span class="ib">大阪府知事許可</span><span class="ib">（特-6）第000000号</span><br><span class="ib">土木工事業、</span><span class="ib">とび・土工工事業、</span><span class="ib">舗装工事業、</span><span class="ib">水道施設工事業、</span><span class="ib">解体工事業</span></td></tr>
+      <tr><th>建設業許可</th><td><span class="ib">朝日野県知事許可</span><span class="ib">（特-6）第000000号</span><br><span class="ib">土木工事業、</span><span class="ib">とび・土工工事業、</span><span class="ib">舗装工事業、</span><span class="ib">水道施設工事業、</span><span class="ib">解体工事業</span></td></tr>
       <tr><th>事業内容</th><td><span class="ib">土木工事、</span><span class="ib">舗装工事、</span><span class="ib">上下水道工事、</span><span class="ib">解体工事</span></td></tr>
       <tr><th>電話番号</th><td>000-000-0000</td></tr>
     </table>
@@ -311,7 +321,8 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
   </div>
 </section>
 </main>
-<footer><div class="wrap">© 株式会社槙野工業<br><span class="ib">制作例です。</span><span class="ib">社名・所在地・数字・</span><span class="ib">施工実績（発注者を含む）・</span><span class="ib">連絡先は架空で、</span><span class="ib">写真と映像はイメージです。</span></div></footer>
+<footer><div class="wrap">© 株式会社槙野工業<br><span class="ib">制作例です。</span><span class="ib">社名・所在地・数字・</span><span class="ib">施工実績（発注者を含む）・</span><span class="ib">連絡先は架空です。</span></div></footer>
+<div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:k.matsuda@cocosuma.jp">k.matsuda@cocosuma.jp</a></p></div>
 <div class="bar"><a class="btn btn-w" href="tel:0000000000">電話をかける</a><a class="btn btn-n" href="#contact">お問い合わせフォーム</a></div>
 <script>
 (function(){
@@ -334,7 +345,7 @@ header.sc{box-shadow:0 8px 20px -14px rgba(10,30,60,.45)}
   var hd=document.querySelector('header');
   function sc(){hd.classList.toggle('sc',window.scrollY>8);}
   window.addEventListener('scroll',sc,{passive:true});sc();
-  var sets=[['section h2','r',0],['section .lead','r',0],['.work','r',110],['.two>.ph,.two>div>.ph','ph',0],['.acts li','r',80],['table.kv tr','f',60],['.res li','r',70],['h3.sub','r',0],['#recruit .two p,#recruit .btn','r',0],['.contact .box>a','r',110]];
+  var sets=[['section h2','r',0],['section .lead','r',0],['.work','r',110],['.two>.ph,.wideph','ph',0],['.acts li','r',80],['table.kv tr','f',60],['.rs li','r',90],['h3.sub','r',0],['#recruit .two p,#recruit .btn','r',0],['.contact .box>a','r',110]];
   var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});},{rootMargin:'0px 0px -7% 0px',threshold:0});
   sets.forEach(function(s){
     Array.prototype.forEach.call(document.querySelectorAll(s[0]),function(el){

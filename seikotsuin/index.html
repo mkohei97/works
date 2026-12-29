@@ -15,244 +15,185 @@
 <style>body{margin:0}img{max-width:100%}.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:759px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&amp;family=Zen+Kaku+Gothic+New:wght@500;700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&amp;family=Kiwi+Maru:wght@400;500&amp;family=Zen+Kurenaido&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFFFF}
-a{color:#17685A}a:hover{color:#1D2B2A}
-button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit}
-:focus-visible{outline:3px solid #F2B544;outline-offset:2px}
-h1,h2,h3,dt,button{word-break:auto-phrase}
-p,li,dd{text-wrap:pretty}
-@media (max-width:759px){.pc-only{display:none !important}
-.m-first{order:-1}
-.swipe{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px !important;padding:4px 16px 14px !important;scroll-padding-inline:16px}
-.swipe::-webkit-scrollbar{display:none}
-.swipe>*{flex:0 0 76%;box-sizing:border-box;scroll-snap-align:start}}
-@media (min-width:760px){.sp-only{display:none !important}}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(23,104,90,.55)}70%{box-shadow:0 0 0 10px rgba(23,104,90,0)}100%{box-shadow:0 0 0 0 rgba(23,104,90,0)}}
-.kb{animation:kb 24s ease-in-out infinite alternate;will-change:transform}
-.intro>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
-.intro>*:nth-child(2){animation-delay:.1s}.intro>*:nth-child(3){animation-delay:.2s}.intro>*:nth-child(4){animation-delay:.3s}.intro>*:nth-child(5){animation-delay:.4s}
-.dot{animation:pulse 2.2s ease-out infinite}
-.tap{transition:transform .15s,background-color .15s,color .15s}.tap:active{transform:scale(.97)}
-.fx .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.fx .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.fx .rv{opacity:1;transform:none}}
-</style>
-<style>
-:root{color-scheme:light}
-html{-webkit-text-size-adjust:100%;background:#FFFFFF}
-@media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,color .15s,border-color .15s}}
+body{margin:0}button{cursor:pointer}input,textarea{font-family:inherit}h1,h2,h3,dt,button{word-break:auto-phrase}p,li,dd{text-wrap:pretty}
+:focus-visible{outline:3px solid #E0962B;outline-offset:2px}
+@media (max-width:759px){.pc-only{display:none!important}}@media (min-width:760px){.sp-only{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}html{-webkit-text-size-adjust:100%;color-scheme:light}
+:root{--fu:#2F5B47;--wa:#8DB59A;--us:#E6EFE6;--ki:#C99A5F;--su:#22332B;--ya:#EDBB3F;--ma:"Kiwi Maru","Hiragino Maru Gothic ProN",serif}
+*{box-sizing:border-box}
+#top{background:#fff;color:var(--su);font:400 17px/1.95 "BIZ UDPGothic","Hiragino Sans","Yu Gothic",sans-serif;line-break:strict;overflow-x:clip}
+#top p,#top h1,#top h2,#top h3,#top dl,#top dd,#top ul,#top ol{margin:0;padding:0}#top ul,#top ol{list-style:none}#top img{display:block}
+#top h1,#top h2,#top h3{font-family:var(--ma);font-weight:500}
+#top h2{font-size:clamp(28px,3vw,38px);line-height:1.6}#top h3{font-size:21px;line-height:1.6}
+.wrap{max-width:1120px;margin-inline:auto!important;padding-inline:24px!important}
+.note{background:var(--fu);color:#fff;font-size:14px;line-height:1.6;padding:7px 16px!important;text-align:center}
+#top button{border:0;background:none;color:inherit;font:inherit;padding:0;min-height:48px}
+#top .btn{background:var(--fu);color:#fff;font-weight:700;padding:0 28px;min-height:58px;border-radius:30px 30px 30px 6px}
+#top .btn:hover{background:#1F4333}
+header{position:relative;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 32px;min-height:76px;background:#fff}
+.yagi{width:44px;height:44px;flex:none}
+#top .logo{display:flex;align-items:center;gap:10px;font:500 23px/1.3 var(--ma)}
+.hr{display:flex;align-items:center;gap:18px}.hr p{font-size:14px;line-height:1.35;text-align:right}.hr b{display:block;font-size:20px}#top .hr .btn{min-height:50px;padding:0 24px}header nav{display:flex;gap:26px;margin-left:auto}header nav button:hover{color:var(--fu);text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:3px;text-decoration-color:var(--wa)}
+.hero{position:relative;height:clamp(460px,52vw,680px);overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;object-position:0 60%}
+.sign{position:absolute;left:0;width:31%;top:0;bottom:130px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:var(--fu)}
+.sign .yagi{width:clamp(96px,10.5vw,138px);height:auto}
+.sign h1{font-size:clamp(50px,5.7vw,76px)!important;line-height:1.22;letter-spacing:.04em}
+.sign p{padding-top:12px!important;font-size:16px}
+#hours{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.75fr);gap:0 56px;align-items:start}
+.lead{padding-top:44px}.lead .tel{white-space:nowrap;font:700 32px/1.4 "BIZ UDPGothic",sans-serif;padding:22px 0 14px!important}.lead .tel span{display:block;font-size:15px;font-weight:400}
+.sheet{position:relative;margin-top:-118px;background:#fff;padding:30px 36px 28px;border-radius:0 64px 0 0;border-top:9px solid var(--ki)}
+.sh{display:flex;justify-content:space-between;align-items:end;gap:20px;padding-bottom:16px}.sh p{text-align:right;line-height:1.7}.sh b{color:var(--fu)}
+.tb>div{display:grid;grid-template-columns:8.8em repeat(7,1fr);border-top:1px solid #C9D6CB}.tb>div:last-child{border-bottom:1px solid #C9D6CB}
+.tb>div>div{padding:13px 0;text-align:center;font-size:19px;line-height:1.5;font-weight:700}.tb [role=rowheader],.tb .t0{text-align:left!important;font-size:17px!important}.tb .t0{font-weight:400!important}
+.sub{padding-top:12px!important;font-size:15px}
+.pt{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:20px 40px;padding:52px 0 96px!important}
+.pt dt{font:500 20px/1.6 var(--ma);color:var(--fu)}
+#first{background:var(--us);padding:92px 0 84px;border-radius:140px 0 0 0}
+.fh{display:flex;align-items:baseline;gap:32px;flex-wrap:wrap}
+#first ol{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:0 30px;margin:50px 0 56px;}
+#first ol::before{content:"";position:absolute;left:28px;right:calc(20% - 40px);top:27px;border-top:5px dotted var(--wa)}
+#first li i{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:#fff;border:4px solid var(--wa);font:500 23px/1 var(--ma);color:var(--fu);margin-bottom:16px}
+#first li p{font-size:16px;line-height:1.85;padding-top:4px}
+.mochi{display:grid;grid-template-columns:auto 1fr;gap:10px 36px;align-items:baseline;border-top:1px solid #B5C9B9;padding-top:28px}
+#insurance{display:grid;grid-template-columns:1fr 1fr;gap:72px;padding-top:104px!important;padding-bottom:110px!important}
+#insurance h3{padding:26px 0 6px!important}#insurance>div>p+p{padding-top:12px!important}
+.ban{border:10px solid var(--ki);padding:26px 34px 30px;border-radius:4px}#top .ban h3{padding:0 0 8px!important;font-size:25px;text-align:center}
+.ban dl div{display:flex;justify-content:space-between;align-items:baseline;gap:12px;border-bottom:2px dotted #B9A183;padding:13px 0}.ban dd{font:500 27px/1.4 var(--ma)}.ban>p{padding-top:18px!important;font-size:16px}
+#inside{display:grid;grid-template-columns:minmax(0,60fr) minmax(0,40fr);align-items:center}
+#inside img{width:100%;height:600px;object-fit:cover;border-radius:0 300px 300px 0}
+#inside .tx{padding:20px 32px 20px 56px}#inside ul{padding-top:18px!important}#inside li{padding:13px 0;border-bottom:1px solid #C9D6CB}
+.incho{padding:96px 0}.incho .wrap{display:flex;align-items:center;justify-content:center;gap:64px}
+.incho img{width:270px;height:300px;object-fit:cover;border-radius:52% 48% 46% 54%/46% 50% 50% 54%}
+.te{font:400 clamp(30px,3.6vw,46px)/1.7 "Zen Kurenaido","Klee One",cursive}.na{padding-top:16px!important;font-size:19px}.na span{font-size:15px;margin-left:16px}
+#faq{display:grid;grid-template-columns:260px 1fr;gap:20px;padding-bottom:110px!important}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:17px 0;border-bottom:1px solid #C9D6CB;font-weight:700;min-height:48px}summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid var(--fu);border-bottom:3px solid var(--fu);transform:rotate(45deg);margin:8px 8px 0 0}details[open] summary::after{transform:rotate(225deg);margin-top:14px}
+details p{padding:14px 0 20px!important}
+#access>img{width:100%;height:560px;object-fit:cover;object-position:50% 62%}
+#access .wrap{display:grid;grid-template-columns:1.15fr 1fr;gap:56px;align-items:end;padding-bottom:96px!important}
+.card{background:#fff;margin-top:-120px;padding:40px 44px 0 0;border-radius:0 80px 0 0;position:relative}
+.card::before{content:"";position:absolute;right:100%;top:0;bottom:0;width:50vw;background:#fff}
+.card dl{padding-top:16px!important}.card dl div{display:grid;grid-template-columns:6.4em 1fr;gap:12px;padding:11px 0;border-bottom:1px solid #C9D6CB}.card dt{font-weight:700}
+.map{padding-top:40px}.map svg{width:100%;height:auto;display:block;border-radius:4px}
+footer{background:var(--fu);color:#fff;padding:50px 0 26px}footer .wrap{display:grid;grid-template-columns:auto 1fr auto;gap:20px 48px;align-items:center}
+.fn{display:flex;align-items:center;gap:12px;font:500 27px/1.3 var(--ma)}.ft{font-size:26px;font-weight:700;line-height:1.4}.ft span{display:block;font-size:14px;font-weight:400}.cp{text-align:center;font-size:14px;padding-top:28px!important}
+@media (min-width:760px) and (max-width:1080px){.hr p{display:none}.lead .tel{font-size:25px}header{gap:14px;padding:0 20px}header nav{gap:16px;font-size:16px}#hours{gap:0 32px}.sheet{padding:26px 22px}.tb>div{grid-template-columns:5em repeat(7,1fr)}#first ol{gap:0 18px}#insurance{gap:40px}.sign p{font-size:14px}}
+@media (max-width:759px){
+#top{font-size:16px}.wrap{padding-inline:20px!important}
+header{min-height:62px;padding:0 16px 0 14px}#top .logo{font-size:20px;gap:6px}.logo .yagi{width:38px;height:38px}#top .mn{font-weight:700;border:2px solid var(--fu);border-radius:22px 22px 22px 6px;padding:0 16px;min-height:44px}
+.drop{position:absolute;top:62px;left:0;right:0;background:#fff;display:grid!important;grid-template-columns:1fr 1fr;gap:0!important;box-shadow:0 12px 18px rgba(0,0,0,.14)}#top .drop button{min-height:54px;border-top:1px solid #C9D6CB;text-align:left;padding:0 18px}
+.hero{height:auto;overflow:visible;padding-top:0}.hero img{height:250px;object-position:72% 60%;border-radius:0 0 0 90px}
+.sign{position:static;width:auto;flex-direction:row;flex-wrap:wrap;justify-content:flex-start;text-align:left;gap:4px 14px;padding:22px 20px 0}.sign .yagi{width:92px}.sign h1{font-size:40px!important}.sign p{width:100%;padding-top:2px!important;font-size:15px}
+#hours{display:block}.sheet{margin-top:34px;padding:22px 0 0;border-radius:0}.sh{display:block;padding-bottom:12px}.sh p{text-align:left;padding-top:4px!important}.tb>div{grid-template-columns:5em repeat(7,1fr)}.tb>div>div{padding:10px 0;font-size:17px}.tb [role=rowheader],.tb .t0{font-size:14px!important}
+.lead{padding-top:12px}#top .btn{width:100%}.pt{grid-template-columns:1fr;gap:14px;padding:34px 0 60px!important}
+#first{border-radius:70px 0 0 0;padding:56px 0}.fh{display:block}#first ol{display:block;margin:28px 0 36px}#first ol::before{left:21px;right:auto;top:20px;bottom:60px;border-top:0;border-left:5px dotted var(--wa)}#first li{position:relative;padding:0 0 22px 64px}#first li i{position:absolute;left:0;top:-4px;width:46px;height:46px;font-size:20px}.mochi{display:block}
+#insurance{display:block;padding-top:60px!important;padding-bottom:64px!important}.ban{margin-top:36px;padding:20px 20px 24px;border-width:8px}.ban dt{font-size:16px}.ban dd{font-size:23px;white-space:nowrap}
+#inside{display:block}#inside img{height:290px;border-radius:0 145px 145px 0;width:94%}#inside .tx{padding:30px 20px 0}
+.incho{padding:64px 0}.incho .wrap{flex-direction:column;gap:22px;text-align:center}.incho img{width:190px;height:212px}.te{font-size:29px}.na span{display:block;margin:0}
+#faq{display:block;padding-bottom:64px!important}#faq h2{padding-bottom:12px!important}
+#access>img{height:260px}#access .wrap{display:block;padding-bottom:56px!important}.card{margin-top:-46px;padding:26px 0 0;border-radius:0}.card::before{display:none}.card h2{background:#fff;border-radius:0 46px 0 0;margin:0 40px 0 -20px!important;padding:22px 0 0 20px!important}.card{background:none}.map{padding-top:28px}#top .card h2{font-size:25px}
+footer .wrap{display:block}footer .wrap p+p{padding-top:14px!important}
+.fab{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1.4fr;padding-bottom:env(safe-area-inset-bottom);background:#fff}#top .fab button{min-height:58px;font-weight:700;background:#fff;color:var(--fu);border-top:2px solid var(--fu)}#top .fab button+button{background:var(--fu);color:#fff}
+}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div id="top" style="background: #FFFFFF; color: #1D2B2A; font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.9; line-break: strict; overflow-x: hidden">
-
-<div style="background: #1D2B2A; color: #FFFFFF; padding: 8px 16px; font-size: 14px; line-height: 1.6; text-align: center">制作例のページです。院名・受付時間・料金・住所・電話番号は、仮のものです。</div>
-
-<header style="background: #FFFFFF; border-bottom: 1px solid #CFE0DA">
-<div style="max-width: 1160px; margin: 0 auto; padding: 0 16px; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<button type="button" class="tap" onClick="{{go.home}}" aria-label="トップページへ" style="display: flex; align-items: center; gap: 12px; min-height: 48px; min-width: 0; padding: 0; border: 0; background: transparent; color: #1D2B2A; text-align: left">
-<svg viewBox="0 0 44 44" aria-hidden="true" style="width: 42px; height: 42px; flex: 0 0 auto"><rect x="1" y="1" width="42" height="42" rx="12" fill="#17685A"></rect><path d="M12 28c4-9 16-9 20 0" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"></path><circle cx="22" cy="15" r="3.4" fill="#F2B544"></circle></svg>
-<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 700; line-height: 1.3; letter-spacing: .06em; white-space: nowrap">こやぎ整骨院</span><span style="font-size: 13px; line-height: 1.4; letter-spacing: .1em; color: #4A5C59">ほねつぎ・柔道整復師の施術所</span></span>
-</button>
-<nav class="pc-only" aria-label="主なメニュー" style="display: flex; align-items: center; gap: 2px">
-<button type="button" class="tap" onClick="{{go.hours}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1D2B2A; font-size: 15px">受付時間</button>
-<button type="button" class="tap" onClick="{{go.first}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1D2B2A; font-size: 15px">はじめての方へ</button>
-<button type="button" class="tap" onClick="{{go.insurance}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1D2B2A; font-size: 15px">保険と料金</button>
-<button type="button" class="tap" onClick="{{go.inside}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1D2B2A; font-size: 15px">院内のご案内</button>
-<button type="button" class="tap" onClick="{{go.access}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #1D2B2A; font-size: 15px">アクセス</button>
+<div id="top">
+<p class="note">制作例のページです。院名・受付時間・料金・住所・電話番号は、仮のものです。</p>
+<header>
+<button type="button" class="logo" onClick="{{go.home}}" aria-label="トップページへ"><svg class="yagi" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 41C47 30 41 21 31 16"/><path d="M72 41c1-11 7-20 17-25"/><path d="M42 52C32 45 19 46 9 55c8 9 22 11 33 5"/><path d="M78 52c10-7 23-6 33 3-8 9-22 11-33 5"/><path d="M42 50c2-7 9-11 18-11s16 4 18 11c2 14-1 27-6 37-3 7-7 10-12 10s-9-3-12-10c-5-10-8-23-6-37z"/><path d="M52 40c1 6 4 9 8 11 4-2 7-5 8-11"/><path d="M56 97c0 6 1 11 5 15 3-4 4-9 3-15"/><path d="M55 83c3 3 7 3 10 0"/><g fill="currentColor" stroke="none"><circle cx="50" cy="65" r="3.6"/><circle cx="70" cy="65" r="3.6"/></g></svg>
+<span>こやぎ整骨院</span></button>
+<nav class="pc-only" aria-label="主なメニュー">
+<button type="button" onClick="{{go.hours}}">受付時間</button>
+<button type="button" onClick="{{go.first}}">はじめての方へ</button>
+<button type="button" onClick="{{go.insurance}}">保険と料金</button>
+<button type="button" onClick="{{go.inside}}">院内のご案内</button>
+<button type="button" onClick="{{go.access}}">アクセス</button>
 </nav>
-<div class="pc-only" style="display: flex; align-items: center; gap: 16px">
-<span style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3"><span style="font-size: 20px; font-weight: 700; letter-spacing: .04em">00-0000-0000</span><span style="font-size: 13px; color: #4A5C59">予約優先</span></span>
-<button type="button" class="tap" onClick="{{go.reserve}}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 10px; background: #17685A; color: #FFFFFF; font-size: 15px; font-weight: 700">予約する</button>
-</div>
-<button type="button" class="sp-only tap" onClick="{{go.toggle}}" aria-expanded="{{menuOpen}}" style="flex: 0 0 auto; min-width: 84px; min-height: 44px; border: 1px solid #1D2B2A; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 14px; font-weight: 700">{{menuLabel}}</button>
-</div>
-<sc-if value="{{is.menu}}" hint-placeholder-val="{{false}}">
-<nav class="sp-only" aria-label="メニュー" style="display: flex; flex-direction: column; border-top: 1px solid #CFE0DA">
-<button type="button" onClick="{{go.hours}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #E3EEEA; background: #FFFFFF; color: #1D2B2A; font-size: 16px; text-align: left">受付時間</button>
-<button type="button" onClick="{{go.first}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #E3EEEA; background: #FFFFFF; color: #1D2B2A; font-size: 16px; text-align: left">はじめての方へ</button>
-<button type="button" onClick="{{go.insurance}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #E3EEEA; background: #FFFFFF; color: #1D2B2A; font-size: 16px; text-align: left">保険と料金</button>
-<button type="button" onClick="{{go.inside}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #E3EEEA; background: #FFFFFF; color: #1D2B2A; font-size: 16px; text-align: left">院内のご案内</button>
-<button type="button" onClick="{{go.faq}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #E3EEEA; background: #FFFFFF; color: #1D2B2A; font-size: 16px; text-align: left">よくあるご質問</button>
-<button type="button" onClick="{{go.access}}" style="min-height: 54px; padding: 0 18px; border: 0; background: #FFFFFF; color: #1D2B2A; font-size: 16px; text-align: left">アクセス</button>
-</nav>
-</sc-if>
+<div class="pc-only hr"><p><b>00-0000-0000</b>予約優先</p><button type="button" class="btn" onClick="{{go.reserve}}">予約する</button></div>
+<button type="button" class="sp-only mn" onClick="{{go.toggle}}" aria-expanded="{{menuOpen}}">{{menuLabel}}</button>
+<sc-if value="{{is.menu}}"><nav class="sp-only drop" aria-label="メニュー">
+<button type="button" onClick="{{go.hours}}">受付時間</button>
+<button type="button" onClick="{{go.first}}">はじめての方へ</button>
+<button type="button" onClick="{{go.insurance}}">保険と料金</button>
+<button type="button" onClick="{{go.inside}}">院内のご案内</button>
+<button type="button" onClick="{{go.faq}}">よくあるご質問</button>
+<button type="button" onClick="{{go.access}}">アクセス</button>
+</nav></sc-if>
 </header>
-
-<sc-if value="{{is.home}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{is.home}}">
 <main>
+<div class="hero"><img src="img/s_hero.jpg" alt="院内の受付と待合。木の受付台と椅子があり、大きな窓から光が入る">
+<div class="sign"><svg class="yagi" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 41C47 30 41 21 31 16"/><path d="M72 41c1-11 7-20 17-25"/><path d="M42 52C32 45 19 46 9 55c8 9 22 11 33 5"/><path d="M78 52c10-7 23-6 33 3-8 9-22 11-33 5"/><path d="M42 50c2-7 9-11 18-11s16 4 18 11c2 14-1 27-6 37-3 7-7 10-12 10s-9-3-12-10c-5-10-8-23-6-37z"/><path d="M52 40c1 6 4 9 8 11 4-2 7-5 8-11"/><path d="M56 97c0 6 1 11 5 15 3-4 4-9 3-15"/><path d="M55 83c3 3 7 3 10 0"/><g fill="currentColor" stroke="none"><circle cx="50" cy="65" r="3.6"/><circle cx="70" cy="65" r="3.6"/></g></svg>
+<h1>こやぎ<br>整骨院</h1><p>ほねつぎ・柔道整復師の施術所</p></div></div>
 
-<section style="background: #EEF6F3; display: flex; flex-wrap: wrap; align-items: stretch">
-<div class="intro" style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: clamp(26px, 5vw, 56px) 20px clamp(30px, 5vw, 52px) max(20px, calc((100vw - 1160px) / 2 + 16px)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 16px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #17685A">ひので市若草町・ひので駅から歩いて5分</p>
-<h1 style="margin: 0; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(34px, 5.4vw, 56px); font-weight: 700; line-height: 1.35; letter-spacing: .04em">こやぎ整骨院</h1>
-<p style="margin: 0; max-width: 30em; font-size: 17px">柔道整復師（国家資格）が施術する、ほねつぎです。予約優先でご案内しています。駐車場は3台分あります。</p>
-<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; padding: 12px 16px; background: #FFFFFF; border-radius: 12px">
-<span style="display: inline-flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 700; color: {{now.fg}}"><span class="{{now.dot}}" aria-hidden="true" style="width: 12px; height: 12px; border-radius: 50%; background: {{now.fg}}"></span>{{now.label}}</span>
-<span style="font-size: 16px">{{now.today}}</span>
+<section id="hours" class="wrap">
+<div class="lead">
+<p>ひので市若草町、ひので駅から歩いて5分。柔道整復師（国家資格）が施術する、ほねつぎです。予約優先でご案内しています。駐車場は3台分あります。</p>
+<p class="tel"><span>お電話でのご予約</span>00-0000-0000</p>
+<button type="button" class="btn" onClick="{{go.reserve}}">このページから予約する</button>
 </div>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<button type="button" class="tap" onClick="{{go.reserve}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 10px; background: #17685A; color: #FFFFFF; font-size: 17px; font-weight: 700">予約する</button>
-<button type="button" class="tap" onClick="{{go.hours}}" style="min-height: 54px; padding: 0 28px; border: 1px solid #1D2B2A; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 17px; font-weight: 700">受付時間を見る</button>
+<div class="sheet">
+<div class="sh"><h2>受付時間</h2><p><b>{{now.label}}</b><br>{{now.today}}</p></div>
+<div role="table" class="tb" aria-label="曜日ごとの受付時間">
+<div role="row"><div role="columnheader" class="t0">時間</div><sc-for list="{{days}}" as="d"><div role="columnheader" style="background:{{d.hbg}};color:{{d.hfg}}">{{d.name}}</div></sc-for></div>
+<div role="row"><div role="rowheader">9:00<wbr>〜12:00</div><sc-for list="{{days}}" as="d"><div role="cell" style="background:{{d.bg}};color:{{d.amc}}">{{d.am}}</div></sc-for></div>
+<div role="row"><div role="rowheader">16:00<wbr>〜20:00</div><sc-for list="{{days}}" as="d"><div role="cell" style="background:{{d.bg}};color:{{d.pmc}}">{{d.pm}}</div></sc-for></div>
 </div>
+<p class="sub">○＝受付、休＝休み。水曜と土曜の午後、日曜・祝日は休みです。色のついた列が今日です。</p>
 </div>
-<div class="m-first" style="flex: 1.2 1 420px; min-width: 0; min-height: clamp(210px, 56vw, 300px); position: relative; overflow: hidden">
-<img class="kb" src="img/s_hero.jpg" alt="院内の受付と待合。木の受付台と椅子があり、大きな窓から光が入る" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 70% 50%">
+<dl class="pt"><sc-for list="{{points}}" as="p"><div><dt>{{p.k}}</dt><dd>{{p.v}}</dd></div></sc-for></dl>
+</section>
+
+<section id="first">
+<div class="wrap">
+<div class="fh"><h2>はじめての方へ</h2><p>受付からお帰りまで、40分ほどみてください。</p></div>
+<ol><sc-for list="{{flow}}" as="f"><li><i aria-hidden="true">{{f.n}}</i><h3>{{f.k}}</h3><p>{{f.v}}</p></li></sc-for></ol>
+<div class="mochi"><h3>お持ちいただくもの</h3><p>マイナ保険証（または資格確認書）をお持ちください。動きやすい服装でお越しいただくと、スムーズです。</p></div>
 </div>
 </section>
 
-<section id="hours" style="padding: 68px 0 60px">
-<div class="rv" style="max-width: 900px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #17685A; font-size: 14px; font-weight: 700; letter-spacing: .14em">受付時間</p>
-<h2 style="margin: 4px 0 18px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.5">施術日と受付時間</h2>
-<div role="table" aria-label="曜日ごとの受付時間" style="text-align: center; font-size: 16px; border-radius: 10px; overflow: hidden">
-<div role="row" style="display: grid; grid-template-columns: minmax(118px, 2.2fr) repeat(7, minmax(0, 1fr)); white-space: nowrap">
-<div role="columnheader" style="padding: 10px 4px; background: #17685A; color: #FFFFFF; font-weight: 700">受付時間</div>
-<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
-<div role="columnheader" style="padding: 10px 2px; background: {{d.hbg}}; color: {{d.hfg}}; font-weight: 700">{{d.name}}</div>
-</sc-for>
-</div>
-<div role="row" style="display: grid; grid-template-columns: minmax(118px, 2.2fr) repeat(7, minmax(0, 1fr)); white-space: nowrap; border-bottom: 1px solid #CFE0DA">
-<div role="rowheader" style="padding: 14px 4px; font-weight: 700; line-height: 1.6">9:00〜12:00</div>
-<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
-<div role="cell" style="padding: 12px 2px; background: {{d.bg}}; font-size: 18px; font-weight: 700; color: {{d.amc}}">{{d.am}}</div>
-</sc-for>
-</div>
-<div role="row" style="display: grid; grid-template-columns: minmax(118px, 2.2fr) repeat(7, minmax(0, 1fr)); white-space: nowrap; border-bottom: 1px solid #CFE0DA">
-<div role="rowheader" style="padding: 14px 4px; font-weight: 700; line-height: 1.6">16:00〜20:00</div>
-<sc-for list="{{days}}" as="d" hint-placeholder-count="7">
-<div role="cell" style="padding: 12px 2px; background: {{d.bg}}; font-size: 18px; font-weight: 700; color: {{d.pmc}}">{{d.pm}}</div>
-</sc-for>
-</div>
-</div>
-<p style="margin: 12px 0 0; font-size: 16px; color: #4A5C59">○＝受付　休＝休み。水曜と土曜の午後、日曜・祝日は休みです。色のついた列が今日です。</p>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 22px">
-<sc-for list="{{points}}" as="p" hint-placeholder-count="3">
-<div style="padding: 16px 18px; background: #EEF6F3; border-radius: 12px; line-height: 1.6"><div style="font-size: 18px; font-weight: 700">{{p.k}}</div><div style="font-size: 15px; color: #4A5C59">{{p.v}}</div></div>
-</sc-for>
-</div>
-</div>
+<section id="insurance" class="wrap">
+<div><h2>健康保険と、<br>自費の施術について</h2>
+<h3>健康保険が使える場合</h3>
+<p>外傷性が明らかな骨折、脱臼、打撲、捻挫等は、医療保険の療養費支給申請の対象となります。</p>
+<p>骨折・脱臼の患部の施術には、応急手当を除き、医師の同意が必要です。</p></div>
+<div class="ban"><h3>自費の施術</h3>
+<dl><sc-for list="{{fees}}" as="f"><div><dt>{{f.k}}</dt><dd>{{f.v}}</dd></div></sc-for></dl>
+<p>料金は税込です。保険の対象にならない場合は、自費の施術となります。内容と料金は、施術の前にご説明します。</p></div>
 </section>
 
-<section id="first" style="background: #EEF6F3; padding: 64px 0 64px">
-<div class="rv" style="max-width: 1160px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #17685A; font-size: 14px; font-weight: 700; letter-spacing: .14em">はじめての方へ</p>
-<h2 style="margin: 4px 0 6px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.5">ご来院から施術までの流れ</h2>
-<p style="margin: 0 0 6px; font-size: 16px; color: #4A5C59">はじめての方は、受付からお帰りまで40分ほどみてください。</p>
-<p class="sp-only" style="margin: 0; font-size: 14px; color: #4A5C59">横に動かして、順にご覧ください。</p>
-<ol class="swipe" style="margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
-<sc-for list="{{flow}}" as="f" hint-placeholder-count="5">
-<li style="padding: 20px 18px; background: #FFFFFF; border-radius: 12px">
-<p style="margin: 0; display: inline-block; min-width: 34px; padding: 0 10px; border-radius: 999px; background: #17685A; color: #FFFFFF; font-size: 15px; font-weight: 700; line-height: 1.8; text-align: center">{{f.n}}</p>
-<h3 style="margin: 8px 0 4px; font-size: 19px; font-weight: 700; line-height: 1.6">{{f.k}}</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #2F403D">{{f.v}}</p>
-</li>
-</sc-for>
-</ol>
-<div style="margin-top: 20px; padding: 18px 20px; background: #FFFFFF; border-left: 0; border-radius: 12px">
-<h3 style="margin: 0 0 4px; font-size: 18px; font-weight: 700">お持ちいただくもの</h3>
-<p style="margin: 0; font-size: 16px">マイナ保険証（または資格確認書）をお持ちください。動きやすい服装でお越しいただくと、スムーズです。</p>
-</div>
-</div>
+<section id="inside">
+<img src="img/s_room.jpg" alt="施術室。白いタオルを敷いたベッドが3台並び、淡い緑のカーテンで仕切られている" loading="lazy" decoding="async">
+<div class="tx"><h2>カーテンで仕切った、<br>3台のベッド</h2><ul><sc-for list="{{inside}}" as="i"><li>{{i}}</li></sc-for></ul></div>
 </section>
 
-<section id="insurance" style="padding: 68px 0 60px">
-<div class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #17685A; font-size: 14px; font-weight: 700; letter-spacing: .14em">保険と料金</p>
-<h2 style="margin: 4px 0 18px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.5">健康保険と、自費の施術について</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<article style="padding: 24px 22px; border: 1px solid #CFE0DA; border-radius: 14px">
-<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">健康保険が使える場合</h3>
-<p style="margin: 0 0 10px; font-size: 16px">外傷性が明らかな骨折、脱臼、打撲、捻挫等は、医療保険の療養費支給申請の対象となります。</p>
-<p style="margin: 0; padding: 12px 14px; background: #EEF6F3; border-radius: 10px; font-size: 16px">骨折・脱臼の患部の施術には、応急手当を除き、医師の同意が必要です。</p>
-</article>
-<article style="padding: 24px 22px; border: 1px solid #CFE0DA; border-radius: 14px">
-<h3 style="margin: 0 0 8px; font-size: 20px; font-weight: 700">自費の施術</h3>
-<p style="margin: 0 0 10px; font-size: 16px">保険の対象にならない場合は、自費の施術となります。内容と料金は、施術の前にご説明します。</p>
-<dl style="margin: 0; border-top: 1px solid #CFE0DA">
-<sc-for list="{{fees}}" as="f" hint-placeholder-count="3">
-<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 10px 0; border-bottom: 1px solid #CFE0DA"><dt style="min-width: 0; font-size: 16px">{{f.k}}</dt><dd style="flex: 0 0 auto; margin: 0; font-size: 18px; font-weight: 700">{{f.v}}</dd></div>
-</sc-for>
-</dl>
-<p style="margin: 8px 0 0; font-size: 14px; color: #4A5C59">料金は税込です。</p>
-</article>
-</div>
-</div>
-</section>
+<section class="incho"><div class="wrap">
+<img src="img/s_incho.jpg" alt="白い施術着の院長" loading="lazy" decoding="async">
+<div><p class="te">ちょっとした痛みも、<br>気軽にご相談ください。</p><p class="na">院長　小柳 健一<span>柔道整復師（国家資格）</span></p></div>
+</div></section>
 
-<section id="inside" style="background: #EEF6F3; padding: 64px 0 64px">
-<div class="rv" style="max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: center">
-<div style="flex: 1 1 340px; min-width: 0">
-<img src="img/s_room.jpg" alt="施術室。白いタオルを敷いたベッドが3台並び、淡い緑のカーテンで仕切られている" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px">
-</div>
-<div style="flex: 1.1 1 380px; min-width: 0">
-<p style="margin: 0; color: #17685A; font-size: 14px; font-weight: 700; letter-spacing: .14em">院内のご案内</p>
-<h2 style="margin: 4px 0 16px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.5">カーテンで仕切った、3台のベッド</h2>
-<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{inside}}" as="i" hint-placeholder-count="4">
-<li style="display: flex; gap: 12px; align-items: flex-start; font-size: 16px; line-height: 1.8"><svg viewBox="0 0 20 20" aria-hidden="true" style="width: 20px; height: 20px; flex: 0 0 auto; margin-top: 5px"><circle cx="10" cy="10" r="10" fill="#17685A"></circle><path d="M5.5 10.300l3 3l6-6.600" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg><span style="min-width: 0">{{i}}</span></li>
-</sc-for>
-</ul>
-<div style="margin-top: 22px; padding: 20px 18px 18px; background: #FFFFFF; border-radius: 12px">
-<p style="margin: 0 0 14px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(20px, 2.4vw, 24px); font-weight: 700; line-height: 1.6; color: #17685A; word-break: auto-phrase"><span style="display: inline-block">ちょっとした痛みも、</span><span style="display: inline-block">気軽にご相談ください。</span></p>
-<div style="display: flex; gap: 16px; align-items: center">
-<img src="img/s_incho.jpg" alt="白い施術着の院長" loading="lazy" decoding="async" style="flex: 0 0 96px; width: 96px; height: 96px; object-fit: cover; border-radius: 50%">
-<div style="min-width: 0; line-height: 1.7"><div style="font-size: 15px; color: #4A5C59">院長・柔道整復師（国家資格）</div><div style="font-size: 20px; font-weight: 700">小柳 健一</div></div>
-</div>
-</div>
-</div>
-</div>
-</section>
+<section id="faq" class="wrap"><h2>よくある<br class="pc-only">ご質問</h2>
+<div><sc-for list="{{faq}}" as="q"><details><summary>{{q.q}}</summary><p>{{q.a}}</p></details></sc-for></div></section>
 
-<section id="faq" style="padding: 68px 0 60px">
-<div class="rv" style="max-width: 860px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #17685A; font-size: 14px; font-weight: 700; letter-spacing: .14em">よくあるご質問</p>
-<h2 style="margin: 4px 0 14px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.5">ご来院の前に</h2>
-<sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
-<details style="border-bottom: 1px solid #CFE0DA">
-<summary style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 0; cursor: pointer; font-size: 17px; font-weight: 700; line-height: 1.6; list-style: none"><span aria-hidden="true" style="flex: 0 0 auto; color: #17685A; font-family: 'Zen Kaku Gothic New', sans-serif; font-size: 20px">Q</span><span style="min-width: 0">{{q.q}}</span></summary>
-<p style="margin: 0; padding: 0 0 16px 32px; font-size: 16px">{{q.a}}</p>
-</details>
-</sc-for>
-</div>
+<section id="access">
+<img src="img/s_ext.jpg" alt="平屋の建物の外観。入口にスロープがあり、前に3台分の駐車場がある" loading="lazy" decoding="async">
+<div class="wrap"><div class="card"><h2>ひので駅から歩いて5分。<br>駐車場3台。</h2>
+<dl><sc-for list="{{info}}" as="s"><div><dt>{{s.k}}</dt><dd>{{s.v}}</dd></div></sc-for></dl></div>
+<div class="map"><svg viewBox="0 0 400 230" role="img" aria-label="ひので駅からこやぎ整骨院までの地図（仮）" style="display: block; width: 100%; height: auto; border-radius: 14px; background: #F4F4F0"><path d="M0 206C90 190 150 222 240 208S360 190 400 198V230H0Z" fill="#CFE3EE"></path><rect x="262" y="118" width="104" height="58" rx="6" fill="#DDE9D3"></rect><g stroke="#FFFFFF" fill="none" stroke-linecap="square"><path d="M0 100H400" stroke-width="20"></path><path d="M236 0V196" stroke-width="16"></path><path d="M112 0V196" stroke-width="10"></path><path d="M112 156H236" stroke-width="10"></path><path d="M318 0V100" stroke-width="10"></path></g><path d="M0 40H400" stroke="#6D7278" stroke-width="7"></path><path d="M0 40H400" stroke="#FFFFFF" stroke-width="3.4" stroke-dasharray="11 11"></path><rect x="26" y="26" width="104" height="28" rx="4" fill="#1D2B2A"></rect><text x="78" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">ひので駅</text><path d="M78 58V100H236V150H250" fill="none" stroke="#17685A" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"></path><path d="M262 160c-13-17-19-26-19-35a19 19 0 0 1 38 0c0 9-6 18-19 35z" fill="#17685A"></path><circle cx="262" cy="125" r="7" fill="#FFFFFF"></circle><text x="288" y="152" font-size="17" font-weight="700" fill="#1D2B2A">こやぎ整骨院</text></svg></div></div>
 </section>
-
-<section id="access" style="background: #EEF6F3; padding: 64px 0 68px">
-<div class="rv" style="max-width: 1160px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #17685A; font-size: 14px; font-weight: 700; letter-spacing: .14em">アクセス</p>
-<h2 style="margin: 4px 0 22px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 3.6vw, 34px); font-weight: 700; line-height: 1.5">ひので駅から歩いて5分。駐車場3台。</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 28px 44px; align-items: flex-start">
-<div style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<img src="img/s_ext.jpg" alt="平屋の建物の外観。入口にスロープがあり、前に3台分の駐車場がある" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px">
-<svg viewBox="0 0 400 230" role="img" aria-label="ひので駅からこやぎ整骨院までの地図（仮）" style="display: block; width: 100%; height: auto; border-radius: 14px; background: #F4F4F0"><path d="M0 206C90 190 150 222 240 208S360 190 400 198V230H0Z" fill="#CFE3EE"></path><rect x="262" y="118" width="104" height="58" rx="6" fill="#DDE9D3"></rect><g stroke="#FFFFFF" fill="none" stroke-linecap="square"><path d="M0 100H400" stroke-width="20"></path><path d="M236 0V196" stroke-width="16"></path><path d="M112 0V196" stroke-width="10"></path><path d="M112 156H236" stroke-width="10"></path><path d="M318 0V100" stroke-width="10"></path></g><path d="M0 40H400" stroke="#6D7278" stroke-width="7"></path><path d="M0 40H400" stroke="#FFFFFF" stroke-width="3.4" stroke-dasharray="11 11"></path><rect x="26" y="26" width="104" height="28" rx="4" fill="#1D2B2A"></rect><text x="78" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">ひので駅</text><path d="M78 58V100H236V150H250" fill="none" stroke="#17685A" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"></path><path d="M262 160c-13-17-19-26-19-35a19 19 0 0 1 38 0c0 9-6 18-19 35z" fill="#17685A"></path><circle cx="262" cy="125" r="7" fill="#FFFFFF"></circle><text x="288" y="152" font-size="17" font-weight="700" fill="#1D2B2A">こやぎ整骨院</text></svg>
-</div>
-<dl style="flex: 1.1 1 380px; min-width: 0; margin: 0; padding: 6px 22px; background: #FFFFFF; border-radius: 14px">
-<sc-for list="{{info}}" as="s" hint-placeholder-count="6">
-<div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid #E3EEEA">
-<dt style="flex: 0 0 6em; font-size: 16px; font-weight: 700; color: #17685A">{{s.k}}</dt>
-<dd style="flex: 1 1 220px; min-width: 0; margin: 0; font-size: 16px">{{s.v}}</dd>
-</div>
-</sc-for>
-</dl>
-</div>
-</div>
-</section>
-
 </main>
 </sc-if>
-
 <sc-if value="{{is.reserve}}" hint-placeholder-val="{{false}}">
-<main style="background: #EEF6F3; padding: 44px 0 72px">
+<main style="background: #E6EFE6; padding: 44px 0 72px">
 <div class="intro" style="max-width: 720px; margin: 0 auto; padding: 0 16px">
 <div>
-<h1 style="margin: 0 0 6px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(28px, 4.4vw, 38px); font-weight: 700; line-height: 1.5">ご予約</h1>
+<h1 style="margin: 0 0 6px; font-family: 'Kiwi Maru', serif; font-size: clamp(28px, 4.4vw, 38px); font-weight: 500; line-height: 1.5">ご予約</h1>
 <p style="margin: 0 0 24px; font-size: 16px">ご希望をお送りいただいたあと、お電話で時間を確定します。当日のご予約は、お電話でお願いします。</p>
 </div>
 <div style="display: flex; flex-direction: column; gap: 18px">
@@ -261,77 +202,61 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <p id="l-visit" style="margin: 0 0 8px; font-size: 17px; font-weight: 700">ご来院</p>
 <div role="group" aria-labelledby="l-visit" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{visits}}" as="t" hint-placeholder-count="2">
-<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 20px; border: 1px solid #1D2B2A; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
+<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 20px; border: 1px solid #22332B; border-radius: 24px 24px 24px 6px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
 </sc-for>
 </div>
 <label for="f-date" style="display: block; margin: 18px 0 6px; font-size: 17px; font-weight: 700">ご希望の日<span style="margin-left: 8px; color: #A32A14; font-size: 14px">必須</span></label>
-<input id="f-date" type="date" onChange="{{f.date}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 17px">
+<input id="f-date" type="date" onChange="{{f.date}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #22332B; font-size: 17px">
 <sc-if value="{{ferr.date}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">ご希望の日をお選びください。</p></sc-if>
 <sc-if value="{{ferr.closed}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">{{closedMsg}}</p></sc-if>
 <p id="l-time" style="margin: 18px 0 8px; font-size: 17px; font-weight: 700">時間帯</p>
 <div role="group" aria-labelledby="l-time" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{slots}}" as="t" hint-placeholder-count="2">
-<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 18px; border: 1px solid #1D2B2A; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
+<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 18px; border: 1px solid #22332B; border-radius: 24px 24px 24px 6px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
 </sc-for>
 </div>
 </section>
 
 <section style="padding: 22px 20px; background: #FFFFFF; border-radius: 14px">
 <label for="f-name" style="display: block; margin: 0 0 6px; font-size: 17px; font-weight: 700">お名前<span style="margin-left: 8px; color: #A32A14; font-size: 14px">必須</span></label>
-<input id="f-name" type="text" autocomplete="name" onChange="{{f.name}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 17px">
+<input id="f-name" type="text" autocomplete="name" onChange="{{f.name}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #22332B; font-size: 17px">
 <sc-if value="{{ferr.name}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">お名前をご入力ください。</p></sc-if>
 <label for="f-tel" style="display: block; margin: 16px 0 6px; font-size: 17px; font-weight: 700">お電話番号<span style="margin-left: 8px; color: #A32A14; font-size: 14px">必須</span></label>
-<input id="f-tel" type="tel" autocomplete="tel" onChange="{{f.tel}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 17px">
+<input id="f-tel" type="tel" autocomplete="tel" onChange="{{f.tel}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #22332B; font-size: 17px">
 <sc-if value="{{ferr.tel}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">お電話番号をご入力ください。</p></sc-if>
 <label for="f-body" style="display: block; margin: 16px 0 6px; font-size: 17px; font-weight: 700">伝えておきたいこと（任意）</label>
-<textarea id="f-body" rows="3" onChange="{{f.body}}" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 17px; line-height: 1.7"></textarea>
+<textarea id="f-body" rows="3" onChange="{{f.body}}" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #6B807B; border-radius: 10px; background: #FFFFFF; color: #22332B; font-size: 17px; line-height: 1.7"></textarea>
 </section>
 
 <p style="margin: 0; font-size: 15px; color: #4A5C59">お預かりした内容は、ご予約とご連絡のためだけに使います。</p>
-<button type="button" class="tap" onClick="{{go.submit}}" style="min-height: 58px; border: 0; border-radius: 10px; background: #17685A; color: #FFFFFF; font-size: 18px; font-weight: 700">この内容で予約を申し込む</button>
-<button type="button" onClick="{{go.home}}" style="min-height: 48px; border: 0; background: transparent; color: #1D2B2A; font-size: 16px; text-decoration: underline">トップページへ戻る</button>
+<button type="button" class="tap" onClick="{{go.submit}}" style="min-height: 58px; border: 0; border-radius: 10px; background: #2F5B47; color: #FFFFFF; font-size: 18px; font-weight: 700">この内容で予約を申し込む</button>
+<button type="button" onClick="{{go.home}}" style="min-height: 48px; border: 0; background: transparent; color: #22332B; font-size: 16px; text-decoration: underline">トップページへ戻る</button>
 </div>
 </div>
 </main>
 </sc-if>
 
 <sc-if value="{{is.done}}" hint-placeholder-val="{{false}}">
-<main style="background: #EEF6F3; padding: 56px 0 80px">
+<main style="background: #E6EFE6; padding: 56px 0 80px">
 <div style="max-width: 640px; margin: 0 auto; padding: 0 16px">
-<div class="intro" style="padding: 32px 24px; background: #FFFFFF; border-radius: 14px; border-top: 6px solid #17685A">
-<h1 style="margin: 0 0 10px; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: clamp(26px, 4vw, 34px); font-weight: 700; line-height: 1.5">お申し込みを受け付けました。</h1>
+<div class="intro" style="padding: 32px 24px; background: #FFFFFF; border-radius: 14px; border-top: 6px solid #2F5B47">
+<h1 style="margin: 0 0 10px; font-family: 'Kiwi Maru', serif; font-size: clamp(26px, 4vw, 34px); font-weight: 500; line-height: 1.5">お申し込みを受け付けました。</h1>
 <p style="margin: 0 0 8px; font-size: 16px">{{doneLine}}お電話で時間を確定しますので、少しお待ちください。</p>
 <p style="margin: 0 0 22px; font-size: 14px; color: #4A5C59">制作例のため、実際には送信されていません。</p>
-<button type="button" class="tap" onClick="{{go.home}}" style="width: 100%; min-height: 54px; border: 1px solid #1D2B2A; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 17px; font-weight: 700">トップページへ戻る</button>
+<button type="button" class="tap" onClick="{{go.home}}" style="width: 100%; min-height: 54px; border: 1px solid #22332B; border-radius: 10px; background: #FFFFFF; color: #22332B; font-size: 17px; font-weight: 700">トップページへ戻る</button>
 </div>
 </div>
 </main>
 </sc-if>
 
-<footer style="background: #1D2B2A; color: #FFFFFF; padding: 40px 0 {{footPad}}">
-<div style="max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
-<div style="min-width: 0">
-<p style="margin: 0; font-family: 'Zen Kaku Gothic New', 'Noto Sans JP', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: .06em">こやぎ整骨院</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: #DCE7E3">ひので市若草町1-2-3<br>受付 9:00〜12:00／16:00〜20:00（水曜・土曜の午後、日曜・祝日は休み）</p>
-</div>
-<div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<span style="font-size: 14px; color: #DCE7E3">お電話でのご予約</span>
-<span style="font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: .04em">00-0000-0000</span>
-</div>
-</div>
-<p style="max-width: 1160px; margin: 26px auto 0; padding: 0 16px; font-size: 14px; color: #DCE7E3">© こやぎ整骨院（制作例のための架空の院です）</p>
-</footer>
+
+<footer><div class="wrap"><p class="fn"><svg class="yagi" viewBox="0 0 120 120" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"><path d="M48 41C47 30 41 21 31 16"/><path d="M72 41c1-11 7-20 17-25"/><path d="M42 52C32 45 19 46 9 55c8 9 22 11 33 5"/><path d="M78 52c10-7 23-6 33 3-8 9-22 11-33 5"/><path d="M42 50c2-7 9-11 18-11s16 4 18 11c2 14-1 27-6 37-3 7-7 10-12 10s-9-3-12-10c-5-10-8-23-6-37z"/><path d="M52 40c1 6 4 9 8 11 4-2 7-5 8-11"/><path d="M56 97c0 6 1 11 5 15 3-4 4-9 3-15"/><path d="M55 83c3 3 7 3 10 0"/><g fill="currentColor" stroke="none"><circle cx="50" cy="65" r="3.6"/><circle cx="70" cy="65" r="3.6"/></g></svg>
+こやぎ整骨院</p><p>ひので市若草町1-2-3<br>受付 9:00〜12:00／16:00〜20:00<br class="sp-only">（水曜・土曜の午後、日曜・祝日は休み）</p><p class="ft"><span>お電話でのご予約</span>00-0000-0000</p></div><p class="cp">© こやぎ整骨院（制作例のための架空の院です）</p></footer>
 <div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:h.kanzaki@cocosuma.jp">h.kanzaki@cocosuma.jp</a></p></div>
-
-<sc-if value="{{is.fab}}" hint-placeholder-val="{{false}}">
-<div class="sp-only" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #CFE0DA">
-<button type="button" class="tap" onClick="{{go.access}}" style="flex: 1 1 0; min-width: 0; min-height: 52px; border: 1px solid #1D2B2A; border-radius: 10px; background: #FFFFFF; color: #1D2B2A; font-size: 16px; font-weight: 700">電話する</button>
-<button type="button" class="tap" onClick="{{go.reserve}}" style="flex: 1.3 1 0; min-width: 0; min-height: 52px; border: 0; border-radius: 10px; background: #17685A; color: #FFFFFF; font-size: 16px; font-weight: 700">予約する</button>
-</div>
-</sc-if>
-
+<sc-if value="{{is.fab}}"><div class="sp-only fab"><button type="button" onClick="{{go.access}}">電話する</button><button type="button" onClick="{{go.reserve}}">予約する</button></div></sc-if>
 </div>
 </template>
+
 <script>
 (function(){
 var PROPS={};
@@ -417,7 +342,7 @@ const self = this;
 const st = this.st();
 const sc = st.screen;
 const to = function (o, id) { return function () { self.setState(Object.assign({ menu: false }, o)); self.jump(id); }; };
-const chip = function (on) { return on ? { bg: '#1D2B2A', fg: '#FFFFFF', pressed: 'true' } : { bg: '#FFFFFF', fg: '#1D2B2A', pressed: 'false' }; };
+const chip = function (on) { return on ? { bg: '#22332B', fg: '#FFFFFF', pressed: 'true' } : { bg: '#FFFFFF', fg: '#22332B', pressed: 'false' }; };
 const one = function (key, list) { return list.map(function (t) { var c = chip(st[key] === t); var o = {}; o[key] = t; return { label: t, bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState(o); } }; }); };
 const WD = '日月火水木金土';
 const AM = [0, 1, 1, 1, 1, 1, 1];
@@ -446,8 +371,8 @@ return {
 is: { home: sc === 'home', reserve: sc === 'reserve', done: sc === 'done', menu: st.menu, fab: fab },
 menuLabel: st.menu ? '閉じる' : 'メニュー', menuOpen: st.menu ? 'true' : 'false',
 footPad: '28px',
-now: { label: openNow ? 'ただいま受付時間内です' : 'ただいま受付時間外です', fg: openNow ? '#17685A' : '#4A5C59', dot: openNow ? 'dot' : '', today: todayTxt },
-days: order.map(function (i) { var t = i === wd; return { name: WD.charAt(i), am: AM[i] ? '○' : '休', pm: PM[i] ? '○' : '休', amc: AM[i] ? '#17685A' : '#566864', pmc: PM[i] ? '#17685A' : '#566864', bg: t ? '#FFF4D9' : 'transparent', hbg: t ? '#F2B544' : '#17685A', hfg: t ? '#1D2B2A' : '#FFFFFF' }; }),
+now: { label: openNow ? 'ただいま受付時間内です' : 'ただいま受付時間外です', fg: openNow ? '#2F5B47' : '#4A5C59', dot: openNow ? 'dot' : '', today: todayTxt },
+days: order.map(function (i) { var t = i === wd; return { name: WD.charAt(i), am: AM[i] ? '○' : '休', pm: PM[i] ? '○' : '休', amc: AM[i] ? '#2F5B47' : '#566864', pmc: PM[i] ? '#2F5B47' : '#566864', bg: t ? '#FBE9B7' : 'transparent', hbg: t ? '#EDBB3F' : 'transparent', hfg: '#22332B' }; }),
 points: [
 { k: '予約優先', v: 'ご予約の方を先にご案内します。' },
 { k: '土曜も午前は受付', v: '9:00〜12:00に受け付けています。' },

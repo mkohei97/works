@@ -15,264 +15,104 @@
 <style>body{margin:0}img{max-width:100%}.maker{background:#fff;color:#1d1d1f;border-top:1px solid #d5d8de;padding:22px 16px 24px;text-align:center;font:400 15px/1.8 "Hiragino Sans","Noto Sans JP","Noto Sans CJK JP",sans-serif;letter-spacing:0;word-break:keep-all;overflow-wrap:anywhere}.maker b{display:block;font-size:17px;font-weight:700}.maker p{margin:0}.maker .m{display:flex;flex-wrap:wrap;justify-content:center;gap:0 24px}.maker a{display:inline-flex;align-items:center;min-height:44px;color:#0a4fb0;font-weight:700;text-decoration:underline;text-underline-offset:3px}@media (max-width:759px){.maker{padding-bottom:calc(96px + env(safe-area-inset-bottom))}}
 </style>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&amp;family=Zen+Maru+Gothic:wght@500;700;900&amp;display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#FFFFFF}
-a{color:#0B6470}a:hover{color:#17272B}
-button{font-family:inherit;cursor:pointer}
-input,textarea{font-family:inherit}
-:focus-visible{outline:3px solid #F0A040;outline-offset:2px}
-h1,h2,h3,dt,button{word-break:auto-phrase}
-p,li,dd{text-wrap:pretty}
-@media (max-width:759px){.pc-only{display:none !important}
-.m-first{order:-1}
-.swipe{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-inline:-16px !important;padding:4px 16px 14px !important;scroll-padding-inline:16px}
-.swipe::-webkit-scrollbar{display:none}
-.swipe>*{flex:0 0 80%;box-sizing:border-box;scroll-snap-align:start}}
-@media (min-width:760px){.sp-only{display:none !important}}
-@keyframes kb{from{transform:scale(1)}to{transform:scale(1.06)}}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-.kb{animation:kb 24s ease-in-out infinite alternate;will-change:transform}
-.intro>*{animation:up .8s cubic-bezier(.2,.7,.2,1) both}
-.intro>*:nth-child(2){animation-delay:.1s}.intro>*:nth-child(3){animation-delay:.2s}.intro>*:nth-child(4){animation-delay:.3s}
-.tap{transition:transform .15s,background-color .15s,color .15s}.tap:active{transform:scale(.97)}
-.card{transition:transform .3s,box-shadow .3s}
-.card img{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
-@media (hover:hover){.card:hover{box-shadow:0 10px 24px rgba(23,39,43,.14)}.card:hover img{transform:scale(1.05)}}
-.fx .rv{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1)}
-.fx .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none !important;transition:none !important}.fx .rv{opacity:1;transform:none}}
-</style>
-<style>
-:root{color-scheme:light}
-html{-webkit-text-size-adjust:100%;background:#FFFFFF}
-@media (prefers-reduced-motion:no-preference){button{transition:background-color .15s,color .15s,border-color .15s}}
+body{margin:0}button{cursor:pointer}input,textarea{font-family:inherit}h1,h2,h3,dt,button{word-break:auto-phrase}p,li,dd{text-wrap:pretty}
+:focus-visible{outline:3px solid #E0962B;outline-offset:2px}
+@media (max-width:759px){.pc-only{display:none!important}}@media (min-width:760px){.sp-only{display:none!important}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}html{-webkit-text-size-adjust:100%;color-scheme:light}
+:root{--ai:#0C4A63;--ta:#CBE6E8;--ta2:#A9D5D9;--yu:#E8601C;--su:#1B2A30;--r:"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--l:"Share Tech Mono",monospace}
+*{box-sizing:border-box}
+#top{background:#fff;color:var(--su);font:500 17px/1.95 "Zen Maru Gothic","Hiragino Maru Gothic ProN","Yu Gothic",sans-serif;line-break:strict;overflow-x:clip}
+#top p,#top h1,#top h2,#top h3,#top dl,#top dd,#top ul,#top ol{margin:0;padding:0}#top ul,#top ol{list-style:none}#top img{display:block}
+#top h1,#top h2,#top h3{font-weight:900}#top h2{font-size:clamp(30px,3.6vw,46px);line-height:1.45;color:var(--ai)}
+.wrap{max-width:1160px;margin-inline:auto!important;padding-inline:28px!important}
+.note{background:var(--ai);color:#fff;font-size:14px;line-height:1.6;padding:7px 16px!important;text-align:center}
+#top button{border:0;background:none;color:inherit;font:inherit;padding:0;min-height:48px;cursor:pointer}
+#top .btn{background:#BF480C;color:#fff;font-weight:900;padding:0 28px;min-height:56px;border-radius:10px}#top .btn:hover{background:#983707}
+header{position:relative;z-index:5;display:flex;align-items:center;gap:26px;min-height:78px;padding:0 28px;background:#fff}
+#top .logo{display:flex;align-items:center;gap:10px;margin-right:auto}.logo svg{width:46px;height:46px;fill:var(--ai)}.logo .yu{fill:none;stroke:var(--yu);stroke-width:3.4;stroke-linecap:round}.logo b{font-size:25px;font-weight:900;color:var(--ai)}
+header nav{display:flex;gap:26px;font-weight:700}header nav button:hover{color:#BF480C}.htel{font-size:14px;line-height:1.35;text-align:right}.htel b{display:block;font-size:23px;font-weight:900;line-height:1.2}
+.hero{position:relative;padding:54px 0 64px;background:var(--ta)}.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 50%}
+.rc{position:relative;width:min(640px,calc(100% - 56px));margin-left:max(28px,calc((100vw - 1104px)/2));background:linear-gradient(#FDFDFC,#ECEDEB);border-radius:30px;padding:34px 38px 36px;box-shadow:0 2px 0 #fff inset,0 -5px 0 #C9CCCA inset,0 24px 40px rgba(12,50,66,.32)}
+.rc h1{font-size:clamp(32px,3.7vw,47px)!important;line-height:1.38;color:var(--su)}
+.lcd{background:#16282B;color:#C9F3DA;border-radius:14px;margin-top:22px;padding:16px 24px 14px;box-shadow:inset 0 4px 10px rgba(0,0,0,.6);display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px}.lcd small{display:block;font-size:14px;line-height:1.5}.lcd b{font:400 clamp(36px,4.1vw,52px)/1.1 var(--l);letter-spacing:-.02em;white-space:nowrap}.lcd .deg{text-align:left}.lcd .deg b{font-size:25px;line-height:1.3}.lcd .deg i{font-style:normal;margin:0 4px}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:20px}#top .keys button{display:flex;align-items:center;gap:12px;min-height:66px;padding:0 20px;border-radius:14px;background:#fff;font-weight:900;font-size:19px;box-shadow:0 5px 0 #C2C6C4,0 8px 12px rgba(12,50,66,.16);transition:transform .08s,box-shadow .08s}#top .keys button:active{transform:translateY(4px);box-shadow:0 1px 0 #C2C6C4}
+.keys i{width:13px;height:13px;border-radius:50%;flex:none;background:#8FB9BD}.keys .r{background:#E03A1E;box-shadow:0 0 9px #F0765F}.keys .b{background:#1E7FD0;box-shadow:0 0 9px #76B6EC}
+.ld{display:grid;grid-template-columns:1.5fr 1fr;gap:60px;padding-block:58px 84px!important;align-items:end}.ld p:first-child{font-size:20px;line-height:1.95}.ld b{display:block;color:#BF480C;font-weight:900}
+#call{background-color:var(--ta);background-image:linear-gradient(#fff 3px,transparent 3px),linear-gradient(90deg,#fff 3px,transparent 3px);background-size:92px 92px;padding:84px 0 78px}#call .wrap{display:grid;grid-template-columns:330px 1fr;gap:34px 56px}.ch p{padding-top:14px!important}#call ol{background:#fff;border-radius:18px;padding:10px 36px;counter-reset:b}#call li{counter-increment:b;padding:22px 0 22px 66px;position:relative}#call li+li{border-top:3px dotted var(--ta2)}#call li::before{content:counter(b);position:absolute;left:0;top:14px;font:400 58px/1 var(--l);color:#BF480C}#call h3{font-size:22px;line-height:1.55}
+.gas{grid-column:1/-1;background:#FFE04A;font-weight:900;padding:14px 24px!important;border-radius:10px}.out{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}#top .btn.w{background:var(--ai)}#top .btn.w:hover{background:#07364A}
+#cases{padding:104px 0 40px}.sh{display:flex;justify-content:space-between;align-items:end;flex-wrap:wrap;gap:16px;padding-bottom:26px}.tabs{display:flex;gap:8px;flex-wrap:wrap}#top .tabs button{padding:0 20px;border-radius:10px;font-weight:700;background:#EAF3F3}#top .tabs button[aria-pressed=true]{background:var(--ai);color:#fff}
+.tile{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;background:#fff}.tile article{display:contents}.tile img{width:100%;height:100%;min-height:400px;object-fit:cover}.x{background:#E3F1F2;padding:26px 24px 22px;display:flex;flex-direction:column}.x h3{font-size:21px;line-height:1.55}.x .bd{font-size:16px;line-height:1.8;padding:8px 0 12px!important}.tile article:nth-child(4n+3) img,.tile article:nth-child(4n) img{order:0}
+.tile article:nth-child(4n+3) .x,.tile article:nth-child(4n) .x{order:0}.ct{margin-top:auto!important;display:flex;flex-wrap:wrap;gap:2px 24px;border-top:3px dotted var(--ta2);padding-top:10px!important}.ct small{display:block;font-size:14px;line-height:1.5}.ct b{font-size:30px;font-weight:900;line-height:1.3;color:#BF480C}#top .x button{text-align:left;font-weight:700;text-decoration:underline;text-underline-offset:5px}
+.s{font-size:15px}#cases>.s{padding-top:18px!important}
+#works{padding:70px 0 104px}.wl{padding:8px 0 26px!important}.wk{display:grid;grid-template-columns:1fr 1fr;gap:0 56px;border-top:3px solid var(--ai)}#top .wk button{display:grid;grid-template-columns:1fr auto;gap:2px 20px;text-align:left;padding:22px 0;border-bottom:3px dotted var(--ta2);align-content:start}.wk h3{font-size:22px;line-height:1.55}.wk span{grid-column:1/-1;font-size:16px;line-height:1.8}.wk i{grid-column:2;grid-row:1;font-style:normal;font-weight:700;color:#BF480C;text-decoration:underline;text-underline-offset:5px;font-size:16px}
+#guide{background:var(--ai);color:#fff;padding:88px 0}#guide .wrap{display:grid;grid-template-columns:360px 1fr;gap:64px;align-items:center}#guide h2{color:#fff}#guide ul{padding:18px 0 14px!important}#guide li{font-size:19px;font-weight:700;padding:11px 0;border-bottom:3px dotted #4B8397}#guide .btn{margin-top:24px}.ten{background:#16282B;color:#C9F3DA;border-radius:22px;padding:32px 32px 28px;box-shadow:inset 0 5px 14px rgba(0,0,0,.6)}.ten .n{font:400 180px/1 var(--l);letter-spacing:-.06em;white-space:nowrap}.ten .n small{font:900 34px/1 var(--r);margin-left:20px;letter-spacing:0}
+#flow{padding:100px 0 90px}#flow ol{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:40px}#flow li{position:relative;padding:44px 22px 0 0}#flow li::before{content:"";position:absolute;left:0;right:0;top:9px;height:14px;background:linear-gradient(#7FB6BC,#CBE6E8 40%,#6EA7AE)}#flow li::after{content:"";position:absolute;left:0;top:0;width:26px;height:32px;border-radius:5px;background:linear-gradient(90deg,#6EA7AE,#E3F1F2 45%,#5D969D)}#flow li:last-child::before{background:linear-gradient(#D25A1D,#FFB287 40%,#C24A0F)}#flow h3{font-size:22px}#flow p{font-size:16px;line-height:1.8}
+#faq{padding:0 0 100px}#faq .wrap{display:grid;grid-template-columns:280px 1fr;gap:20px}summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:16px 0;border-bottom:3px dotted var(--ta2);font-weight:700;min-height:48px}summary::-webkit-details-marker{display:none}summary::after{content:"";flex:none;width:11px;height:11px;border-right:3px solid #BF480C;border-bottom:3px solid #BF480C;transform:rotate(45deg);margin:8px 8px 0 0}details[open] summary::after{transform:rotate(225deg);margin-top:14px}details p{padding:14px 0 20px!important}
+#company{padding:0 0 100px}#company .wrap{display:grid;grid-template-columns:1.3fr 1fr;gap:60px}#company h2{font-size:32px}#company dl{padding-top:14px!important}#company dl div{display:grid;grid-template-columns:7em 1fr;gap:12px;padding:12px 0;border-bottom:3px dotted var(--ta2)}#company dt{font-weight:900}.mp svg{width:100%;height:auto;display:block;border-radius:14px}.mp h3{font-size:22px;padding-top:22px!important}.mp .btn{margin-top:16px;width:100%}
+footer{background:var(--ai);color:#fff;padding:44px 0 24px;font-size:16px}footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}footer b{display:block;font-size:22px;font-weight:900}.ft{text-align:right;font-size:14px}.ft b{font-size:31px;line-height:1.3}.cp{text-align:center;font-size:14px;padding-top:20px!important}
+@media (min-width:760px) and (max-width:1100px){header{gap:14px;padding:0 18px}header nav{gap:14px;font-size:16px}.htel{display:none}.tile{grid-template-columns:1fr 1fr}#call .wrap{grid-template-columns:1fr}#guide .wrap{grid-template-columns:290px 1fr;gap:36px}.ten .n{font-size:140px}}
+@media (min-width:1101px){.tile article:nth-child(3) img{order:4}.tile article:nth-child(3) .x{order:3}.tile article:nth-child(4) img{order:6}.tile article:nth-child(4) .x{order:5}.tile article:nth-child(n+5) img,.tile article:nth-child(n+5) .x{order:7}}
+@media (max-width:759px){
+#top{font-size:16px}.wrap{padding-inline:20px!important}header{min-height:64px;padding:0 14px}.logo svg{width:38px;height:38px}.logo b{font-size:20px}#top .logo{gap:6px}#top .mn{font-weight:900;border:2px solid var(--ai);border-radius:10px;padding:0 14px;min-height:44px}
+.drop{position:absolute;top:64px;left:0;right:0;background:#fff;display:grid!important;gap:0!important;grid-template-columns:1fr 1fr;box-shadow:0 12px 18px rgba(0,0,0,.14)}#top .drop button{min-height:54px;border-top:1px solid var(--ta2);text-align:left;padding:0 16px}
+.hero{padding:96px 0 26px}.hero>img{height:240px;object-position:78% 50%}.rc{width:auto;margin:0 14px;padding:24px 20px 26px;border-radius:24px}.rc h1{font-size:min(7.9vw,31px)!important}.lcd{padding:14px 16px 12px}.lcd b{font-size:min(10.6vw,42px)}.lcd .deg b{font-size:21px}.lcd .deg small{display:inline;margin-right:8px}.keys{gap:12px}#top .keys button{font-size:min(4.1vw,16px);padding:0 11px;gap:8px;min-height:62px}
+.ld{display:block;padding-block:36px 48px!important}.ld p:first-child{font-size:17px}.ld p+p{padding-top:16px!important}
+#call{background-size:65px 65px;padding:50px 0}#call .wrap{display:block}#call ol{padding:4px 20px;margin-top:22px!important}#call li{padding:18px 0 18px 48px}#call li::before{font-size:44px}#call h3{font-size:19px}.gas{margin-top:18px!important}.out{padding-top:18px!important}.out .btn{width:100%}
+#cases{padding:60px 0 24px}.tile{grid-template-columns:1fr;gap:0}.tile img{min-height:0;height:270px}.x{padding:20px 20px 18px;margin-bottom:22px}#works{padding:44px 0 64px}.wk{grid-template-columns:1fr}
+#guide{padding:52px 0}#guide .wrap{display:block}.ten{margin-bottom:34px;padding:24px}.ten .n{font-size:130px}#guide h2{font-size:27px}#guide li{font-size:17px}#guide .btn{width:100%}
+#flow{padding:60px 0 50px}#flow ol{grid-template-columns:1fr;margin-top:20px}#flow li{padding:0 0 24px 50px}#flow li::before{left:6px;right:auto;top:0;bottom:0;width:14px;height:auto;background:linear-gradient(90deg,#7FB6BC,#CBE6E8 40%,#6EA7AE)}#flow li:last-child::before{background:linear-gradient(90deg,#D25A1D,#FFB287 40%,#C24A0F)}#flow li::after{left:-3px;top:4px;width:32px;height:26px}
+#faq{padding-bottom:60px}#faq .wrap{display:block}#company{padding-bottom:60px}#company .wrap{display:block}#company h2{font-size:27px}.mp{padding-top:34px}footer .wrap{display:block}.ft{text-align:left;padding-top:14px!important}
+.fab{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1.4fr 1fr;padding-bottom:env(safe-area-inset-bottom);background:#fff}#top .fab button{min-height:58px;font-weight:900;background:#BF480C;color:#fff}#top .fab button+button{background:var(--ai)}
+}
+.deg small:last-child{margin-left:10px}
 </style>
 </head>
 <body>
 <div id="app"></div>
 <template id="tpl">
-<div id="top" style="background: #FFFFFF; color: #17272B; font-family: 'Noto Sans JP', 'Hiragino Kaku Gothic ProN', 'Yu Gothic', sans-serif; font-weight: 400; font-size: 17px; line-height: 1.9; line-break: strict; overflow-x: hidden">
-
-<div style="background: #17272B; color: #FFFFFF; padding: 8px 16px; font-size: 14px; line-height: 1.6; text-align: center">制作例のページです。会社名・施工事例・費用・住所・電話番号は、仮のものです。</div>
-
-<header style="background: #FFFFFF; border-bottom: 1px solid #C6D8DB">
-<div style="max-width: 1160px; margin: 0 auto; padding: 0 16px; min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 12px">
-<button type="button" class="tap" onClick="{{go.home}}" aria-label="トップページへ" style="display: flex; align-items: center; gap: 12px; min-height: 48px; min-width: 0; padding: 0; border: 0; background: transparent; color: #17272B; text-align: left">
-<svg viewBox="0 0 44 44" aria-hidden="true" style="width: 42px; height: 42px; flex: 0 0 auto"><rect x="2" y="2" width="40" height="40" rx="10" fill="#0B6470"></rect><path d="M22 9c5 6.5 8.5 11 8.5 15.5a8.5 8.5 0 0 1-17 0C13.5 20 17 15.5 22 9z" fill="#FFFFFF"></path></svg>
-<span style="display: flex; flex-direction: column; min-width: 0"><span style="font-size: 13px; line-height: 1.4; letter-spacing: .1em; color: #45585C">給湯・浴室・水まわりの工事</span><span style="font-size: 21px; font-weight: 900; line-height: 1.3; letter-spacing: .04em; white-space: nowrap">ゆのはな住器</span></span>
-</button>
-<nav class="pc-only" aria-label="主なメニュー" style="display: flex; align-items: center; gap: 2px">
-<button type="button" class="tap" onClick="{{go.works}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #17272B; font-size: 15px; font-weight: 500">対応工事</button>
-<button type="button" class="tap" onClick="{{go.cases}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #17272B; font-size: 15px; font-weight: 500">施工事例</button>
-<button type="button" class="tap" onClick="{{go.flow}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #17272B; font-size: 15px; font-weight: 500">ご相談の流れ</button>
-<button type="button" class="tap" onClick="{{go.company}}" style="min-height: 44px; padding: 0 12px; border: 0; background: transparent; color: #17272B; font-size: 15px; font-weight: 500">会社概要</button>
-</nav>
-<div class="pc-only" style="display: flex; align-items: center; gap: 16px">
-<span style="display: flex; flex-direction: column; align-items: flex-end; line-height: 1.3"><span style="font-size: 20px; font-weight: 700; letter-spacing: .04em">000-000-0000</span><span style="font-size: 13px; color: #45585C">受付 8:30〜18:00（日・祝日は休み）</span></span>
-<button type="button" class="tap" onClick="{{go.ask}}" style="min-height: 46px; padding: 0 22px; border: 0; border-radius: 6px; background: #B84A0E; color: #FFFFFF; font-size: 15px; font-weight: 700">相談・見積</button>
-</div>
-<button type="button" class="sp-only tap" onClick="{{go.toggle}}" aria-expanded="{{menuOpen}}" style="flex: 0 0 auto; min-width: 84px; min-height: 44px; border: 1px solid #17272B; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 14px; font-weight: 700">{{menuLabel}}</button>
-</div>
-<sc-if value="{{is.menu}}" hint-placeholder-val="{{false}}">
-<nav class="sp-only" aria-label="メニュー" style="display: flex; flex-direction: column; border-top: 1px solid #C6D8DB">
-<button type="button" onClick="{{go.call}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #DDE9EB; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">お急ぎのとき</button>
-<button type="button" onClick="{{go.works}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #DDE9EB; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">対応工事</button>
-<button type="button" onClick="{{go.cases}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #DDE9EB; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">施工事例</button>
-<button type="button" onClick="{{go.guide}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #DDE9EB; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">給湯器の交換の目安</button>
-<button type="button" onClick="{{go.flow}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #DDE9EB; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">ご相談の流れ</button>
-<button type="button" onClick="{{go.faq}}" style="min-height: 54px; padding: 0 18px; border: 0; border-bottom: 1px solid #DDE9EB; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">よくあるご質問</button>
-<button type="button" onClick="{{go.company}}" style="min-height: 54px; padding: 0 18px; border: 0; background: #FFFFFF; color: #17272B; font-size: 16px; text-align: left">会社概要</button>
-</nav>
-</sc-if>
+<div id="top">
+<p class="note">制作例のページです。会社名・施工事例・費用・住所・電話番号は、仮のものです。</p>
+<header>
+<button type="button" class="logo" onClick="{{go.home}}" aria-label="トップページへ"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 28h32v3a11 11 0 0 1-11 11H19A11 11 0 0 1 8 31z"/><path d="M16 22c-4-5 4-7 0-13M24 22c-4-5 4-7 0-13M32 22c-4-5 4-7 0-13" class="yu"/></svg><b>ゆのはな住器</b></button>
+<nav class="pc-only" aria-label="主なメニュー"><button type="button" onClick="{{go.works}}">対応工事</button><button type="button" onClick="{{go.cases}}">施工事例</button><button type="button" onClick="{{go.flow}}">ご相談の流れ</button><button type="button" onClick="{{go.company}}">会社概要</button></nav>
+<p class="pc-only htel"><b>000-000-0000</b>受付 8:30〜18:00（日・祝日は休み）</p>
+<button type="button" class="pc-only btn" onClick="{{go.ask}}">相談・見積</button>
+<button type="button" class="sp-only mn" onClick="{{go.toggle}}" aria-expanded="{{menuOpen}}">{{menuLabel}}</button>
+<sc-if value="{{is.menu}}"><nav class="sp-only drop" aria-label="メニュー"><button type="button" onClick="{{go.call}}">お急ぎのとき</button><button type="button" onClick="{{go.works}}">対応工事</button><button type="button" onClick="{{go.cases}}">施工事例</button><button type="button" onClick="{{go.guide}}">給湯器の交換の目安</button><button type="button" onClick="{{go.flow}}">ご相談の流れ</button><button type="button" onClick="{{go.faq}}">よくあるご質問</button><button type="button" onClick="{{go.company}}">会社概要</button></nav></sc-if>
 </header>
-
-<sc-if value="{{is.home}}" hint-placeholder-val="{{true}}">
+<sc-if value="{{is.home}}">
 <main>
-
-<section style="background: #EDF5F6; display: flex; flex-wrap: wrap; align-items: stretch">
-<div class="intro" style="flex: 1 1 400px; min-width: 0; box-sizing: border-box; padding: clamp(24px, 5vw, 60px) 20px clamp(28px, 5vw, 56px) max(20px, calc((100vw - 1160px) / 2 + 16px)); display: flex; flex-direction: column; justify-content: center; align-items: flex-start; gap: 14px">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0B6470">さくら野市の、給湯と水まわりの設備会社</p>
-<h1 style="margin: 0; font-size: clamp(28px, 3.7vw, 42px); font-weight: 900; line-height: 1.45; letter-spacing: .02em">お湯が出ない、<br>水が漏れる。<br>まずお電話ください。</h1>
-<p style="margin: 0; max-width: 31em; font-size: 17px">給湯器の交換から、浴室・キッチン・トイレ・洗面所の工事、水漏れやつまりの修理まで。地元の設備会社が伺います。</p>
-<div style="display: flex; flex-wrap: wrap; gap: 12px">
-<button type="button" class="tap" onClick="{{go.call}}" style="min-height: 54px; padding: 0 28px; border: 0; border-radius: 6px; background: #B84A0E; color: #FFFFFF; font-size: 17px; font-weight: 700">電話で相談する</button>
-<button type="button" class="tap pc-only" onClick="{{go.ask}}" style="min-height: 54px; padding: 0 28px; border: 1px solid #17272B; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px; font-weight: 700">フォームで相談・見積</button>
-</div>
-</div>
-<div style="flex: 1.25 1 420px; min-width: 0; min-height: clamp(200px, 52vw, 320px); position: relative; overflow: hidden">
-<img class="kb" src="img/m_hero.jpg" alt="白い洗面化粧台のある洗面所と、その奥の明るい浴室" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 55%">
-</div>
+<section class="hero"><img src="img/m_hero.jpg" alt="白い洗面化粧台のある洗面所と、その奥の明るい浴室">
+<div class="rc"><h1>お湯が出ない、<br>水が漏れる。<br>まずお電話ください。</h1>
+<div class="lcd"><p><small>お電話でのご相談</small><b>000-000-0000</b></p><p class="deg"><small>受付</small><b>8:30</b><i>〜</i><b>18:00</b><small>日・祝日は休み</small></p></div>
+<div class="keys"><button type="button" onClick="{{go.call}}"><i class="r"></i>お湯が出ない</button><button type="button" onClick="{{go.call}}"><i class="b"></i>水が漏れる</button><button type="button" onClick="{{go.askHeater}}"><i class="g"></i>交換したい</button><button type="button" onClick="{{go.ask}}"><i class="g"></i>見積がほしい</button></div></div>
 </section>
+<div class="ld wrap"><p>さくら野市の給湯・水まわりの設備会社です。給湯器の交換から、浴室・キッチン・トイレ・洗面所の工事、水漏れやつまりの修理まで。地元の担当が伺います。</p><p><b>対応地域</b>さくら野市・ひので市とその周辺</p></div>
 
-<section aria-label="会社のこと" style="background: #0B6470; color: #FFFFFF">
-<div style="max-width: 1160px; margin: 0 auto; padding: 18px 16px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px 28px">
-<sc-for list="{{facts}}" as="f" hint-placeholder-count="3">
-<div style="display: flex; flex-direction: column; line-height: 1.6"><span style="font-size: 14px; letter-spacing: .08em; color: #D3E8EA">{{f.k}}</span><span style="font-size: 18px; font-weight: 700">{{f.v}}</span></div>
-</sc-for>
-</div>
-</section>
+<section id="call"><div class="wrap"><div class="ch"><h2>お電話の前に、<br>3つだけ</h2><p>分かる範囲でかまいません。お伝えいただくと、部品や代わりの機器の手配が早くなります。</p></div>
+<ol><sc-for list="{{before}}" as="b"><li><h3>{{b.k}}</h3><p>{{b.v}}</p></li></sc-for></ol>
+<p class="gas">ガスのにおいがするときは、窓を開けて、すぐにご契約のガス会社へご連絡ください。</p>
+<p class="out">受付時間の外は、フォームからお送りください。翌営業日にご連絡します。<button type="button" class="btn w" onClick="{{go.askUrgent}}">フォームで相談する</button></p></div></section>
 
-<section id="call" style="padding: 60px 0 56px">
-<div class="rv" style="max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 24px 40px; align-items: stretch">
-<div style="flex: 1.3 1 400px; min-width: 0">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">お急ぎのとき</p>
-<h2 style="margin: 4px 0 6px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 900; line-height: 1.5">お電話の前に、3つだけ</h2>
-<p style="margin: 0 0 16px; font-size: 16px; color: #45585C">分かる範囲でかまいません。お伝えいただくと、部品や代わりの機器の手配が早くなります。</p>
-<ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 10px">
-<sc-for list="{{before}}" as="b" hint-placeholder-count="3">
-<li style="display: flex; gap: 14px; align-items: flex-start; padding: 16px 18px; border: 1px solid #C6D8DB; border-radius: 10px">
-<span aria-hidden="true" style="flex: 0 0 auto; width: 34px; height: 34px; border-radius: 50%; background: #0B6470; color: #FFFFFF; font-size: 17px; font-weight: 700; line-height: 34px; text-align: center">{{b.n}}</span>
-<div style="min-width: 0"><h3 style="margin: 0; font-size: 18px; font-weight: 700; line-height: 1.6">{{b.k}}</h3><p style="margin: 2px 0 0; font-size: 16px; line-height: 1.8; color: #2A3B3F">{{b.v}}</p></div>
-</li>
-</sc-for>
-</ol>
-<p style="margin: 14px 0 0; font-size: 15px; color: #45585C">ガスのにおいがするときは、窓を開けて、すぐにご契約のガス会社へご連絡ください。</p>
-</div>
-<div style="flex: 1 1 320px; min-width: 0; box-sizing: border-box; padding: 28px 24px; background: #17272B; color: #FFFFFF; border-radius: 10px; display: flex; flex-direction: column; justify-content: center; gap: 6px">
-<p style="margin: 0; font-size: 15px; letter-spacing: .08em; color: #D3E8EA">お電話でのご相談</p>
-<p style="margin: 0; font-size: clamp(30px, 8vw, 40px); font-weight: 900; line-height: 1.3; letter-spacing: .04em; white-space: nowrap">000-000-0000</p>
-<p style="margin: 0 0 12px; font-size: 16px; color: #DCE7E9">受付 8:30〜18:00（日・祝日は休み）</p>
-<p style="margin: 0 0 14px; font-size: 15px; line-height: 1.8; color: #DCE7E9">スマートフォンでは、この番号を押すとそのまま電話がかかるようにします。</p>
-<button type="button" class="tap" onClick="{{go.askUrgent}}" style="min-height: 54px; border: 0; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px; font-weight: 700">フォームで相談する</button>
-<p style="margin: 8px 0 0; font-size: 14px; line-height: 1.7; color: #DCE7E9">受付時間の外は、フォームからお送りください。翌営業日にご連絡します。</p>
-</div>
-</div>
-</section>
+<section id="cases"><div class="wrap"><div class="sh"><h2>施工事例</h2><div role="group" aria-label="施工事例の絞り込み" class="tabs"><sc-for list="{{tabs}}" as="t"><button type="button" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}">{{t.label}}</button></sc-for></div></div></div>
+<div class="tile"><sc-for list="{{cases}}" as="c"><article><img src="{{c.img}}" alt="{{c.alt}}" loading="lazy" decoding="async"><div class="x"><h3>{{c.title}}</h3><p class="bd">{{c.body}}</p><p class="ct"><span><small>工期</small><b>{{c.term}}</b></span><span><small>費用の目安（税込）</small><b>{{c.cost}}</b></span></p><button type="button" onClick="{{c.ask}}">同じような工事を相談する</button></div></article></sc-for></div>
+<p class="wrap s">費用は、機器代と工事費を含む目安です。機種や現場の条件によって、費用と工期は変わります。</p></section>
 
-<section id="works" style="background: #EDF5F6; padding: 64px 0 60px">
-<div style="max-width: 1160px; margin: 0 auto; padding: 0 16px">
-<div class="rv">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">対応工事</p>
-<h2 style="margin: 4px 0 6px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 900; line-height: 1.5">頼める工事</h2>
-<p style="margin: 0 0 24px; font-size: 16px; color: #45585C">蛇口1つの交換から、浴室の入替えまで。ここに無い工事も、まずはご相談ください。</p>
-</div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
-<sc-for list="{{works}}" as="w" hint-placeholder-count="6">
-<article class="rv" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 22px 20px; background: #FFFFFF; border-radius: 10px; transition-delay: {{w.dl}}">
-<h3 style="margin: 0; display: flex; align-items: center; gap: 12px; font-size: 21px; font-weight: 900; line-height: 1.5"><span aria-hidden="true" style="flex: 0 0 auto; width: 10px; height: 26px; border-radius: 3px; background: #0B6470"></span>{{w.k}}</h3>
-<p style="margin: 0; flex: 1 1 auto; font-size: 16px; line-height: 1.8; color: #2A3B3F">{{w.v}}</p>
-<button type="button" class="tap" onClick="{{w.ask}}" style="align-self: flex-start; min-height: 46px; padding: 0 18px; border: 1px solid #0B6470; border-radius: 6px; background: #FFFFFF; color: #0B6470; font-size: 15px; font-weight: 700">この工事を相談する</button>
-</article>
-</sc-for>
-</div>
-</div>
-</section>
+<section id="works"><div class="wrap"><h2>頼める工事</h2><p class="wl">蛇口1つの交換から、浴室の入替えまで。ここに無い工事も、まずはご相談ください。</p>
+<div class="wk"><sc-for list="{{works}}" as="w"><button type="button" onClick="{{w.ask}}"><h3>{{w.k}}</h3><span>{{w.v}}</span><i>相談する</i></button></sc-for></div></div></section>
 
-<section id="cases" style="padding: 64px 0 60px">
-<div style="max-width: 1160px; margin: 0 auto; padding: 0 16px">
-<div class="rv">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">施工事例</p>
-<h2 style="margin: 4px 0 14px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 900; line-height: 1.5">工期と費用の目安つきで、ご紹介します。</h2>
-<div role="group" aria-label="施工事例の絞り込み" style="display: flex; flex-wrap: wrap; gap: 8px">
-<sc-for list="{{tabs}}" as="t" hint-placeholder-count="4">
-<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 46px; padding: 0 18px; border: 1px solid #17272B; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
-</sc-for>
-</div>
-<p class="sp-only" style="margin: 10px 0 0; font-size: 14px; color: #45585C">横に動かして、ほかの事例もご覧ください。</p>
-</div>
-<div class="swipe" style="margin-top: 18px; display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 18px">
-<sc-for list="{{cases}}" as="c" hint-placeholder-count="6">
-<article class="card" style="display: flex; flex-direction: column; background: #FFFFFF; border: 1px solid #C6D8DB; border-radius: 10px; overflow: hidden">
-<div style="overflow: hidden"><img src="{{c.img}}" alt="{{c.alt}}" loading="lazy" decoding="async" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover"></div>
-<div style="display: flex; flex-direction: column; gap: 8px; flex: 1 1 auto; padding: 18px 20px 20px">
-<p style="margin: 0; align-self: flex-start; padding: 0 12px; border-radius: 999px; background: #DFEEF0; color: #0B6470; font-size: 14px; font-weight: 700; line-height: 1.9">{{c.cat}}</p>
-<h3 style="margin: 0; font-size: 19px; font-weight: 700; line-height: 1.6">{{c.title}}</h3>
-<p style="margin: 0; flex: 1 1 auto; font-size: 16px; line-height: 1.8; color: #2A3B3F">{{c.body}}</p>
-<dl style="margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px">
-<div style="padding: 8px 12px; background: #EDF5F6; border-radius: 6px; line-height: 1.5"><dt style="font-size: 14px; color: #45585C">工期</dt><dd style="margin: 0; font-size: 18px; font-weight: 700">{{c.term}}</dd></div>
-<div style="padding: 8px 12px; background: #EDF5F6; border-radius: 6px; line-height: 1.5"><dt style="font-size: 14px; color: #45585C">費用の目安（税込）</dt><dd style="margin: 0; font-size: 18px; font-weight: 700">{{c.cost}}</dd></div>
-</dl>
-<button type="button" class="tap" onClick="{{c.ask}}" style="min-height: 46px; border: 1px solid #0B6470; border-radius: 6px; background: #FFFFFF; color: #0B6470; font-size: 15px; font-weight: 700">同じような工事を相談する</button>
-</div>
-</article>
-</sc-for>
-</div>
-<p style="margin: 14px 0 0; font-size: 15px; color: #45585C">費用は、機器代と工事費を含む目安です。機種や現場の条件によって、費用と工期は変わります。</p>
-</div>
-</section>
+<section id="guide"><div class="wrap"><div class="ten"><p>家庭用の給湯器の、<br>設計上の標準使用期間</p><p class="n">10<small>年</small></p><p class="s">多くのメーカーが、取扱説明書などに示している期間です。機種によって異なります。</p></div>
+<div><h2>こんな様子が出たら、<br>止まる前にご相談ください。</h2><ul><sc-for list="{{signs}}" as="s"><li>{{s.t}}</li></sc-for></ul><p>急に止まると、機器が届くまでお湯が使えない日が出ます。早めにご相談いただくと、機種と費用を比べて選べます。高効率の給湯器への交換は、国や自治体の補助金の対象になる場合があります。対象になるかどうかも、当社で確かめます。</p><button type="button" class="btn" onClick="{{go.askHeater}}">給湯器の交換を相談する</button></div></div></section>
 
-<section id="guide" style="background: #EDF5F6; padding: 60px 0 56px">
-<div class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; gap: 24px 44px; align-items: center">
-<div style="flex: 0 1 280px; min-width: 0; box-sizing: border-box; padding: 26px 22px; background: #FFFFFF; border-radius: 10px; border-top: 6px solid #0B6470; text-align: center">
-<p style="margin: 0; font-size: 15px; font-weight: 700; color: #45585C">家庭用の給湯器の、<br>設計上の標準使用期間</p>
-<p style="margin: 4px 0 0; font-size: 64px; font-weight: 900; line-height: 1.2; color: #0B6470">10<span style="font-size: 26px; margin-left: 4px">年</span></p>
-<p style="margin: 6px 0 0; font-size: 14px; line-height: 1.7; color: #45585C">多くのメーカーが、取扱説明書などに示している期間です。機種によって異なります。</p>
-</div>
-<div style="flex: 1.4 1 380px; min-width: 0">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">給湯器の交換の目安</p>
-<h2 style="margin: 4px 0 12px; font-size: clamp(24px, 3.2vw, 30px); font-weight: 900; line-height: 1.5">こんな様子が出たら、止まる前にご相談ください。</h2>
-<ul style="margin: 0 0 14px; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px">
-<sc-for list="{{signs}}" as="s" hint-placeholder-count="4">
-<li style="display: flex; gap: 10px; align-items: flex-start; font-size: 16px; line-height: 1.8"><span aria-hidden="true" style="flex: 0 0 auto; margin-top: 11px; width: 8px; height: 8px; border-radius: 50%; background: #0B6470"></span><span style="min-width: 0">{{s.t}}</span></li>
-</sc-for>
-</ul>
-<p style="margin: 0 0 14px; font-size: 16px">急に止まると、機器が届くまでお湯が使えない日が出ます。早めにご相談いただくと、機種と費用を比べて選べます。高効率の給湯器への交換は、国や自治体の補助金の対象になる場合があります。対象になるかどうかも、当社で確かめます。</p>
-<button type="button" class="tap" onClick="{{go.askHeater}}" style="min-height: 48px; padding: 0 20px; border: 1px solid #0B6470; border-radius: 6px; background: #FFFFFF; color: #0B6470; font-size: 16px; font-weight: 700">給湯器の交換を相談する</button>
-</div>
-</div>
-</section>
-
-<section id="flow" style="padding: 64px 0 60px">
-<div class="rv" style="max-width: 1160px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">ご相談の流れ</p>
-<h2 style="margin: 4px 0 6px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 900; line-height: 1.5">ご相談から、お引き渡しまで</h2>
-<p class="sp-only" style="margin: 0; font-size: 14px; color: #45585C">横に動かして、順にご覧ください。</p>
-<ol class="swipe" style="margin: 18px 0 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px">
-<sc-for list="{{flow}}" as="f" hint-placeholder-count="5">
-<li style="padding: 20px 18px; background: #EDF5F6; border-radius: 10px; border-top: 4px solid #0B6470">
-<p style="margin: 0; font-size: 15px; font-weight: 700; letter-spacing: .1em; color: #0B6470">手順 {{f.n}}</p>
-<h3 style="margin: 2px 0 4px; font-size: 19px; font-weight: 700; line-height: 1.6">{{f.k}}</h3>
-<p style="margin: 0; font-size: 16px; line-height: 1.8; color: #2A3B3F">{{f.v}}</p>
-</li>
-</sc-for>
-</ol>
-</div>
-</section>
-
-<section id="faq" style="padding: 8px 0 60px">
-<div class="rv" style="max-width: 860px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">よくあるご質問</p>
-<h2 style="margin: 4px 0 14px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 900; line-height: 1.5">ご相談の前に</h2>
-<sc-for list="{{faq}}" as="q" hint-placeholder-count="5">
-<details style="border-bottom: 1px solid #C6D8DB">
-<summary style="display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 6px 0; cursor: pointer; font-size: 17px; font-weight: 700; line-height: 1.6; list-style: none"><span aria-hidden="true" style="flex: 0 0 auto; color: #0B6470; font-size: 20px; font-weight: 900">Q</span><span style="min-width: 0">{{q.q}}</span></summary>
-<p style="margin: 0; padding: 0 0 16px 32px; font-size: 16px">{{q.a}}</p>
-</details>
-</sc-for>
-</div>
-</section>
-
-<section id="company" style="background: #EDF5F6; padding: 64px 0 64px">
-<div class="rv" style="max-width: 1000px; margin: 0 auto; padding: 0 16px">
-<p style="margin: 0; color: #0B6470; font-size: 14px; font-weight: 700; letter-spacing: .14em">会社概要</p>
-<h2 style="margin: 4px 0 20px; font-size: clamp(26px, 3.6vw, 34px); font-weight: 900; line-height: 1.5">株式会社 ゆのはな住器</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 24px 36px; align-items: flex-start">
-<dl style="flex: 1.3 1 380px; min-width: 0; margin: 0; padding: 6px 22px; background: #FFFFFF; border-radius: 10px">
-<sc-for list="{{company}}" as="s" hint-placeholder-count="8">
-<div style="display: flex; flex-wrap: wrap; gap: 2px 20px; padding: 14px 0; border-bottom: 1px solid #DDE9EB">
-<dt style="flex: 0 0 6em; font-size: 16px; font-weight: 700; color: #0B6470">{{s.k}}</dt>
-<dd style="flex: 1 1 220px; min-width: 0; margin: 0; font-size: 16px">{{s.v}}</dd>
-</div>
-</sc-for>
-</dl>
-<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
-<svg viewBox="0 0 400 230" role="img" aria-label="さくら野駅からゆのはな住器までの地図（仮）" style="display: block; width: 100%; height: auto; border-radius: 10px; background: #F4F4F0"><path d="M0 206C90 190 150 222 240 208S360 190 400 198V230H0Z" fill="#CFE3EE"></path><rect x="262" y="118" width="104" height="58" rx="6" fill="#DDE9D3"></rect><g stroke="#FFFFFF" fill="none" stroke-linecap="square"><path d="M0 100H400" stroke-width="20"></path><path d="M236 0V196" stroke-width="16"></path><path d="M112 0V196" stroke-width="10"></path><path d="M112 156H236" stroke-width="10"></path><path d="M318 0V100" stroke-width="10"></path></g><path d="M0 40H400" stroke="#6D7278" stroke-width="7"></path><path d="M0 40H400" stroke="#FFFFFF" stroke-width="3.4" stroke-dasharray="11 11"></path><rect x="26" y="26" width="104" height="28" rx="4" fill="#17272B"></rect><text x="78" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">さくら野駅</text><path d="M78 58V100H236V150H250" fill="none" stroke="#0B6470" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"></path><path d="M262 160c-13-17-19-26-19-35a19 19 0 0 1 38 0c0 9-6 18-19 35z" fill="#0B6470"></path><circle cx="262" cy="125" r="7" fill="#FFFFFF"></circle><text x="288" y="152" font-size="17" font-weight="700" fill="#17272B">ゆのはな住器</text></svg>
-<div style="padding: 24px 22px; background: #17272B; color: #FFFFFF; border-radius: 10px">
-<h3 style="margin: 0 0 6px; font-size: 20px; font-weight: 900; line-height: 1.5">工事のご相談・お見積り</h3>
-<p style="margin: 0 0 14px; font-size: 16px; color: #DCE7E9">お見積りは無料です。今お使いの機器の写真を添えていただくと、ご案内が早くなります。</p>
-<button type="button" class="tap" onClick="{{go.ask}}" style="width: 100%; min-height: 54px; border: 0; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px; font-weight: 700">相談・見積のフォームへ</button>
-</div>
-</div>
-</div>
-</div>
-</section>
-
+<section id="flow"><div class="wrap"><h2>ご相談から、お引き渡しまで</h2><ol><sc-for list="{{flow}}" as="f"><li><h3>{{f.k}}</h3><p>{{f.v}}</p></li></sc-for></ol></div></section>
+<section id="faq"><div class="wrap"><h2>よくある<br class="pc-only">ご質問</h2><div><sc-for list="{{faq}}" as="q"><details><summary>{{q.q}}</summary><p>{{q.a}}</p></details></sc-for></div></div></section>
+<section id="company"><div class="wrap"><div><h2>株式会社 ゆのはな住器</h2><dl><sc-for list="{{company}}" as="s"><div><dt>{{s.k}}</dt><dd>{{s.v}}</dd></div></sc-for></dl></div><div class="mp"><svg viewBox="0 0 400 230" role="img" aria-label="さくら野駅からゆのはな住器までの地図（仮）" style="display: block; width: 100%; height: auto; border-radius: 10px; background: #F4F4F0"><path d="M0 206C90 190 150 222 240 208S360 190 400 198V230H0Z" fill="#CFE3EE"></path><rect x="262" y="118" width="104" height="58" rx="6" fill="#DDE9D3"></rect><g stroke="#FFFFFF" fill="none" stroke-linecap="square"><path d="M0 100H400" stroke-width="20"></path><path d="M236 0V196" stroke-width="16"></path><path d="M112 0V196" stroke-width="10"></path><path d="M112 156H236" stroke-width="10"></path><path d="M318 0V100" stroke-width="10"></path></g><path d="M0 40H400" stroke="#6D7278" stroke-width="7"></path><path d="M0 40H400" stroke="#FFFFFF" stroke-width="3.4" stroke-dasharray="11 11"></path><rect x="26" y="26" width="104" height="28" rx="4" fill="#17272B"></rect><text x="78" y="46" text-anchor="middle" font-size="16" font-weight="700" fill="#FFFFFF">さくら野駅</text><path d="M78 58V100H236V150H250" fill="none" stroke="#0B6470" stroke-width="5" stroke-dasharray="2 10" stroke-linecap="round"></path><path d="M262 160c-13-17-19-26-19-35a19 19 0 0 1 38 0c0 9-6 18-19 35z" fill="#0B6470"></path><circle cx="262" cy="125" r="7" fill="#FFFFFF"></circle><text x="288" y="152" font-size="17" font-weight="700" fill="#17272B">ゆのはな住器</text></svg><h3>工事のご相談・お見積り</h3><p>お見積りは無料です。今お使いの機器の写真を添えていただくと、ご案内が早くなります。</p><button type="button" class="btn" onClick="{{go.ask}}">相談・見積のフォームへ</button></div></div></section>
 </main>
 </sc-if>
-
 <sc-if value="{{is.contact}}" hint-placeholder-val="{{false}}">
-<main style="background: #EDF5F6; padding: 44px 0 72px">
+<main style="background: #CBE6E8; padding: 44px 0 72px">
 <div class="intro" style="max-width: 720px; margin: 0 auto; padding: 0 16px">
 <div>
 <h1 style="margin: 0 0 6px; font-size: clamp(28px, 4.4vw, 38px); font-weight: 900; line-height: 1.5">ご相談・お見積り</h1>
@@ -284,79 +124,62 @@ html{-webkit-text-size-adjust:100%;background:#FFFFFF}
 <p id="l-kind" style="margin: 0 0 8px; font-size: 17px; font-weight: 700">工事の種類</p>
 <div role="group" aria-labelledby="l-kind" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{kinds}}" as="t" hint-placeholder-count="7">
-<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 18px; border: 1px solid #17272B; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
+<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 18px; border: 1px solid #0C4A63; border-radius: 10px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
 </sc-for>
 </div>
 <p id="l-want" style="margin: 18px 0 8px; font-size: 17px; font-weight: 700">お急ぎの度合い</p>
 <div role="group" aria-labelledby="l-want" style="display: flex; flex-wrap: wrap; gap: 8px">
 <sc-for list="{{wants}}" as="t" hint-placeholder-count="3">
-<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 18px; border: 1px solid #17272B; border-radius: 999px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
+<button type="button" class="tap" onClick="{{t.pick}}" aria-pressed="{{t.pressed}}" style="min-height: 48px; padding: 0 18px; border: 1px solid #0C4A63; border-radius: 10px; background: {{t.bg}}; color: {{t.fg}}; font-size: 16px; font-weight: 700">{{t.label}}</button>
 </sc-for>
 </div>
 <label for="f-area" style="display: block; margin: 18px 0 6px; font-size: 17px; font-weight: 700">現場の地域<span style="margin-left: 8px; color: #A32A14; font-size: 14px">必須</span></label>
-<input id="f-area" type="text" autocomplete="address-level2" onChange="{{f.area}}" placeholder="例：さくら野市北町" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px">
+<input id="f-area" type="text" autocomplete="address-level2" onChange="{{f.area}}" placeholder="例：さくら野市北町" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 10px; background: #FFFFFF; color: #0C4A63; font-size: 17px">
 <sc-if value="{{ferr.area}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">現場の地域をご入力ください。</p></sc-if>
 <label for="f-body" style="display: block; margin: 16px 0 6px; font-size: 17px; font-weight: 700">ご相談の内容（任意）</label>
-<textarea id="f-body" rows="4" onChange="{{f.body}}" placeholder="例：給湯器のリモコンに番号が出て、お湯が出ない。15年ほど使っている。" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #5B7175; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px; line-height: 1.7"></textarea>
-<p style="margin: 10px 0 0; padding: 12px 14px; border: 1px dashed #5B7175; border-radius: 6px; font-size: 15px; color: #45585C">実際のページでは、ここから写真を添えて送れます（給湯器の本体に貼ってあるシールや、今の状態の写真があると、お見積りが早くなります）。</p>
+<textarea id="f-body" rows="4" onChange="{{f.body}}" placeholder="例：給湯器のリモコンに番号が出て、お湯が出ない。15年ほど使っている。" style="width: 100%; box-sizing: border-box; padding: 12px 14px; border: 1px solid #5B7175; border-radius: 10px; background: #FFFFFF; color: #0C4A63; font-size: 17px; line-height: 1.7"></textarea>
+<p style="margin: 10px 0 0; padding: 12px 14px; border: 1px dashed #5B7175; border-radius: 10px; font-size: 15px; color: #45585C">実際のページでは、ここから写真を添えて送れます（給湯器の本体に貼ってあるシールや、今の状態の写真があると、お見積りが早くなります）。</p>
 </section>
 
 <section style="padding: 22px 20px; background: #FFFFFF; border-radius: 10px">
 <label for="f-name" style="display: block; margin: 0 0 6px; font-size: 17px; font-weight: 700">お名前<span style="margin-left: 8px; color: #A32A14; font-size: 14px">必須</span></label>
-<input id="f-name" type="text" autocomplete="name" onChange="{{f.name}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px">
+<input id="f-name" type="text" autocomplete="name" onChange="{{f.name}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 10px; background: #FFFFFF; color: #0C4A63; font-size: 17px">
 <sc-if value="{{ferr.name}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">お名前をご入力ください。</p></sc-if>
 <label for="f-tel" style="display: block; margin: 16px 0 6px; font-size: 17px; font-weight: 700">お電話番号<span style="margin-left: 8px; color: #A32A14; font-size: 14px">必須</span></label>
-<input id="f-tel" type="tel" autocomplete="tel" onChange="{{f.tel}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px">
+<input id="f-tel" type="tel" autocomplete="tel" onChange="{{f.tel}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 10px; background: #FFFFFF; color: #0C4A63; font-size: 17px">
 <sc-if value="{{ferr.tel}}" hint-placeholder-val="{{false}}"><p role="alert" style="margin: 6px 0 0; color: #A32A14; font-size: 15px; font-weight: 700">お電話番号をご入力ください。</p></sc-if>
 <label for="f-mail" style="display: block; margin: 16px 0 6px; font-size: 17px; font-weight: 700">メールアドレス（任意）</label>
-<input id="f-mail" type="email" inputmode="email" autocomplete="email" onChange="{{f.mail}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px">
+<input id="f-mail" type="email" inputmode="email" autocomplete="email" onChange="{{f.mail}}" style="width: 100%; box-sizing: border-box; min-height: 52px; padding: 0 14px; border: 1px solid #5B7175; border-radius: 10px; background: #FFFFFF; color: #0C4A63; font-size: 17px">
 </section>
 
 <p style="margin: 0; font-size: 15px; color: #45585C">お預かりした個人情報は、ご相談への対応のためだけに使います。</p>
-<button type="button" class="tap" onClick="{{go.submit}}" style="min-height: 58px; border: 0; border-radius: 6px; background: #B84A0E; color: #FFFFFF; font-size: 18px; font-weight: 700">この内容で送る</button>
-<button type="button" onClick="{{go.home}}" style="min-height: 48px; border: 0; background: transparent; color: #17272B; font-size: 16px; text-decoration: underline">トップページへ戻る</button>
+<button type="button" class="tap" onClick="{{go.submit}}" style="min-height: 58px; border: 0; border-radius: 10px; background: #BF480C; color: #FFFFFF; font-size: 18px; font-weight: 700">この内容で送る</button>
+<button type="button" onClick="{{go.home}}" style="min-height: 48px; border: 0; background: transparent; color: #0C4A63; font-size: 16px; text-decoration: underline">トップページへ戻る</button>
 </div>
 </div>
 </main>
 </sc-if>
 
 <sc-if value="{{is.done}}" hint-placeholder-val="{{false}}">
-<main style="background: #EDF5F6; padding: 56px 0 80px">
+<main style="background: #CBE6E8; padding: 56px 0 80px">
 <div style="max-width: 640px; margin: 0 auto; padding: 0 16px">
 <div class="intro" style="padding: 32px 24px; background: #FFFFFF; border-radius: 10px; border-top: 6px solid #0B6470">
 <h1 style="margin: 0 0 10px; font-size: clamp(26px, 4vw, 34px); font-weight: 900; line-height: 1.5">お送りいただき、ありがとうございます。</h1>
 <p style="margin: 0 0 8px; font-size: 16px">{{doneLine}}</p>
 <p style="margin: 0 0 22px; font-size: 14px; color: #45585C">制作例のため、実際には送信されていません。</p>
-<button type="button" class="tap" onClick="{{go.home}}" style="width: 100%; min-height: 54px; border: 1px solid #17272B; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 17px; font-weight: 700">トップページへ戻る</button>
+<button type="button" class="tap" onClick="{{go.home}}" style="width: 100%; min-height: 54px; border: 1px solid #0C4A63; border-radius: 10px; background: #FFFFFF; color: #0C4A63; font-size: 17px; font-weight: 700">トップページへ戻る</button>
 </div>
 </div>
 </main>
 </sc-if>
 
-<footer style="background: #17272B; color: #FFFFFF; padding: 40px 0 {{footPad}}">
-<div style="max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px 40px">
-<div style="min-width: 0">
-<p style="margin: 0; font-size: 22px; font-weight: 900; letter-spacing: .04em">株式会社 ゆのはな住器</p>
-<p style="margin: 6px 0 0; font-size: 15px; line-height: 1.8; color: #DCE7E9">さくら野市中央2丁目3-4<br>給湯設備・浴室設備・水まわりの工事と修理・住宅リフォーム</p>
-</div>
-<div style="min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 4px">
-<span style="font-size: 14px; color: #DCE7E9">受付 8:30〜18:00（日・祝日は休み）</span>
-<span style="font-size: 28px; font-weight: 700; line-height: 1.3; letter-spacing: .04em">000-000-0000</span>
-</div>
-</div>
-<p style="max-width: 1160px; margin: 26px auto 0; padding: 0 16px; font-size: 14px; color: #DCE7E9">© ゆのはな住器（制作例のための架空の会社です）</p>
-</footer>
+
+<footer><div class="wrap"><p><b>株式会社 ゆのはな住器</b>さくら野市中央2丁目3-4<br>給湯設備・浴室設備・水まわりの工事と修理・住宅リフォーム</p><p class="ft"><b>000-000-0000</b>受付 8:30〜18:00（日・祝日は休み）</p></div><p class="cp">© ゆのはな住器（制作例のための架空の会社です）</p></footer>
 <div class="maker"><p>この制作例を<wbr>つくったのは</p><b>ここスマ for Business</b><p class="m"><a href="tel:0729594615">電話 072-959-4615</a><a href="mailto:h.kanzaki@cocosuma.jp">h.kanzaki@cocosuma.jp</a></p></div>
-
-<sc-if value="{{is.fab}}" hint-placeholder-val="{{false}}">
-<div class="sp-only" style="position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; display: flex; gap: 8px; padding: 8px 12px calc(8px + env(safe-area-inset-bottom)); background: #FFFFFF; border-top: 1px solid #C6D8DB">
-<button type="button" class="tap" onClick="{{go.call}}" style="flex: 1.2 1 0; min-width: 0; min-height: 52px; border: 0; border-radius: 6px; background: #B84A0E; color: #FFFFFF; font-size: 16px; font-weight: 700">電話する</button>
-<button type="button" class="tap" onClick="{{go.ask}}" style="flex: 1 1 0; min-width: 0; min-height: 52px; border: 1px solid #17272B; border-radius: 6px; background: #FFFFFF; color: #17272B; font-size: 16px; font-weight: 700">相談・見積</button>
-</div>
-</sc-if>
-
+<sc-if value="{{is.fab}}"><div class="sp-only fab"><button type="button" onClick="{{go.call}}">電話する</button><button type="button" onClick="{{go.ask}}">相談・見積</button></div></sc-if>
 </div>
 </template>
+
 <script>
 (function(){
 var PROPS={};
@@ -443,7 +266,7 @@ const st = this.st();
 const sc = st.screen;
 const URGENT = '急いでいる（お湯が出ない・水漏れ）';
 const to = function (o, id) { return function () { self.setState(Object.assign({ menu: false }, o)); self.jump(id); }; };
-const chip = function (on) { return on ? { bg: '#17272B', fg: '#FFFFFF', pressed: 'true' } : { bg: '#FFFFFF', fg: '#17272B', pressed: 'false' }; };
+const chip = function (on) { return on ? { bg: '#0C4A63', fg: '#FFFFFF', pressed: 'true' } : { bg: '#FFFFFF', fg: '#0C4A63', pressed: 'false' }; };
 const one = function (key, list) { return list.map(function (t) { var c = chip(st[key] === t); var o = {}; o[key] = t; return { label: t, bg: c.bg, fg: c.fg, pressed: c.pressed, pick: function () { self.setState(o); } }; }); };
 const ask = function (kind, want) { return function () { self.form = {}; self.setState({ screen: 'contact', menu: false, ferr: {}, kind: kind || st.kind, want: want || st.want }); self.jump(''); }; };
 const KINDS = ['給湯器', '浴室', 'キッチン', 'トイレ・洗面所', '水漏れ・つまり', '排水・下水道', 'そのほか'];
